@@ -1,11 +1,11 @@
-// P3 Starter (three.js): walk around a Kenney town with a dog that greets you and plays fetch.
+// P3 Starter (three.js): explore a Kenney town.
 // Run a local server in the P3-Starter-Pack folder:  python -m http.server 8000
 // then open http://localhost:8000/web/
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import { Animator, Dog, Player } from './actors.js';
+import { Animator, Player } from './actors.js';
 import { Ball, makeCollider, mouseRay, rayAABB, rayGround } from './physics.js';
 import { Minimap, RANGE, SIZE } from './minimap.js';
 import { Sound } from './sound.js';
@@ -94,9 +94,6 @@ const colliders = props.map((p) => makeCollider(p.obj.name, p.box, p.obj.positio
 
 const p = await place(data.player);
 const player = new Player(p.obj, new Animator(p.obj, p.clips), colliders);
-const d = await place(data.dog);
-const dog = new Dog(d.obj, new Animator(d.obj, d.clips), data.dog.home ?? data.dog.pos,
-  data.dog.wanderRadius ?? 4, colliders);
 
 const ballMesh = new THREE.Mesh(new THREE.SphereGeometry(Ball.RADIUS, 24, 16),
   new THREE.MeshStandardMaterial({ color: '#e0261a', roughness: 0.5 }));
@@ -104,11 +101,7 @@ ballMesh.castShadow = true;
 scene.add(ballMesh);
 const ball = new Ball(ballMesh);
 
-// observers: the player waves back when greeted, the dog chases a thrown ball
-dog.onGreet.push((dg) => player.wave(dg.pos));
-player.onThrow.push((pl) => dog.ballThrown(ball, pl.pos));
-
-// sound effects are observers too: they react to the same events
+// Sound effects subscribe to player and ball events.
 const sound = new Sound(scene);
 sound.load().catch((e) => console.warn('sound off:', e));   // load in the background; the game starts silent
 // hard ground (roads, pavements, plazas) for footstep sounds: footprints of road and tile pieces
@@ -118,7 +111,6 @@ const up = (q, h) => q.clone().add(new THREE.Vector3(0, h, 0));
 player.onStep.push((pl) => sound.play('step_' + surface(pl.pos), pl.pos.clone()));
 player.onThrow.push((pl) => sound.play('throw', up(pl.pos, 1.2)));
 ball.onHit.push((b, kind, v) => sound.play(kind === 'ground' ? 'bounce' : 'wall', b.pos.clone(), Math.min(1, v / 5)));
-dog.onBark.push((dg) => sound.play('bark', up(dg.pos, 0.5)));
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => sound.resume());
 
 // collider outlines for the B key
@@ -174,8 +166,7 @@ function click(mx, my) {
   }
   const ray = mouseRay(mx, my, innerWidth, innerHeight, camera);
   let best = null, bestT = Infinity;
-  const pickable = [...props, { obj: d.obj, box: new THREE.Box3().setFromObject(d.obj) }];
-  for (const it of pickable) {
+  for (const it of props) {
     const t = rayAABB(ray, it.box);
     if (t !== null && t < bestT) { best = it.obj; bestT = t; }
   }
@@ -309,14 +300,13 @@ function step(dt) {
     stuck = moved < 0.3 * Player.WALK * dt ? stuck + dt : 0;
     if (stuck > 0.6) walkTarget = null;
   }
-  dog.update(dt, player.pos);
   ball.update(dt, colliders);
   marker.visible = walkTarget !== null;
   if (walkTarget) marker.position.copy(walkTarget).setY(0.02);
   updateCamera(dt);
   // third-person games put the ears on the character and turn them with the camera
   sound.setListener(up(player.pos, 1.4), camera.quaternion);
-  minimap.update({ player, dog, ball, walkTarget, mainCamera: camera, camYaw: cam.yaw });
+  minimap.update({ player, ball, walkTarget, mainCamera: camera, camYaw: cam.yaw });
 }
 
 function renderFrame() {
@@ -324,7 +314,6 @@ function renderFrame() {
   minimap.render(renderer);                   // HUD, drawn last on top
 }
 
-const hudDog = document.getElementById('dogstate');
 const hudFps = document.getElementById('fps');
 const clock = new THREE.Clock();
 let frames = 0, fpsTime = 0;
@@ -335,7 +324,6 @@ if (params.get('t')) {
   const n = Math.round(Number(params.get('t')) * 60);
   for (let i = 0; i < n; i++) step(1 / 60);
   renderer.setAnimationLoop(renderFrame);
-  hudDog.textContent = dog.state;
   if (sound.log) document.body.dataset.sounds = JSON.stringify(sound.log.map(([t, r]) => [Math.round(t * 100) / 100, r]));
   document.title = 'READY';
 } else {
@@ -343,7 +331,6 @@ if (params.get('t')) {
     const dt = Math.min(clock.getDelta(), 0.05);
     step(dt);
     renderFrame();
-    hudDog.textContent = dog.state;
     frames++; fpsTime += dt;
     if (fpsTime > 0.5) { hudFps.textContent = `${Math.round(frames / fpsTime)} fps`; frames = 0; fpsTime = 0; }
   });

@@ -291,7 +291,7 @@ class Renderer:
                     glDrawElements(GL_TRIANGLES, g["count"], GL_UNSIGNED_INT, None)
         glBindVertexArray(0)
 
-    def render(self, instances, view, proj, eye, shadow_center, selected=None):
+    def render(self, instances, view, proj, eye, shadow_center, selected=None, *, hide_from_view=None):
         light_vp = self.light_view_proj(shadow_center)
         # 1) shadow pass: depth from the sun
         glBindFramebuffer(GL_FRAMEBUFFER, self.shadow_fbo)
@@ -315,7 +315,11 @@ class Renderer:
         glViewport(0, 0, self.width, self.height)
         glClearColor(*self.fog, 1.0)
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
-        self._scene_pass(instances, view, proj, eye, self.fog_density, selected)
+        # 수정: 1인칭 카메라에서만 사람 모델을 숨기고 그림자에는 그대로 그린다.
+        visible = instances
+        if hide_from_view is not None:
+            visible = (inst for inst in instances if inst is not hide_from_view)
+        self._scene_pass(visible, view, proj, eye, self.fog_density, selected)
 
     def _scene_pass(self, instances, view, proj, eye, fog_density, selected=None):
         light_vp = self.light_vp

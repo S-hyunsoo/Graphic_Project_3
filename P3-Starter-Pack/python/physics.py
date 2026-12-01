@@ -68,7 +68,7 @@ class Ball:
     def __init__(self, inst):
         self.inst = inst         # the sphere instance that gets drawn
         self.vel = np.zeros(3)
-        self.held = True         # in someone's hand or mouth: physics off
+        self.launched = False     # physics starts with the first throw
         self.on_hit = []         # observers: f(ball, kind, speed), kind is "ground" or "wall"
         self.inst.pos[:] = (0, -10, 0)
 
@@ -76,31 +76,13 @@ class Ball:
     def pos(self):
         return self.inst.pos
 
-    @property
-    def speed(self):
-        return float(np.linalg.norm(self.vel))
-
-    @property
-    def resting(self):
-        return not self.held and self.pos[1] <= self.RADIUS + 1e-3 and self.speed < 0.6
-
     def throw(self, start, velocity):
         self.inst.pos[:] = start
         self.vel = np.array(velocity, float)
-        self.held = False
-
-    def hold_at(self, p):
-        self.held = True
-        self.vel[:] = 0
-        self.inst.pos[:] = p
-
-    def drop_at(self, p):
-        self.held = False
-        self.vel[:] = 0
-        self.inst.pos[:] = (p[0], self.RADIUS, p[2])
+        self.launched = True
 
     def update(self, dt, colliders):
-        if self.held:
+        if not self.launched:
             return
         # semi-implicit Euler: update velocity first, then position
         self.vel[1] -= self.GRAVITY * dt

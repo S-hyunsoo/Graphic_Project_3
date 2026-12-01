@@ -37,19 +37,10 @@
   ],
   "rotY": 0
  },
- "dog": {
-  "model": "cube-pets/animal-dog.glb",
-  "pos": [
-   10,
-   0,
-   -6
-  ],
-  "home": [
-   10,
-   0,
-   -6
-  ],
-  "wanderRadius": 4
+ "parrot": {
+  "model": "cube-pets/animal-parrot.glb",
+  "pos": [2, 4, 1],
+  "rotY": 180
  },
  "props": [
   {

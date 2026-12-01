@@ -1,7 +1,7 @@
 [project]
 name = "p3-starter-python"
 version = "1.0.0"
-description = "P3 starter: Kenney assets, glTF loader, shadows, skinning, a friendly dog"
+description = "P3 starter: Kenney assets, glTF loader, shadows, skinning"
 requires-python = ">=3.10"
 dependencies = [
     "pygame-ce>=2.5",

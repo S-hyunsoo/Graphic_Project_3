@@ -3,7 +3,7 @@
   - glViewport + glScissor restrict drawing (and glClear) to the corner rectangle
   - the camera looks straight down with "up" = -Z, so north is up on the map
   - only objects whose AABB overlaps the map square are drawn (simple culling)
-  - icons (player arrow, view wedge, dog, ball, walk target) are flat shapes on top
+  - icons (character arrows, view wedge, ball, walk target) are flat shapes on top
   - clicking the map makes the player walk to that spot
 The three.js track does the same in web/minimap.js.
 """
@@ -68,7 +68,8 @@ class Minimap:
     def draw(self, game):
         r = game.renderer
         p = game.player
-        self.center = p.pos.copy()
+        # 수정: 미니맵은 현재 조작 중인 캐릭터를 중심으로 그린다.
+        self.center = game.active_actor.pos.copy()
         self.center[1] = 0
         view, proj = self.camera()
         r.begin_inset(self.left, self.height - self.top - SIZE, SIZE, SIZE)
@@ -77,13 +78,14 @@ class Minimap:
 
         s = RANGE * 0.07                                   # icon size in metres (about 8 px)
         y = 40.0
-        # what the main camera sees: a wedge of the horizontal field of view
-        half = math.atan(math.tan(math.radians(game.cam.fovy) / 2) * self.width / self.height)
-        yaw = math.atan2(*game.cam.forward_xz()[[0, 2]])
-        wedge = []
-        for a in (yaw - half, yaw + half):
-            wedge += [(p.pos[0], y, p.pos[2]), (p.pos[0] + 12 * math.sin(a), y, p.pos[2] + 12 * math.cos(a))]
-        r.draw_shapes(wedge, GL_LINES, view, proj, (1.0, 1.0, 1.0))
+        # 탑다운 직교 시점에는 사람의 원근 시야 부채꼴을 그리지 않는다.
+        if not game.controlling_parrot:
+            half = math.atan(math.tan(math.radians(game.cam.fovy) / 2) * self.width / self.height)
+            yaw = math.atan2(*game.cam.forward_xz()[[0, 2]])
+            wedge = []
+            for a in (yaw - half, yaw + half):
+                wedge += [(p.pos[0], y, p.pos[2]), (p.pos[0] + 12 * math.sin(a), y, p.pos[2] + 12 * math.cos(a))]
+            r.draw_shapes(wedge, GL_LINES, view, proj, (1.0, 1.0, 1.0))
         if game.walk_target is not None:
             t = game.walk_target
             ring = []
@@ -92,13 +94,13 @@ class Minimap:
                 ring += [(t[0] + s * 0.6 * math.cos(a0), y, t[2] + s * 0.6 * math.sin(a0)),
                          (t[0] + s * 0.6 * math.cos(a1), y, t[2] + s * 0.6 * math.sin(a1))]
             r.draw_shapes(ring, GL_LINES, view, proj, (0.2, 1.0, 0.4))
-        if not game.ball.held or game.dog.state == "RETURN":
+        if game.ball.launched:
             b = game.ball.pos
             r.draw_shapes(disc(b, s * 0.55, y=y), GL_TRIANGLES, view, proj, (0.1, 0.1, 0.1))
             r.draw_shapes(disc(b, s * 0.4, y=y), GL_TRIANGLES, view, proj, (0.9, 0.1, 0.06))
-        d = game.dog.pos
-        r.draw_shapes(disc(d, s * 0.75, y=y), GL_TRIANGLES, view, proj, (0.1, 0.1, 0.1))
-        r.draw_shapes(disc(d, s * 0.6, y=y), GL_TRIANGLES, view, proj, (0.95, 0.55, 0.15))
         r.draw_shapes(arrow(p.pos, p.inst.heading, s * 1.35, y), GL_TRIANGLES, view, proj, (0.1, 0.1, 0.1))
         r.draw_shapes(arrow(p.pos, p.inst.heading, s, y), GL_TRIANGLES, view, proj, (1.0, 0.85, 0.1))
+        if game.parrot is not None:
+            bird = game.parrot
+            r.draw_shapes(arrow(bird.pos, bird.inst.heading, s, y), GL_TRIANGLES, view, proj, (0.25, 0.9, 1.0))
         r.end_inset()

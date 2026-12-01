@@ -1,10 +1,11 @@
-"""P3 Starter: walk around a Kenney town with a dog that greets you and plays fetch.
+"""P3 Starter: explore a Kenney town as a human or a parrot.
 
 Controls
-  W A S D        move (relative to the camera)      Shift   sprint
+  W A S D        move (relative to the camera)      Ctrl    sprint
+  Alt            switch between the human and the parrot
+  Space          jump                              Mouse   look around
   F              throw the ball                     E       wave
-  Left click     select an object / walk to a spot on the ground or on the minimap
-  Left drag      turn the camera                    Wheel   zoom
+  Left click     select an object or walk toward the centre of the view
   B              show colliders                     F12     screenshot
   M              mute sound
   Esc            quit
@@ -22,8 +23,8 @@ import numpy as np
 import pygame
 from OpenGL.GL import GL_RGB, GL_UNSIGNED_BYTE, glReadPixels
 
-from actors import Dog, Player
-from camera import FollowCamera
+from actors import Parrot, Player
+from camera import FirstPersonCamera, FollowCamera, TopDownCamera
 from minimap import RANGE, Minimap
 from minimap import SIZE as MAP_SIZE
 from physics import Ball, mouse_ray, ray_aabb, ray_ground
@@ -33,6 +34,7 @@ from sound import Sound
 
 W, H = 1280, 720
 CLICK_PIXELS = 5        # a press that moves less than this is a click, not a camera drag
+ALT_KEYS = (pygame.K_LALT, pygame.K_RALT)
 
 
 def setup_window():
@@ -47,6 +49,11 @@ def setup_window():
     if os.environ.get("CG_SHOT") or os.environ.get("CG_REC"):
         flags |= pygame.HIDDEN
     pygame.display.set_mode((W, H), flags, vsync=1)
+
+
+def set_mouse_capture(captured):
+    pygame.event.set_grab(captured)
+    pygame.mouse.set_visible(not captured)
 
 
 def read_frame():
@@ -73,38 +80,70 @@ def collider_boxes(colliders):
 
 
 class Game:
-    def __init__(self):
+    def __init__(self, *, first_person=True):
         self.scene = scene = Scene()
         self.renderer = Renderer(W, H)
         self.renderer.set_environment(scene.sun)
         d = scene.data
         self.player = Player(scene.make(d["player"]), scene.colliders)
-        self.dog = Dog(scene.make(d["dog"]), d["dog"].get("home", d["dog"]["pos"]),
-                       d["dog"].get("wanderRadius", 4.0), scene.colliders)
         self.ball = Ball(Instance(SphereModel(Ball.RADIUS, (0.85, 0.08, 0.06))))
-        # observers: the player waves back when greeted, the dog chases a thrown ball
-        self.dog.on_greet.append(lambda dg: self.player.wave(toward=dg.pos.copy()))
-        self.player.on_throw.append(lambda pl: self.dog.ball_thrown(self.ball, pl.pos))
-        # sound effects are observers too: they react to the same events
+        # Sound effects subscribe to player and ball events.
         self.sound = snd = Sound()
         self.player.on_step.append(lambda pl: snd.play("step_" + scene.surface(pl.pos), pl.pos))
         self.player.on_throw.append(lambda pl: snd.play("throw", pl.pos + (0, 1.2, 0)))
         self.ball.on_hit.append(lambda b, kind, v: snd.play("bounce" if kind == "ground" else "wall",
                                                             b.pos, min(1.0, v / 5.0)))
-        self.dog.on_bark.append(lambda dg: snd.play("bark", dg.pos + (0, 0.5, 0)))
 
-        self.everything = [scene.ground] + scene.props + [self.player.inst, self.dog.inst, self.ball.inst]
+        self.everything = [scene.ground] + scene.props + [self.player.inst, self.ball.inst]
+        self.parrot = None
+        if first_person:
+            # 옛 장면 파일도 실행할 수 있도록 앵무새 설정이 없으면 사람 근처에서 시작한다.
+            parrot_desc = d.get("parrot") or {
+                "model": "cube-pets/animal-parrot.glb",
+                "pos": (self.player.pos[0] + 2, 4, self.player.pos[2] - 5),
+                "rotY": 180,
+            }
+            inst = scene.make(parrot_desc)
+            lo, hi = inst.aabb()
+            self.parrot = Parrot(inst, scene.colliders_at_height(lo[1], hi[1]))
+            self.everything.append(inst)
         for inst in self.everything:
             self.renderer.upload(inst.model)
-        self.pickable = scene.props + [self.dog.inst]
 
-        self.cam = FollowCamera(yaw=math.radians(d.get("camera", {}).get("yaw", 0)))
-        self.cam.target = self.player.pos + (0, 1.4, 0)
+        # 수정: 일반 플레이는 1인칭으로 시작하고 기존 시연에는 추적 카메라를 사용한다.
+        self.first_person = first_person
+        self.active_actor = self.player
+        yaw = math.radians(d.get("camera", {}).get("yaw", 0))
+        if first_person:
+            self.human_cam = FirstPersonCamera(yaw=yaw)
+            self.human_cam.follow(self.player.pos, 0.0)
+            self.parrot_cam = TopDownCamera()
+            self.parrot_cam.follow(self.parrot.pos, 0.0)
+        else:
+            self.human_cam = FollowCamera(yaw=yaw)
+            self.human_cam.target = self.player.pos + (0, 1.4, 0)
         self.selected = None        # picked Instance
         self.walk_target = None     # click-to-move goal on the ground
         self.stuck = 0.0
         self.show_boxes = False
         self.minimap = Minimap(W, H)
+
+    @property
+    def controlling_parrot(self):
+        return self.active_actor is self.parrot
+
+    @property
+    def cam(self):
+        return self.parrot_cam if self.controlling_parrot else self.human_cam
+
+    def switch_character(self):
+        # 추가: 위치와 시선은 각 캐릭터에 남겨 두고 조작 대상과 카메라를 함께 전환한다.
+        if self.parrot is None:
+            return
+        self.active_actor = self.player if self.controlling_parrot else self.parrot
+        self.walk_target = None
+        self.stuck = 0.0
+        self.cam.follow(self.active_actor.pos, 0.0)
 
     # -- input -------------------------------------------------------------
     def click(self, mx, my):
@@ -116,7 +155,7 @@ class Game:
             return
         o, d = mouse_ray(mx, my, W, H, self.cam.view(), self.cam.proj(W / H))
         best, best_t = None, math.inf
-        for inst in self.pickable:
+        for inst in self.scene.props:
             t = ray_aabb(o, d, *inst.aabb())
             if t is not None and t < best_t:
                 best, best_t = inst, t
@@ -137,6 +176,7 @@ class Game:
         self.player.throw(self.ball, self.cam.forward_xz())
 
     def move_input(self, keys):
+        # 기존 WASD 계산은 활성 카메라의 수평 방향을 사용하므로 위아래를 봐도 지상으로 이동한다.
         fwd = self.cam.forward_xz()
         right = np.array([-fwd[2], 0, fwd[0]])
         move = (fwd * (keys[pygame.K_w] - keys[pygame.K_s])
@@ -155,22 +195,31 @@ class Game:
     # -- frame -------------------------------------------------------------
     def update(self, dt, move, sprint):
         before = self.player.pos.copy()
-        self.player.update(dt, move, sprint)
+        # 수정: 비활성 캐릭터는 이동 입력 없이 점프 물리와 애니메이션만 계속 갱신한다.
+        idle = np.zeros(3)
+        self.player.update(dt, idle if self.controlling_parrot else move, sprint)
+        if self.parrot is not None:
+            self.parrot.update(dt, move if self.controlling_parrot else idle)
         if self.walk_target is not None:              # blocked by a wall for a while: give up
             moved = np.linalg.norm((self.player.pos - before)[[0, 2]])
             self.stuck = self.stuck + dt if moved < 0.3 * Player.WALK * dt else 0.0
             if self.stuck > 0.6:
                 self.walk_target = None
-        self.dog.update(dt, self.player.pos)
         self.ball.update(dt, self.scene.colliders)
-        self.cam.follow(self.player.pos, dt)
-        # third-person games put the ears on the character and turn them with the camera
+        self.cam.follow(self.active_actor.pos, dt)
+        # 수정: 1인칭에서는 음향 위치도 카메라와 같은 눈높이를 사용한다.
         f = self.cam.forward_xz()
-        self.sound.listener(self.player.pos + (0, 1.4, 0), np.array([-f[2], 0.0, f[0]]))
+        if self.controlling_parrot:
+            ears = self.parrot.pos
+        else:
+            ears = self.cam.eye if self.first_person else self.player.pos + (0, 1.4, 0)
+        self.sound.listener(ears, np.array([-f[2], 0.0, f[0]]))
 
     def draw(self):
         view, proj = self.cam.view(), self.cam.proj(W / H)
-        self.renderer.render(self.everything, view, proj, self.cam.eye, self.player.pos, self.selected)
+        hidden = self.player.inst if self.first_person and not self.controlling_parrot else None
+        self.renderer.render(self.everything, view, proj, self.cam.eye, self.active_actor.pos, self.selected,
+                             hide_from_view=hidden)
         if self.show_boxes:
             self.renderer.draw_boxes(collider_boxes(self.scene.colliders), view, proj, (1.0, 0.25, 0.2))
         if self.walk_target is not None:
@@ -232,12 +281,14 @@ class Demo:
 
 def main():
     setup_window()
-    game = Game()
-    cam = game.cam
-    if os.environ.get("CG_CAM"):
-        y, p, r = (float(v) for v in os.environ["CG_CAM"].split(","))
+    cam_override = os.environ.get("CG_CAM")
+    demo_path = os.environ.get("CG_DEMO")
+    game = Game(first_person=not (cam_override or demo_path))
+    cam = game.human_cam
+    if cam_override:
+        y, p, r = (float(v) for v in cam_override.split(","))
         cam.yaw, cam.pitch, cam.dist = math.radians(y), p, r
-    demo = Demo(os.environ["CG_DEMO"], game) if os.environ.get("CG_DEMO") else None
+    demo = Demo(demo_path, game) if demo_path else None
     shot = os.environ.get("CG_SHOT")
     shot_sec = float(os.environ.get("CG_SHOT_SEC", "1.0"))
     rec = None
@@ -248,12 +299,17 @@ def main():
                                 "-movflags", "+faststart", os.environ["CG_REC"]],
                                stdin=subprocess.PIPE)
     fixed_step = bool(shot or rec)
+    # 추가: 일반 플레이에서 마우스의 상대 이동을 읽고, 창이 포커스를 잃으면 마우스를 놓아준다.
+    capture_mouse = game.first_person and not fixed_step
+    if capture_mouse and pygame.key.get_focused():
+        set_mouse_capture(True)
     if rec:
         game.sound.log = []                 # record sound events, mixed into the video afterwards
 
     clock = pygame.time.Clock()
     sim_t, fps_t, frame = 0.0, 0.0, 0
     press, dragged = None, 0
+    held_alt = set()
     print(__doc__)
     running = True
     while running:
@@ -266,16 +322,41 @@ def main():
             if e.type == pygame.QUIT or (e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE):
                 running = False
             elif e.type == pygame.KEYDOWN:
-                if e.key == pygame.K_b:
+                if e.key in ALT_KEYS:
+                    # 왼쪽과 오른쪽 Alt 중 하나를 처음 눌렀을 때만 전환한다.
+                    if not held_alt:
+                        game.switch_character()
+                        if capture_mouse:
+                            set_mouse_capture(pygame.key.get_focused() and not game.controlling_parrot)
+                    held_alt.add(e.key)
+                elif e.key == pygame.K_SPACE and not game.controlling_parrot:
+                    game.player.jump()
+                elif e.key == pygame.K_b:
                     game.show_boxes = not game.show_boxes
-                elif e.key == pygame.K_f:
+                elif e.key == pygame.K_f and not game.controlling_parrot:
                     game.throw()
-                elif e.key == pygame.K_e:
+                elif e.key == pygame.K_e and not game.controlling_parrot:
                     game.player.wave()
                 elif e.key == pygame.K_m:
                     game.sound.toggle_mute()
                 elif e.key == pygame.K_F12:
                     screenshot(f"shot_{time.strftime('%H%M%S')}.png")
+            elif e.type == pygame.KEYUP and e.key in ALT_KEYS:
+                held_alt.discard(e.key)
+            elif e.type == pygame.WINDOWFOCUSLOST:
+                held_alt.clear()
+                if capture_mouse:
+                    set_mouse_capture(False)
+            elif e.type == pygame.WINDOWFOCUSGAINED and capture_mouse:
+                set_mouse_capture(not game.controlling_parrot)
+            elif game.first_person:
+                # 수정: 앵무새 탑다운 시점은 마우스 이동과 휠의 영향을 받지 않는다.
+                if capture_mouse and not game.controlling_parrot and pygame.event.get_grab():
+                    if e.type == pygame.MOUSEMOTION:
+                        cam.rotate(*e.rel)
+                    elif e.type == pygame.MOUSEBUTTONUP and e.button == 1:
+                        game.click(W / 2, H / 2)
+            # 기존 드래그·휠·커서 클릭은 추적 카메라 모드에서만 처리한다.
             elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
                 press, dragged = e.pos, 0
             elif e.type == pygame.MOUSEMOTION and e.buttons[0]:
@@ -293,7 +374,8 @@ def main():
         if demo:
             demo.step(sim_t, dt)
             running = running and not demo.done
-        game.update(dt, game.move_input(keys), keys[pygame.K_LSHIFT] or keys[pygame.K_RSHIFT])
+        sprint = keys[pygame.K_LCTRL] or keys[pygame.K_RCTRL]
+        game.update(dt, game.move_input(keys), sprint)
         game.draw()
 
         if rec and frame % 2 == 0:
@@ -301,7 +383,6 @@ def main():
         frame += 1
         if shot and sim_t >= shot_sec:
             screenshot(shot)
-            print("dog state:", game.dog.state, "dog pos:", np.round(game.dog.pos, 2))
             running = False
         pygame.display.flip()
 
@@ -309,7 +390,8 @@ def main():
         if fps_t > 0.5:
             fps_t = 0
             sel = f"  |  selected: {game.selected.name}" if game.selected else ""
-            pygame.display.set_caption(f"P3 Starter  |  {clock.get_fps():.0f} fps  |  dog: {game.dog.state}{sel}")
+            actor = "Parrot" if game.controlling_parrot else "Human"
+            pygame.display.set_caption(f"P3 Starter  |  {actor}  |  {clock.get_fps():.0f} fps{sel}")
     if rec:
         rec.stdin.close()
         rec.wait()

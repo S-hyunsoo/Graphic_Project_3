@@ -116,8 +116,14 @@ class Scene:
             self.data = json.load(f)
         self.kit_scale = self.data.get("kitScale", {})
         self.props = [self.make(p) for p in self.data["props"]]
-        # ground-plane colliders for walking and for the ball (see physics.py)
-        self.colliders = [c for c in (make_collider(i.name, *i.aabb(), i.pos) for i in self.props) if c]
+        # 수정: 지상 충돌 형식을 재사용하고 비행용 월드 높이 범위도 보관한다.
+        self._collider_heights = []
+        for inst in self.props:
+            lo, hi = inst.aabb()
+            collider = make_collider(inst.name, lo, hi, inst.pos)
+            if collider is not None:
+                self._collider_heights.append((collider, lo[1], hi[1]))
+        self.colliders = [collider for collider, _, _ in self._collider_heights]
         # hard ground (roads, pavements, plazas) for footstep sounds: footprints of road and tile pieces
         self.hard_ground = [(i.aabb()[0][[0, 2]], i.aabb()[1][[0, 2]]) for i in self.props
                             if "road" in i.name or "tile" in i.name]
@@ -125,6 +131,9 @@ class Scene:
         # 2 cm below y = 0, so road tiles (surface at y = 0) never fight with the grass
         self.ground = Instance(PlaneModel(g["size"], srgb_hex_to_linear(g["color"])), (0, -0.02, 0))
         self.sun = self.data.get("sun", {"direction": [-0.4, -1.0, -0.3]})
+
+    def colliders_at_height(self, bottom, top):
+        return [collider for collider, lo, hi in self._collider_heights if lo < top and hi > bottom]
 
     def surface(self, p):
         """'hard' on roads and paving, 'grass' elsewhere."""

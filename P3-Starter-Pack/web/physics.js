@@ -64,20 +64,15 @@ export class Ball {
   constructor(mesh) {
     this.mesh = mesh;          // the sphere that gets drawn
     this.vel = new THREE.Vector3();
-    this.held = true;          // in someone's hand or mouth: physics off
+    this.launched = false;     // physics starts with the first throw
     this.onHit = [];           // observers: f(ball, kind, speed), kind is 'ground' or 'wall'
     mesh.position.set(0, -10, 0);
   }
   get pos() { return this.mesh.position; }
-  get speed() { return this.vel.length(); }
-  get resting() { return !this.held && this.pos.y <= Ball.RADIUS + 1e-3 && this.speed < 0.6; }
-
-  throw(start, velocity) { this.pos.copy(start); this.vel.copy(velocity); this.held = false; }
-  holdAt(p) { this.held = true; this.vel.set(0, 0, 0); this.pos.copy(p); }
-  dropAt(p) { this.held = false; this.vel.set(0, 0, 0); this.pos.set(p.x, Ball.RADIUS, p.z); }
+  throw(start, velocity) { this.pos.copy(start); this.vel.copy(velocity); this.launched = true; }
 
   update(dt, colliders) {
-    if (this.held) return;
+    if (!this.launched) return;
     // semi-implicit Euler: update velocity first, then position
     this.vel.y -= Ball.GRAVITY * dt;
     this.pos.addScaledVector(this.vel, dt);
