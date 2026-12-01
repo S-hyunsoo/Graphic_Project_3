@@ -46,7 +46,7 @@ python -m http.server 8000
 
 Python 일반 실행은 사람의 1인칭 시점으로 시작합니다. 마우스를 움직여 시점을 돌리고, Space로 점프합니다. 왼쪽 클릭은 화면 중앙의 물체를 선택하거나 중앙이 가리키는 바닥으로 이동합니다. 창 포커스가 풀리면 마우스가 해제됩니다.
 
-Alt를 누르면 사람과 앵무새를 전환합니다. 앵무새는 마을에서 4m 고도로 날기 시작합니다. WASD로 이동하며, 북쪽이 위인 탑다운 화면은 고정된 각도와 배율로 앵무새를 따라갑니다.
+Alt를 누르면 사람과 앵무새를 전환합니다. 앵무새도 눈높이의 1인칭 시점으로 보며, 마우스를 움직여 시선을 돌립니다. WASD는 시선 방향을 기준으로 수평 이동합니다. 4m 고도에서 시작하며 Space로 상승하고 Shift로 하강합니다. 비행 고도는 1~12m입니다.
 
 아래 표의 마우스 드래그·휠·미니맵 클릭은 웹과 Python의 기존 3인칭 시연 모드에 적용됩니다.
 
@@ -70,7 +70,7 @@ Alt를 누르면 사람과 앵무새를 전환합니다. 앵무새는 마을에�
 - **애니메이션:** 노드 TRS keyframe 보간(위치, 크기는 선형, 회전은 slerp), 동작 사이 cross-fade
 - **GPU skinning:** 사람 캐릭터는 skinned mesh입니다(관절 7개).
 - **조명:** 태양(directional light), 거리 안개, ACES tone mapping. 주변광은 Python 트랙이 하늘과 땅 색의 hemisphere ambient와 Blinn-Phong, three.js 트랙이 HDRI 환경광과 PBR(MeshStandardMaterial)
-- **그림자:** 플레이어를 따라다니는 shadow map(2048²). Python 트랙은 3×3 PCF를 셰이더에 직접 구현, three.js 트랙은 PCFSoftShadowMap
+- **그림자:** Python 트랙은 조작 중인 캐릭터를 중심으로 가로·세로 96m를 투영하는 4096² 그림자 맵과 3×3 PCF를 사용합니다. 투영 경계에서 그림자가 서서히 옅어집니다. 웹은 2048² PCFSoftShadowMap을 사용합니다.
 - **3인칭 카메라:** 플레이어를 부드럽게 따라가는 orbit 카메라
 - **충돌:** 집, 차, 울타리는 AABB를 바닥에 투영한 사각형, 나무는 줄기 크기의 원. 캐릭터(원)를 밀어내는 방식이라 벽을 따라 미끄러집니다(`physics.py` `push_out`, `physics.js` `pushOut`). 꽃, 풀, 길처럼 낮은 물체는 막지 않습니다.
 - **공:** 중력과 semi-implicit Euler 적분, 땅과 벽에서 튀기(반발 계수), 굴러가며 느려지기(마찰)

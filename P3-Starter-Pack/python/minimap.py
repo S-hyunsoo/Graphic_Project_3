@@ -78,14 +78,14 @@ class Minimap:
 
         s = RANGE * 0.07                                   # icon size in metres (about 8 px)
         y = 40.0
-        # 탑다운 직교 시점에는 사람의 원근 시야 부채꼴을 그리지 않는다.
-        if not game.controlling_parrot:
-            half = math.atan(math.tan(math.radians(game.cam.fovy) / 2) * self.width / self.height)
-            yaw = math.atan2(*game.cam.forward_xz()[[0, 2]])
-            wedge = []
-            for a in (yaw - half, yaw + half):
-                wedge += [(p.pos[0], y, p.pos[2]), (p.pos[0] + 12 * math.sin(a), y, p.pos[2] + 12 * math.cos(a))]
-            r.draw_shapes(wedge, GL_LINES, view, proj, (1.0, 1.0, 1.0))
+        # 조작 중인 캐릭터의 시야 방향을 미니맵에 표시한다.
+        half = math.atan(math.tan(math.radians(game.cam.fovy) / 2) * self.width / self.height)
+        yaw = math.atan2(*game.cam.forward_xz()[[0, 2]])
+        x, _, z = self.center
+        wedge = []
+        for a in (yaw - half, yaw + half):
+            wedge += [(x, y, z), (x + 12 * math.sin(a), y, z + 12 * math.cos(a))]
+        r.draw_shapes(wedge, GL_LINES, view, proj, (1.0, 1.0, 1.0))
         if game.walk_target is not None:
             t = game.walk_target
             ring = []

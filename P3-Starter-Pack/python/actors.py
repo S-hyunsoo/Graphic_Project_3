@@ -110,10 +110,18 @@ class Parrot:
     SPEED = 5.0
     TURN = 12.0
     RADIUS = 0.6
+    CLIMB_SPEED = 3.0
+    MIN_ALTITUDE = 1.0
+    MAX_ALTITUDE = 12.0
 
-    def __init__(self, inst, colliders):
+    def __init__(self, inst, collider_heights):
         self.inst = inst
-        self.colliders = colliders
+        self.pos[1] = np.clip(self.pos[1], self.MIN_ALTITUDE, self.MAX_ALTITUDE)
+        lo, hi = inst.aabb()
+        feet_offset, top_offset = lo[1] - self.pos[1], hi[1] - self.pos[1]
+        # 앵무새의 몸 전체 높이를 반영해 장애물마다 겹치는 고도 구간을 구한다.
+        self.blocked_altitudes = [(collider, bottom - top_offset, top - feet_offset)
+                                  for collider, bottom, top in collider_heights]
         self.anim = inst.animator
         if self.anim is not None:
             self._start_flight_animation()
@@ -140,11 +148,32 @@ class Parrot:
             clips[name] = clip
         self.anim.play(name, fade=0.0)
 
-    def update(self, dt, move):
-        # 추가: XZ로만 이동해 시작 고도를 유지하고 높은 장애물과 충돌한다.
+    def _move_vertical(self, dy):
+        altitude = self.pos[1]
+        target = np.clip(altitude + dy, self.MIN_ALTITUDE, self.MAX_ALTITUDE)
+        # 이동 구간에 지붕이나 천장이 있으면 처음 닿는 높이에서 멈춘다.
+        for collider, lower, upper in self.blocked_altitudes:
+            if altitude <= lower < target:
+                boundary = lower
+            elif target < upper <= altitude:
+                boundary = upper
+            else:
+                continue
+            probe = self.pos.copy()
+            push_out(probe, self.RADIUS, (collider,))
+            if abs(probe[0] - self.pos[0]) > 1e-9 or abs(probe[2] - self.pos[2]) > 1e-9:
+                target = boundary
+        self.pos[1] = target
+
+    def update(self, dt, move, vertical=0):
+        # 수평 이동은 현재 고도에 걸치는 장애물로만 막는다.
         if move[0] or move[2]:
             self.pos[[0, 2]] += move[[0, 2]] * self.SPEED * dt
-            push_out(self.pos, self.RADIUS, self.colliders)
+            colliders = (collider for collider, lower, upper in self.blocked_altitudes
+                         if lower < self.pos[1] < upper)
+            push_out(self.pos, self.RADIUS, colliders)
             self.inst.heading = turn_toward(self.inst.heading, heading_of(move), self.TURN, dt)
+        if vertical:
+            self._move_vertical(vertical * self.CLIMB_SPEED * dt)
         if self.anim is not None:
             self.anim.update(dt)

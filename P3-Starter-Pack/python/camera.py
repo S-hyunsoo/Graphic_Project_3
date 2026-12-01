@@ -89,14 +89,14 @@ class FollowCamera:
 
 
 class FirstPersonCamera:
-    # 추가: 사람의 눈높이에서 회전하며 점프 높이도 즉시 따라간다.
-    EYE_HEIGHT = 1.6
+    # 캐릭터별 눈높이를 사용하고 점프와 비행 고도를 즉시 따라간다.
     MAX_PITCH = math.radians(89)
     fovy = 60.0
 
-    def __init__(self, yaw=0.0):
+    def __init__(self, yaw=0.0, *, eye_height=1.6):
         self.yaw = yaw
         self.pitch = 0.0
+        self.eye_height = eye_height
         self.eye = np.zeros(3)
 
     def rotate(self, dx, dy):
@@ -104,7 +104,7 @@ class FirstPersonCamera:
         self.pitch = max(-self.MAX_PITCH, min(self.MAX_PITCH, self.pitch - dy * 0.005))
 
     def follow(self, p, _dt):
-        self.eye = np.asarray(p, float) + (0, self.EYE_HEIGHT, 0)
+        self.eye = np.asarray(p, float) + (0, self.eye_height, 0)
 
     def forward_xz(self):
         return np.array([-math.sin(self.yaw), 0.0, -math.cos(self.yaw)])
@@ -116,25 +116,3 @@ class FirstPersonCamera:
 
     def proj(self, aspect):
         return perspective(self.fovy, aspect, 0.1, 300.0)
-
-
-class TopDownCamera:
-    # 추가: 북쪽이 위인 직교 카메라로 앵무새의 위치만 따라간다.
-    HEIGHT = 24.0
-    HALF_HEIGHT = 9.0
-
-    def __init__(self):
-        self.eye = np.array([0.0, self.HEIGHT, 0.0])
-
-    def follow(self, p, _dt):
-        self.eye = np.asarray(p, float) + (0, self.HEIGHT, 0)
-
-    def forward_xz(self):
-        return np.array([0.0, 0.0, -1.0])
-
-    def view(self):
-        return look_at(self.eye, self.eye - (0, 1, 0), up=self.forward_xz())
-
-    def proj(self, aspect):
-        h = self.HALF_HEIGHT
-        return ortho(-h * aspect, h * aspect, -h, h, 0.1, 160.0)

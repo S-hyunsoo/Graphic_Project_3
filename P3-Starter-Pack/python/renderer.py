@@ -10,7 +10,9 @@ from OpenGL.GL import *  # noqa: F401,F403
 from camera import look_at, ortho
 
 MAX_JOINTS = 32
-SHADOW_SIZE = 2048
+# 투영 폭을 48m에서 96m로 넓히고 텍셀당 월드 크기를 유지한다.
+SHADOW_EXTENT = 48.0
+SHADOW_SIZE = 4096
 
 VS = """
 #version 330 core
@@ -56,14 +58,17 @@ out vec4 frag;
 
 float shadow_factor(vec3 n) {
     vec3 p = v_light.xyz / v_light.w * 0.5 + 0.5;
-    if (p.z > 1.0) return 1.0;
+    // 그림자 맵 가장자리에서 빛으로 점차 전환해 경계가 선으로 드러나는 것을 줄인다.
+    vec2 edge = min(p.xy, 1.0 - p.xy);
+    float coverage = smoothstep(0.0, 0.08, min(edge.x, edge.y));
+    if (p.z < 0.0 || p.z > 1.0 || coverage <= 0.0) return 1.0;
     float bias = max(0.0015 * (1.0 - dot(n, -u_sun_dir)), 0.0004);
     float s = 0.0;
     vec2 texel = 1.0 / vec2(textureSize(u_shadow, 0));
     for (int x = -1; x <= 1; ++x)          // 3x3 PCF; each tap is also
         for (int y = -1; y <= 1; ++y)      // a 2x2 hardware comparison
             s += texture(u_shadow, vec3(p.xy + vec2(x, y) * texel, p.z - bias));
-    return s / 9.0;
+    return mix(1.0, s / 9.0, coverage);
 }
 
 void main() {
@@ -256,7 +261,7 @@ class Renderer:
         glBindFramebuffer(GL_FRAMEBUFFER, 0)
 
     # -- drawing -----------------------------------------------------------
-    def light_view_proj(self, center, extent=24.0):
+    def light_view_proj(self, center, extent=SHADOW_EXTENT):
         """Orthographic sun camera that covers a square around `center`."""
         # snap to shadow texels so shadows do not shimmer while the player moves
         texel = 2 * extent / SHADOW_SIZE
@@ -315,7 +320,7 @@ class Renderer:
         glViewport(0, 0, self.width, self.height)
         glClearColor(*self.fog, 1.0)
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
-        # 수정: 1인칭 카메라에서만 사람 모델을 숨기고 그림자에는 그대로 그린다.
+        # 1인칭 화면에서는 조작 중인 캐릭터를 숨기고 그림자에는 그대로 그린다.
         visible = instances
         if hide_from_view is not None:
             visible = (inst for inst in instances if inst is not hide_from_view)

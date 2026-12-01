@@ -3,9 +3,10 @@
 Controls
   W A S D        move (relative to the camera)      Ctrl    sprint
   Alt            switch between the human and the parrot
-  Space          jump                              Mouse   look around
+  Space          jump / ascend (parrot)            Mouse   look around
+  Shift          descend (parrot)
   F              throw the ball                     E       wave
-  Left click     select an object or walk toward the centre of the view
+  Left click     select an object or walk toward the centre of the view (human)
   B              show colliders                     F12     screenshot
   M              mute sound
   Esc            quit
@@ -24,7 +25,7 @@ import pygame
 from OpenGL.GL import GL_RGB, GL_UNSIGNED_BYTE, glReadPixels
 
 from actors import Parrot, Player
-from camera import FirstPersonCamera, FollowCamera, TopDownCamera
+from camera import FirstPersonCamera, FollowCamera
 from minimap import RANGE, Minimap
 from minimap import SIZE as MAP_SIZE
 from physics import Ball, mouse_ray, ray_aabb, ray_ground
@@ -43,6 +44,8 @@ def setup_window():
     pygame.display.gl_set_attribute(pygame.GL_CONTEXT_MINOR_VERSION, 3)
     pygame.display.gl_set_attribute(pygame.GL_CONTEXT_PROFILE_MASK, pygame.GL_CONTEXT_PROFILE_CORE)
     pygame.display.gl_set_attribute(pygame.GL_CONTEXT_FLAGS, pygame.GL_CONTEXT_FORWARD_COMPATIBLE_FLAG)  # macOS
+    # 높은 시점에서 2cm 차이의 도로와 잔디가 같은 깊이로 기록되는 현상을 줄인다.
+    pygame.display.gl_set_attribute(pygame.GL_DEPTH_SIZE, 24)
     pygame.display.gl_set_attribute(pygame.GL_MULTISAMPLEBUFFERS, 1)
     pygame.display.gl_set_attribute(pygame.GL_MULTISAMPLESAMPLES, 4)
     flags = pygame.OPENGL | pygame.DOUBLEBUF
@@ -104,8 +107,7 @@ class Game:
                 "rotY": 180,
             }
             inst = scene.make(parrot_desc)
-            lo, hi = inst.aabb()
-            self.parrot = Parrot(inst, scene.colliders_at_height(lo[1], hi[1]))
+            self.parrot = Parrot(inst, scene.collider_heights)
             self.everything.append(inst)
         for inst in self.everything:
             self.renderer.upload(inst.model)
@@ -117,7 +119,11 @@ class Game:
         if first_person:
             self.human_cam = FirstPersonCamera(yaw=yaw)
             self.human_cam.follow(self.player.pos, 0.0)
-            self.parrot_cam = TopDownCamera()
+            # 앵무새 모델의 머리 높이와 시작 방향에 맞춰 수평 시선으로 시작한다.
+            bird = self.parrot.inst
+            lo, hi = bird.aabb()
+            eye_height = lo[1] + 0.85 * (hi[1] - lo[1]) - bird.pos[1]
+            self.parrot_cam = FirstPersonCamera(yaw=bird.heading - math.pi, eye_height=eye_height)
             self.parrot_cam.follow(self.parrot.pos, 0.0)
         else:
             self.human_cam = FollowCamera(yaw=yaw)
@@ -193,13 +199,14 @@ class Game:
         return move / n if n > 0 else move
 
     # -- frame -------------------------------------------------------------
-    def update(self, dt, move, sprint):
+    def update(self, dt, move, sprint, *, vertical=0):
         before = self.player.pos.copy()
         # 수정: 비활성 캐릭터는 이동 입력 없이 점프 물리와 애니메이션만 계속 갱신한다.
         idle = np.zeros(3)
         self.player.update(dt, idle if self.controlling_parrot else move, sprint)
         if self.parrot is not None:
-            self.parrot.update(dt, move if self.controlling_parrot else idle)
+            self.parrot.update(dt, move if self.controlling_parrot else idle,
+                               vertical if self.controlling_parrot else 0)
         if self.walk_target is not None:              # blocked by a wall for a while: give up
             moved = np.linalg.norm((self.player.pos - before)[[0, 2]])
             self.stuck = self.stuck + dt if moved < 0.3 * Player.WALK * dt else 0.0
@@ -209,15 +216,12 @@ class Game:
         self.cam.follow(self.active_actor.pos, dt)
         # 수정: 1인칭에서는 음향 위치도 카메라와 같은 눈높이를 사용한다.
         f = self.cam.forward_xz()
-        if self.controlling_parrot:
-            ears = self.parrot.pos
-        else:
-            ears = self.cam.eye if self.first_person else self.player.pos + (0, 1.4, 0)
+        ears = self.cam.eye if self.first_person else self.player.pos + (0, 1.4, 0)
         self.sound.listener(ears, np.array([-f[2], 0.0, f[0]]))
 
     def draw(self):
         view, proj = self.cam.view(), self.cam.proj(W / H)
-        hidden = self.player.inst if self.first_person and not self.controlling_parrot else None
+        hidden = self.active_actor.inst if self.first_person else None
         self.renderer.render(self.everything, view, proj, self.cam.eye, self.active_actor.pos, self.selected,
                              hide_from_view=hidden)
         if self.show_boxes:
@@ -326,8 +330,6 @@ def main():
                     # 왼쪽과 오른쪽 Alt 중 하나를 처음 눌렀을 때만 전환한다.
                     if not held_alt:
                         game.switch_character()
-                        if capture_mouse:
-                            set_mouse_capture(pygame.key.get_focused() and not game.controlling_parrot)
                     held_alt.add(e.key)
                 elif e.key == pygame.K_SPACE and not game.controlling_parrot:
                     game.player.jump()
@@ -348,13 +350,13 @@ def main():
                 if capture_mouse:
                     set_mouse_capture(False)
             elif e.type == pygame.WINDOWFOCUSGAINED and capture_mouse:
-                set_mouse_capture(not game.controlling_parrot)
+                set_mouse_capture(True)
             elif game.first_person:
-                # 수정: 앵무새 탑다운 시점은 마우스 이동과 휠의 영향을 받지 않는다.
-                if capture_mouse and not game.controlling_parrot and pygame.event.get_grab():
+                # 두 캐릭터 모두 마우스 이동으로 현재 1인칭 시점을 돌린다.
+                if capture_mouse and pygame.event.get_grab():
                     if e.type == pygame.MOUSEMOTION:
-                        cam.rotate(*e.rel)
-                    elif e.type == pygame.MOUSEBUTTONUP and e.button == 1:
+                        game.cam.rotate(*e.rel)
+                    elif e.type == pygame.MOUSEBUTTONUP and e.button == 1 and not game.controlling_parrot:
                         game.click(W / 2, H / 2)
             # 기존 드래그·휠·커서 클릭은 추적 카메라 모드에서만 처리한다.
             elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
@@ -375,7 +377,10 @@ def main():
             demo.step(sim_t, dt)
             running = running and not demo.done
         sprint = keys[pygame.K_LCTRL] or keys[pygame.K_RCTRL]
-        game.update(dt, game.move_input(keys), sprint)
+        # 누르고 있는 동안만 비행 고도를 바꾸며, 두 키를 같이 누르면 고도를 유지한다.
+        descend = keys[pygame.K_LSHIFT] or keys[pygame.K_RSHIFT]
+        vertical = int(keys[pygame.K_SPACE]) - int(descend)
+        game.update(dt, game.move_input(keys), sprint, vertical=vertical)
         game.draw()
 
         if rec and frame % 2 == 0:
