@@ -104,6 +104,11 @@ class Game:
         self.level.switches += 1
         self.cam.follow(self.active_actor.pos, 0)
 
+    def jump(self):
+        if not self.controlling_parrot and self.player.grounded:
+            self.player.jump()
+            self.level.record_tutorial_action(False, 'jump')
+
     def move_input(self, keys):
         fwd = self.cam.forward_xz()
         right = np.array([-fwd[2], 0, fwd[0]])
@@ -115,17 +120,25 @@ class Game:
     def update(self, dt, move, sprint=False, *, vertical=0):
         if self.paused or self.level.complete:
             return
+        bird = self.controlling_parrot
+        previous_pos = self.active_actor.pos.copy()
         idle = np.zeros(3)
-        self.player.update(dt, idle if self.controlling_parrot else move, sprint)
-        self.parrot.update(dt, move if self.controlling_parrot else idle,
-                           vertical if self.controlling_parrot else 0)
+        self.player.update(dt, idle if bird else move, sprint)
+        self.parrot.update(dt, move if bird else idle, vertical if bird else 0)
         self.level.constrain_human(self.player.pos)
         self.level.constrain_parrot(self.parrot.pos)
+        delta = self.active_actor.pos - previous_pos
+        if np.dot(delta, move) > 1e-6:
+            self.level.record_tutorial_action(bird, 'move')
+            if not bird and sprint:
+                self.level.record_tutorial_action(False, 'sprint')
+        if bird and vertical * delta[1] > 1e-6:
+            self.level.record_tutorial_action(True, 'ascend' if vertical > 0 else 'descend')
         self.cam.follow(self.active_actor.pos, dt)
         self.sound.time += dt
         fwd = self.cam.forward_xz()
         self.sound.listener(self.cam.eye, np.array([-fwd[2], 0, fwd[0]]))
-        self.level.update(dt, self.player.pos, self.controlling_parrot, self.player.grounded)
+        self.level.update(dt, self.player.pos, bird, self.player.grounded)
 
     def draw(self):
         self.renderer.render(self.everything, self.cam.view(), self.cam.proj(W/H),
@@ -172,8 +185,8 @@ def main():
                         if not held_alt:
                             game.switch_character()
                         held_alt.add(event.key)
-                    elif event.key == pygame.K_SPACE and not game.controlling_parrot:
-                        game.player.jump()
+                    elif event.key == pygame.K_SPACE:
+                        game.jump()
             elif event.type == pygame.MOUSEMOTION and pygame.event.get_grab():
                 if not game.paused and not game.level.complete:
                     game.cam.rotate(*event.rel)

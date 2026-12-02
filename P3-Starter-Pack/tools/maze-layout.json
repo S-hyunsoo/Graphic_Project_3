@@ -27,6 +27,8 @@
                    ],
     "source":  "Miro.jpg",
     "wallHeight":  3.6,
+    "startRoomCells": 2,
+    "switchHintCell": [1, 1],
     "cellSize":  4,
     "columns":  16,
     "vertical":  [

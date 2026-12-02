@@ -112,7 +112,7 @@ class Parrot:
     RADIUS = 0.6
     CLIMB_SPEED = 3.0
     MIN_ALTITUDE = 1.0
-    MAX_ALTITUDE = 12.0
+    MAX_ALTITUDE = 30.0
 
     def __init__(self, inst, collider_heights):
         self.inst = inst

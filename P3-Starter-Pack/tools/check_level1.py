@@ -35,7 +35,8 @@ class LevelTests(unittest.TestCase):
         pos = self.level.spawn.copy()
         pos[0] = -100
         self.level.constrain_human(pos)
-        self.assertGreater(pos[0], -self.level.half_x)
+        self.assertGreater(pos[0], self.level.start_room['min'][0])
+        self.assertLess(pos[0], -self.level.half_x)
         pos[:] = [100, 0, -100]
         self.level.constrain_human(pos)
         self.assertLess(pos[0], self.level.half_x)
@@ -50,6 +51,43 @@ class LevelTests(unittest.TestCase):
         self.level.reset()
         self.assertFalse(self.level.complete)
         self.assertEqual((self.level.elapsed, self.level.switches), (0, 0))
+
+    def test_switch_hint_appears_once_at_first_junction_and_fades(self):
+        junction = self.data['maze']['switchHint']
+        self.level.update(1, self.level.spawn, False, True)
+        self.level.update(1, junction, True, True)
+        self.assertEqual(self.level.switch_hint_opacity, 0)
+        self.level.update(1, junction, False, True)
+        self.assertEqual(self.level.switch_hint_opacity, 1)
+        self.level.update(2.5, self.level.spawn, False, True)
+        self.assertEqual(self.level.switch_hint_opacity, 1)
+        self.level.update(.5, self.level.spawn, False, True)
+        self.assertAlmostEqual(self.level.switch_hint_opacity, .5)
+        self.level.update(.5, junction, False, True)
+        self.assertEqual(self.level.switch_hint_opacity, 0)
+        self.level.reset()
+        self.assertEqual(self.level.switch_hint_opacity, 0)
+        self.level.update(1, junction, False, True)
+        self.assertEqual(self.level.switch_hint_opacity, 1)
+
+    def test_tutorial_advances_in_order_for_each_character(self):
+        for bird, steps in ((False, ('move', 'jump', 'sprint')), (True, ('move', 'ascend', 'descend'))):
+            self.assertEqual(self.level.tutorial_hint(bird), ('move', 1.0))
+            self.level.record_tutorial_action(bird, steps[-1])
+            self.level.update(.5, self.level.spawn, bird, True)
+            self.assertEqual(self.level.tutorial_hint(bird), ('move', 1.0))
+            for step in steps:
+                self.assertEqual(self.level.tutorial_hint(bird), (step, 1.0))
+                self.level.record_tutorial_action(bird, step)
+                self.level.update(.2, self.level.spawn, bird, True)
+                action, opacity = self.level.tutorial_hint(bird)
+                self.assertEqual(action, step)
+                self.assertAlmostEqual(opacity, .5)
+                self.level.update(.21, self.level.spawn, bird, True)
+            self.assertEqual(self.level.tutorial_hint(bird), (None, 0.0))
+        self.level.reset()
+        self.assertEqual(self.level.tutorial_hint(False), ('move', 1.0))
+        self.assertEqual(self.level.tutorial_hint(True), ('move', 1.0))
 
     def test_parrot_flies_over_wall_but_human_cannot(self):
         scene = Scene(ROOT / 'scene.json')
@@ -69,6 +107,9 @@ class LevelTests(unittest.TestCase):
         for _ in range(60):
             bird.update(.05, np.zeros(3), -1)
         self.assertGreater(bird.pos[1], 3.5)
+        for _ in range(200):
+            bird.update(.05, np.zeros(3), 1)
+        self.assertAlmostEqual(bird.pos[1], 30)
 
 
 if __name__ == '__main__':

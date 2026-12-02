@@ -31,7 +31,7 @@
   "player": {
     "model": "mini-characters/character-female-b.glb",
     "pos": [
-      -34.8,
+      -36.0,
       0,
       -42.0
     ],
@@ -40,7 +40,7 @@
   "parrot": {
     "model": "cube-pets/animal-parrot.glb",
     "pos": [
-      -30.0,
+      -36.0,
       6,
       -42.0
     ],
@@ -5492,6 +5492,62 @@
         3.6,
         1
       ]
+    },
+    {
+      "model": "nature-kit/cliff_block_stone.glb",
+      "pos": [
+        -36.0,
+        0.18,
+        -46.0
+      ],
+      "rotY": 0,
+      "scale": [
+        9,
+        3.6,
+        1
+      ]
+    },
+    {
+      "model": "nature-kit/cliff_block_stone.glb",
+      "pos": [
+        -36.0,
+        0.18,
+        -38.0
+      ],
+      "rotY": 0,
+      "scale": [
+        9,
+        3.6,
+        1
+      ]
+    },
+    {
+      "model": "nature-kit/cliff_block_stone.glb",
+      "pos": [
+        -40.0,
+        0.18,
+        -42.0
+      ],
+      "rotY": 90,
+      "scale": [
+        9.0,
+        3.6,
+        1
+      ]
+    },
+    {
+      "model": "nature-kit/cliff_block_stone.glb",
+      "pos": [
+        -32.0,
+        0.18,
+        -45.0
+      ],
+      "rotY": 90,
+      "scale": [
+        3.0,
+        3.6,
+        1
+      ]
     }
   ],
   "maze": {
@@ -5510,6 +5566,23 @@
       34.8,
       0,
       42.0
+    ],
+    "startRoom": {
+      "min": [
+        -40.0,
+        0,
+        -46.0
+      ],
+      "max": [
+        -32.0,
+        0,
+        -38.0
+      ]
+    },
+    "switchHint": [
+      -26.0,
+      0,
+      -38.0
     ],
     "solutionCells": [
       [

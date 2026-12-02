@@ -13,13 +13,21 @@ from physics import push_out
 def check():
     scene = Scene(ROOT / 'scene.json')
     maze = scene.data['maze']
-    assert len(scene.colliders) == len(scene.props) == 389
-    for instance in scene.props:
-        lo, hi = instance.aabb()
+    assert len(scene.colliders) == len(scene.props) == 393
+    bounds = [instance.aabb() for instance in scene.props]
+    for instance, (lo, hi) in zip(scene.props, bounds):
         assert abs(lo[1]) < 1e-5
         assert abs(hi[1] - maze['wallHeight']) < 1e-5
         instance.matrix()  # exercise cached transforms with vector scales
-    points = [maze['entrance']]
+    room = maze['startRoom']
+    # Each corner must be inside both joining meshes, including the maze perimeter.
+    for x in (room['min'][0], room['max'][0]):
+        for z in (room['min'][2], room['max'][2]):
+            corner = np.array([x, maze['wallHeight'] / 2, z])
+            joins = sum(np.all(lo < corner) and np.all(corner < hi) for lo, hi in bounds)
+            assert joins >= 2, f'Gap between start-room walls at {corner}'
+    spawn = (np.array(room['min']) + room['max']) / 2
+    points = [spawn, maze['entrance']]
     points += [[(x + 0.5 - maze['columns'] / 2) * maze['cellSize'], 0,
                 (z + 0.5 - maze['rows'] / 2) * maze['cellSize']]
                for x, z in maze['solutionCells']]
@@ -42,7 +50,7 @@ def check():
     town = Scene(ROOT / 'town.json')
     assert town.props
     town.props[0].matrix()
-    print(f'PASS: {samples} route samples, 389 blocking walls, GLB heights, and town compatibility')
+    print(f'PASS: {samples} route samples, 393 blocking walls, GLB heights, and town compatibility')
 
 
 if __name__ == '__main__':
