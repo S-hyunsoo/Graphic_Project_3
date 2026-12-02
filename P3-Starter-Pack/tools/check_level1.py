@@ -1,0 +1,75 @@
+"""Level rules and character integration checks; no display required."""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+sys.dont_write_bytecode = True
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'python'))
+from level import LevelOne
+from actors import Player, Parrot
+from scene import Scene
+
+
+class LevelTests(unittest.TestCase):
+    def setUp(self):
+        self.data = json.loads((ROOT / 'scene.json').read_text(encoding='utf-8'))
+        self.level = LevelOne(self.data['maze'])
+
+    def test_only_grounded_active_human_can_finish(self):
+        self.level.update(1, self.level.exit, True, True)
+        self.assertFalse(self.level.complete)
+        self.level.update(1, self.level.exit, False, False)
+        self.assertFalse(self.level.complete)
+        self.level.update(1, self.level.spawn, False, True)
+        self.assertFalse(self.level.complete)
+        self.level.update(1, self.level.exit, False, True)
+        self.assertTrue(self.level.complete)
+        self.level.update(10, self.level.spawn, False, True)
+        self.assertEqual(self.level.elapsed, 4)
+
+    def test_entry_and_outer_shortcuts_are_blocked(self):
+        pos = self.level.spawn.copy()
+        pos[0] = -100
+        self.level.constrain_human(pos)
+        self.assertGreater(pos[0], -self.level.half_x)
+        pos[:] = [100, 0, -100]
+        self.level.constrain_human(pos)
+        self.assertLess(pos[0], self.level.half_x)
+        self.assertGreater(pos[2], -self.level.half_z)
+        pos[:] = self.level.exit
+        self.level.constrain_human(pos)
+        np.testing.assert_allclose(pos, self.level.exit)
+
+    def test_restart_clears_progress(self):
+        self.level.switches = 8
+        self.level.update(30, self.level.exit, False, True)
+        self.level.reset()
+        self.assertFalse(self.level.complete)
+        self.assertEqual((self.level.elapsed, self.level.switches), (0, 0))
+
+    def test_parrot_flies_over_wall_but_human_cannot(self):
+        scene = Scene(ROOT / 'scene.json')
+        human = Player(scene.make(self.data['player']), scene.colliders)
+        bird = Parrot(scene.make(self.data['parrot']), scene.collider_heights)
+        # The top boundary at x=-30 has a continuous cliff wall.
+        human.pos[:] = [-30, 0, -42]
+        bird.pos[:] = [-30, 6, -42]
+        move = np.array([0., 0., -1.])
+        for _ in range(30):
+            human.update(.05, move, True)
+            bird.update(.05, move)
+        self.assertGreater(human.pos[2], -44)
+        self.assertLess(bird.pos[2], -44)
+        # Descent over a cliff stops above its top instead of entering it.
+        bird.pos[:] = [-30, 6, -44]
+        for _ in range(60):
+            bird.update(.05, np.zeros(3), -1)
+        self.assertGreater(bird.pos[1], 3.5)
+
+
+if __name__ == '__main__':
+    unittest.main()

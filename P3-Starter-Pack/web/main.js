@@ -82,7 +82,10 @@ async function place(desc) {
   });
   obj.position.set(...(desc.pos ?? [0, 0, 0]));
   obj.rotation.y = THREE.MathUtils.degToRad(desc.rotY ?? 0);
-  obj.scale.setScalar((desc.scale ?? 1) * (data.kitScale[kit] ?? 1));
+  const size = desc.scale ?? 1;
+  const kitScale = data.kitScale[kit] ?? 1;
+  if (Array.isArray(size)) obj.scale.set(...size).multiplyScalar(kitScale);
+  else obj.scale.setScalar(size * kitScale);
   scene.add(obj);
   return { obj, clips: gltf.animations };
 }

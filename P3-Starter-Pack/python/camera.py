@@ -48,7 +48,8 @@ def rotate_y(rad):
 
 
 def scale(s):
-    return np.diag([s, s, s, 1.0])
+    xyz = [s, s, s] if np.isscalar(s) else s
+    return np.diag([*xyz, 1.0])
 
 
 class FollowCamera:

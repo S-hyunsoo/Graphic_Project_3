@@ -36,7 +36,7 @@ class Instance:
         self.name = model.name
         self.pos = np.array(pos, float)
         self.heading = math.radians(rot_y_deg)   # radians around +Y
-        self.scale = s
+        self.scale = float(s) if np.isscalar(s) else tuple(s)
         self.animator = gltf.Animator(model, clip) if model.clips else None
         self._static_world = model.world_matrices(model.rest_pose())
 
@@ -143,5 +143,6 @@ class Scene:
         """desc = {"model": "kit/name.glb", "pos": [x, y, z], "rotY": deg, "scale": s}"""
         model = load_model(desc["model"])
         kit = desc["model"].split("/")[0]
-        s = desc.get("scale", 1.0) * self.kit_scale.get(kit, 1.0)
+        s = np.asarray(desc.get("scale", 1.0)) * self.kit_scale.get(kit, 1.0)
+        s = float(s) if s.ndim == 0 else tuple(s)
         return Instance(model, desc.get("pos", (0, 0, 0)), desc.get("rotY", 0.0), s)
