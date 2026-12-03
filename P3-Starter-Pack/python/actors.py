@@ -161,13 +161,12 @@ class Parrot:
     RADIUS = 0.6
     SHOVE_SPEED = 2.4
     CLIMB_SPEED = 3.0
-    GRAVITY = 9.8
+    PASSIVE_DESCENT_SPEED = 1.5
     MIN_ALTITUDE = 1.0
     MAX_ALTITUDE = 20.0
 
     def __init__(self, inst, collider_heights):
         self.inst = inst
-        self.fall_speed = 0.0
         self.pos[1] = np.clip(self.pos[1], self.MIN_ALTITUDE, self.MAX_ALTITUDE)
         self.height_offsets = np.array(inst.aabb())[:, 1] - self.pos[1]
         self.ground_altitude = -self.height_offsets[0]
@@ -204,16 +203,12 @@ class Parrot:
         self.anim.play(name, fade=0.0)
 
     def _move_vertical(self, dy, min_altitude, body):
-        """Return whether the requested displacement was unobstructed."""
         altitude = self.pos[1]
-        desired = altitude + dy
-        target = np.clip(desired, min_altitude, self.MAX_ALTITUDE)
+        target = np.clip(altitude + dy, min_altitude, self.MAX_ALTITUDE)
         if target == altitude:
-            return target == desired
+            return
         obstacles = self.blocked_altitudes if body is None else chain(self.blocked_altitudes, (body,))
-        target = clip_vertical(self.pos, self.RADIUS, target, obstacles)
-        self.pos[1] = target
-        return target == desired
+        self.pos[1] = clip_vertical(self.pos, self.RADIUS, target, obstacles)
 
     def update(self, dt, move, vertical=0, *, controlled=True, body=None):
         shove_direction = None
@@ -224,17 +219,12 @@ class Parrot:
             shove_direction = resolve_horizontal(self, before, self.horizontal_colliders(), body)
             self.inst.heading = turn_toward(self.inst.heading, heading_of(move), self.TURN, dt)
         if controlled:
-            self.fall_speed = 0.0
             if vertical:
                 # Take off from the current height after a landing.
                 flight_floor = min(self.MIN_ALTITUDE, self.pos[1])
                 self._move_vertical(vertical * self.CLIMB_SPEED * dt, flight_floor, body)
         else:
-            fall_distance = (self.fall_speed + 0.5 * self.GRAVITY * dt) * dt
-            if self._move_vertical(-fall_distance, self.ground_altitude, body):
-                self.fall_speed += self.GRAVITY * dt
-            else:
-                self.fall_speed = 0.0
+            self._move_vertical(-self.PASSIVE_DESCENT_SPEED * dt, self.ground_altitude, body)
         if self.anim is not None:
             self.anim.update(dt)
         return shove_direction

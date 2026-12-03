@@ -43,6 +43,7 @@ class Zombie:
     CHASE_SPEED = 1.9
     STOP_DISTANCE = 0.95
     RADIUS = 0.40
+    LOCAL_PATROL_RADIUS = 2.2
     DOOR_X = 3.5
     PATROL = ((8.5, 0, 3.8), (5.4, 0, 2.7), (5.6, 0, -2.8),
               (10.1, 0, -3.7), (10.7, 0, 2.6))
@@ -59,9 +60,25 @@ class Zombie:
     def reset(self):
         self.pos[:] = self.PATROL[0]
         self.instance.heading = heading_of(np.subtract(self.PATROL[1], self.PATROL[0]))
+        self.patrol = self.PATROL
         self.waypoint = 1
         self.target = None
         self.instance.animator.play('idle', fade=0.0, restart=True)
+
+    def start_local_patrol(self, colliders):
+        center = self.pos.copy()
+        points = []
+        for direction in ((1, 0, 0), (0, 0, 1), (-1, 0, 0), (0, 0, -1)):
+            for radius in (self.LOCAL_PATROL_RADIUS, self.LOCAL_PATROL_RADIUS / 2):
+                offset = np.array(direction) * radius
+                samples = [center + offset * fraction for fraction in np.linspace(0.125, 1, 8)]
+                if all(np.allclose(push_out(pos.copy(), self.RADIUS, colliders), pos,
+                                   rtol=0, atol=1e-8) for pos in samples):
+                    # Return through the center before visiting the next point.
+                    points.extend((samples[-1], center))
+                    break
+        self.patrol = points or [center]
+        self.waypoint = 0
 
     def update(self, dt, human, parrot, colliders, door_open):
         candidates = {'human': human, 'parrot': parrot}
@@ -74,12 +91,13 @@ class Zombie:
                 self.target = nearest
         elif distances.get(self.target, np.inf) > self.LOSE_RANGE:
             self.target = None
+            self.start_local_patrol(colliders)
 
         if self.target is None:
-            destination = np.array(self.PATROL[self.waypoint])
-            if np.linalg.norm(destination - self.pos) < 0.15:
-                self.waypoint = (self.waypoint + 1) % len(self.PATROL)
-                destination = np.array(self.PATROL[self.waypoint])
+            destination = np.asarray(self.patrol[self.waypoint])
+            if np.linalg.norm(destination - self.pos) < 0.03:
+                self.waypoint = (self.waypoint + 1) % len(self.patrol)
+                destination = np.asarray(self.patrol[self.waypoint])
             speed, stop = self.PATROL_SPEED, 0.0
         else:
             destination = candidates[self.target].copy()

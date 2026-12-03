@@ -52,6 +52,29 @@ class PuzzleTests(unittest.TestCase):
         self.assertEqual(zombie.target, 'human')
         self.assertLess(zombie.pos[0], zombie.DOOR_X)
 
+    def test_zombie_patrols_near_where_it_lost_the_target(self):
+        level = LevelTwo()
+        zombie = level.zombie
+        level.gates[1].progress = 1.0
+        zombie.pos[:] = (-8.8, 0, 5.1)
+        near = np.array([-7.5, 0., 4.])
+        far = np.array([10., 0., 0.])
+        high = np.array([2., 19., 0.])
+        level.update(.05, near, True, high, False)
+        self.assertEqual(zombie.target, 'human')
+
+        anchor = zombie.pos.copy()
+        travelled = 0.0
+        for _ in range(240):
+            before = zombie.pos.copy()
+            level.update(.05, far, True, high, False)
+            self.assertIsNone(zombie.target)
+            self.assertLessEqual(np.linalg.norm(zombie.pos - anchor), zombie.LOCAL_PATROL_RADIUS + 1e-8)
+            self.assertGreaterEqual(zombie.pos[0], -9.4 - 1e-8)
+            self.assertLessEqual(zombie.pos[2], 5.4 + 1e-8)
+            travelled += np.linalg.norm(zombie.pos - before)
+        self.assertGreater(travelled, 5.0)
+
     def test_buttons_respect_roles_reach_and_gate_opening(self):
         level = LevelTwo()
         east = np.array([1., 0., 0.])

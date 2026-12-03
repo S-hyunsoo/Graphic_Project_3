@@ -86,8 +86,9 @@ class LevelTests(unittest.TestCase):
         bird.update(.2, forward, 1, controlled=False)
         first_altitude = bird.pos[1]
         np.testing.assert_allclose(bird.pos[[0, 2]], self.level.spawn[[0, 2]])
+        self.assertAlmostEqual(6 - first_altitude, .2 * bird.PASSIVE_DESCENT_SPEED)
         bird.update(.2, idle, controlled=False)
-        self.assertGreater(first_altitude - bird.pos[1], 6 - first_altitude)
+        self.assertAlmostEqual(first_altitude - bird.pos[1], 6 - first_altitude)
 
         hover_altitude = bird.pos[1]
         bird.update(.2, idle)
@@ -96,7 +97,7 @@ class LevelTests(unittest.TestCase):
         self.assertAlmostEqual(bird.pos[1], hover_altitude + .2 * bird.CLIMB_SPEED)
         bird.update(.2, idle, controlled=False)
         self.assertAlmostEqual(bird.pos[1], hover_altitude + .2 * bird.CLIMB_SPEED - (6 - first_altitude))
-        for _ in range(40):
+        for _ in range(100):
             bird.update(.05, idle, controlled=False)
         ground_altitude = bird.pos[1]
         self.assertAlmostEqual(bird.inst.aabb()[0][1], 0)
@@ -107,10 +108,12 @@ class LevelTests(unittest.TestCase):
         self.assertAlmostEqual(bird.pos[1], ground_altitude + .05 * bird.CLIMB_SPEED)
 
         bird.pos[:] = [-30, 8, -44]
-        for _ in range(40):
+        for _ in range(100):
             bird.update(.05, idle, controlled=False)
         self.assertAlmostEqual(bird.inst.aabb()[0][1], self.data['maze']['wallHeight'])
-        self.assertEqual(bird.fall_speed, 0)
+        settled_altitude = bird.pos[1]
+        bird.update(.05, idle, controlled=False)
+        self.assertEqual(bird.pos[1], settled_altitude)
 
     def test_character_bodies_block_each_other_at_the_same_height(self):
         scene = Scene(ROOT / 'scene.json')
@@ -133,7 +136,7 @@ class LevelTests(unittest.TestCase):
             bird.update(.05, -forward, body=body_obstacle(bird, human))
         self.assertLess(bird.pos[0], human.pos[0])
         bird.pos[0] = human.pos[0]
-        for _ in range(30):
+        for _ in range(80):
             bird.update(.05, idle, controlled=False, body=body_obstacle(bird, human))
         self.assertAlmostEqual(bird.inst.aabb()[0][1], human.inst.aabb()[1][1])
         human.jump()
