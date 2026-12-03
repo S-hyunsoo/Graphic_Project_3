@@ -108,6 +108,31 @@ class SphereModel(PlaneModel):
         self.bounds = (np.full(3, -radius), np.full(3, radius))
 
 
+class BoxModel(PlaneModel):
+    """Unit cube with flat face normals, scaled by its instance."""
+
+    def __init__(self, color):
+        super().__init__(1.0, color)
+        positions, normals, indices = [], [], []
+        for axis in np.eye(3):
+            for sign in (-1, 1):
+                normal = axis * sign
+                tangent = np.roll(axis, 1)
+                bitangent = np.cross(normal, tangent)
+                first = len(positions)
+                positions.extend((normal + s * tangent + t * bitangent) / 2
+                                 for s, t in ((-1, -1), (1, -1), (1, 1), (-1, 1)))
+                normals.extend([normal] * 4)
+                indices.extend(first + i for i in (0, 1, 2, 0, 2, 3))
+        primitive = self.meshes[0][0]
+        primitive.position = np.array(positions, np.float32)
+        primitive.normal = np.array(normals, np.float32)
+        primitive.uv = np.zeros((len(positions), 2), np.float32)
+        primitive.indices = np.array(indices, np.uint32)
+        self.name = "box"
+        self.bounds = (np.full(3, -0.5), np.full(3, 0.5))
+
+
 class Scene:
     def __init__(self, path=None):
         # CG_SCENE=other.json runs another scene file (path relative to the pack folder)

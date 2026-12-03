@@ -19,17 +19,20 @@ class LevelTests(unittest.TestCase):
         self.data = json.loads((ROOT / 'scene.json').read_text(encoding='utf-8'))
         self.level = LevelOne(self.data['maze'])
 
-    def test_only_grounded_active_human_can_finish(self):
-        self.level.update(1, self.level.exit, True, True)
-        self.assertFalse(self.level.complete)
-        self.level.update(1, self.level.exit, False, False)
-        self.assertFalse(self.level.complete)
-        self.level.update(1, self.level.spawn, False, True)
-        self.assertFalse(self.level.complete)
-        self.level.update(1, self.level.exit, False, True)
+    def test_both_characters_must_be_grounded_on_the_exit_pad(self):
+        exit_pos, spawn = self.level.exit, self.level.spawn
+        for human, human_grounded, bird, bird_grounded in (
+            (exit_pos, True, spawn, True),
+            (spawn, True, exit_pos, True),
+            (exit_pos, True, exit_pos, False),
+            (exit_pos, False, exit_pos, True),
+        ):
+            self.level.update(1, human, human_grounded, bird, bird_grounded)
+            self.assertFalse(self.level.complete)
+        self.level.update(1, exit_pos, True, exit_pos, True)
         self.assertTrue(self.level.complete)
-        self.level.update(10, self.level.spawn, False, True)
-        self.assertEqual(self.level.elapsed, 4)
+        self.level.update(10, spawn, True, spawn, True)
+        self.assertEqual(self.level.elapsed, 5)
 
     def test_entry_and_outer_shortcuts_are_blocked(self):
         pos = self.level.spawn.copy()
@@ -47,7 +50,7 @@ class LevelTests(unittest.TestCase):
 
     def test_restart_clears_progress(self):
         self.level.switches = 8
-        self.level.update(30, self.level.exit, False, True)
+        self.level.update(30, self.level.exit, True, self.level.exit, True)
         self.level.reset()
         self.assertFalse(self.level.complete)
         self.assertEqual((self.level.elapsed, self.level.switches), (0, 0))

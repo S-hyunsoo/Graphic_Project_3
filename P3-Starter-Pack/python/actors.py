@@ -170,11 +170,8 @@ class Parrot:
         self.fall_speed = 0.0
         self.pos[1] = np.clip(self.pos[1], self.MIN_ALTITUDE, self.MAX_ALTITUDE)
         self.height_offsets = np.array(inst.aabb())[:, 1] - self.pos[1]
-        feet_offset, top_offset = self.height_offsets
-        self.ground_altitude = -feet_offset
-        # 앵무새의 몸 전체 높이를 반영해 장애물마다 겹치는 고도 구간을 구한다.
-        self.blocked_altitudes = [(collider, bottom - top_offset, top - feet_offset)
-                                  for collider, bottom, top in collider_heights]
+        self.ground_altitude = -self.height_offsets[0]
+        self.set_colliders(collider_heights)
         self.anim = inst.animator
         if self.anim is not None:
             self._start_flight_animation()
@@ -182,6 +179,11 @@ class Parrot:
     @property
     def pos(self):
         return self.inst.pos
+
+    def set_colliders(self, collider_heights):
+        feet, head = self.height_offsets
+        self.blocked_altitudes = [(collider, bottom - head, top - feet)
+                                  for collider, bottom, top in collider_heights]
 
     def _start_flight_animation(self):
         # 추가: 전용 비행 클립이 없는 GLB의 좌우 날개 관절만 반복 회전시킨다.

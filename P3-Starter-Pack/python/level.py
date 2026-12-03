@@ -3,6 +3,8 @@ import numpy as np
 
 
 class LevelOne:
+    GOAL_SIZE = 3.0
+
     def __init__(self, maze):
         self.cell = maze['cellSize']
         self.half_x = maze['columns'] * self.cell / 2
@@ -38,22 +40,25 @@ class LevelOne:
                 left = -self.half_x
         pos[2] = np.clip(pos[2], top + self.inset, bottom - self.inset)
         exit_lane = abs(pos[2] - self.exit[2]) < self.cell / 2 - self.inset
-        right = self.exit[0] + 1 if exit_lane else self.half_x - self.inset
+        right = self.exit[0] + self.GOAL_SIZE / 2 if exit_lane else self.half_x - self.inset
         pos[0] = np.clip(pos[0], left, right)
 
     def constrain_parrot(self, pos):
         left, top = -self.half_x, -self.half_z
         if self.start_room:
             left, _, top = self.start_room['min']
-        pos[0] = np.clip(pos[0], left - 3, self.half_x + 3)
+        right = self.half_x + 3
+        if abs(pos[2] - self.exit[2]) <= self.GOAL_SIZE / 2:
+            right = max(right, self.exit[0] + self.GOAL_SIZE / 2)
+        pos[0] = np.clip(pos[0], left - 3, right)
         pos[2] = np.clip(pos[2], top - 3, self.half_z + 3)
 
-    def update(self, dt, human_pos, controlling_parrot, grounded):
+    def on_goal(self, pos):
+        return np.all(np.abs(pos[[0, 2]] - self.exit[[0, 2]]) <= self.GOAL_SIZE / 2)
+
+    def update(self, dt, human_pos, human_grounded, parrot_pos, parrot_grounded):
         if self.complete:
             return
         self.elapsed += dt
-        if controlling_parrot:
-            return
-        if (grounded and human_pos[0] > self.half_x + 0.8
-                and abs(human_pos[2] - self.exit[2]) < self.cell / 2 - self.inset):
-            self.complete = True
+        self.complete = (human_grounded and self.on_goal(human_pos)
+                         and parrot_grounded and self.on_goal(parrot_pos))

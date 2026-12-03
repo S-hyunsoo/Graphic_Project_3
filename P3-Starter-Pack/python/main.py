@@ -2,6 +2,7 @@
 
 WASD move | Mouse look | Alt switch | Space jump/ascend
 Ctrl sprint (human) | Shift descend (parrot) | R restart | Esc pause/resume
+Left click interact (Level 2)
 """
 import math
 import os
@@ -18,6 +19,8 @@ from actors import Parrot, Player, body_obstacle, resolve_horizontal
 from camera import FirstPersonCamera, look_at, perspective
 from hud import Hud
 from level import LevelOne
+from level2 import LevelTwo
+from physics import mouse_ray
 from renderer import Renderer
 from scene import ROOT as SCENE_ROOT, Instance, PlaneModel, Scene, srgb_hex_to_linear
 from sound import Sound
@@ -39,7 +42,7 @@ def setup_window():
     if os.environ.get('CG_SHOT'):
         flags |= pygame.HIDDEN
     pygame.display.set_mode((W, H), flags, vsync=1)
-    pygame.display.set_caption('절벽 미로')
+    pygame.display.set_caption('Computer Graphics Project 3')
 
 
 def set_mouse_capture(captured):
@@ -59,41 +62,59 @@ def screenshot(path):
 
 
 class Game:
-    def __init__(self, hud=None, renderer=None):
-        self.scene = Scene()
-        if 'maze' not in self.scene.data:
+    def __init__(self, hud=None, renderer=None, level_number=1):
+        self.level_number = level_number
+        self.puzzle = LevelTwo() if level_number == 2 else None
+        self.scene = Scene(os.path.join(SCENE_ROOT, 'level2.json')) if self.puzzle else Scene()
+        if not self.puzzle and 'maze' not in self.scene.data:
             raise ValueError('Level 1 requires the maze scene. Clear CG_SCENE to use scene.json.')
-        self.level = LevelOne(self.scene.data['maze'])
+        self.level = self.puzzle if self.puzzle else LevelOne(self.scene.data['maze'])
         self.renderer = renderer if renderer is not None else Renderer(W, H)
         self.renderer.set_environment(self.scene.sun)
         self.sound = Sound()
         self.hud = hud if hud is not None else Hud(W, H)
         self.paused = False
-        # A gold ground marker remains visible from both eye level and flight.
-        self.exit_pad = Instance(PlaneModel(3.0, srgb_hex_to_linear('#f4bc4c')),
-                                 self.level.exit + (0, 0.015, 0))
+        self.exit_pad = None if self.puzzle else Instance(
+            PlaneModel(self.level.GOAL_SIZE, srgb_hex_to_linear('#f4bc4c')), self.level.exit + (0, 0.015, 0))
         self.reset()
 
     def reset(self):
         self.level.reset()
         self.player = Player(self.scene.make(self.scene.data['player']), self.scene.colliders)
-        self.player.pos[:] = self.level.spawn
         self.player.on_step.append(lambda pl: self.sound.play('step_' + self.scene.surface(pl.pos), pl.pos))
         self.parrot = Parrot(self.scene.make(self.scene.data['parrot']), self.scene.collider_heights)
-        self.parrot.pos[:] = self.level.spawn + (0, 6, 0)
+        if self.puzzle:
+            self.update_puzzle_colliders()
+        else:
+            self.player.pos[:] = self.level.spawn
+            self.parrot.pos[:] = self.level.spawn + (0, 6, 0)
         self.active_actor = self.player
         self.shove_velocities = {self.player: np.zeros(3), self.parrot: np.zeros(3)}
-        yaw = math.radians(self.scene.data.get('camera', {}).get('yaw', -90))
+        camera = self.scene.data.get('camera', {})
+        yaw = math.radians(camera.get('yaw', -90))
         self.human_cam = FirstPersonCamera(yaw=yaw)
         lo, hi = self.parrot.inst.aabb()
-        self.parrot_cam = FirstPersonCamera(yaw=yaw, eye_height=lo[1] + .85*(hi[1]-lo[1])-self.parrot.pos[1])
+        parrot_yaw = math.radians(camera.get('parrotYaw', camera.get('yaw', -90)))
+        self.parrot_cam = FirstPersonCamera(yaw=parrot_yaw,
+                                            eye_height=lo[1] + .85*(hi[1]-lo[1])-self.parrot.pos[1])
         self.human_cam.follow(self.player.pos, 0)
         self.parrot_cam.follow(self.parrot.pos, 0)
-        self.everything = [self.scene.ground, *self.scene.props, self.exit_pad,
-                           self.player.inst, self.parrot.inst]
+        self.everything = [self.scene.ground, *self.scene.props, self.player.inst, self.parrot.inst]
+        if self.exit_pad is not None:
+            self.everything.append(self.exit_pad)
         for inst in self.everything:
             self.renderer.upload(inst.model)
+        if self.puzzle:
+            for inst in self.puzzle.objects():
+                self.renderer.upload(inst.model)
+            for _, used in self.puzzle.buttons:
+                self.renderer.upload(used.model)
         self.paused = False
+
+    def update_puzzle_colliders(self):
+        colliders = self.puzzle.collider_heights()
+        self.player.colliders = [collider for collider, bottom, _ in colliders if bottom <= 0.01]
+        self.parrot.set_colliders(colliders)
 
     @property
     def controlling_parrot(self):
@@ -106,6 +127,8 @@ class Game:
     def switch_character(self):
         if self.level.complete or self.paused:
             return
+        if self.puzzle and not self.puzzle.can_switch:
+            return
         self.active_actor = self.player if self.controlling_parrot else self.parrot
         self.level.switches += 1
         self.cam.follow(self.active_actor.pos, 0)
@@ -113,6 +136,13 @@ class Game:
     def jump(self):
         if not self.controlling_parrot and self.player.grounded:
             self.player.jump()
+
+    def interaction_ray(self):
+        return mouse_ray(W / 2, H / 2, W, H, self.cam.view(), self.cam.proj(W / H))
+
+    def interact(self):
+        if self.puzzle and not self.paused:
+            self.puzzle.interact(*self.interaction_ray(), self.controlling_parrot)
 
     def move_input(self, keys):
         fwd = self.cam.forward_xz()
@@ -135,6 +165,8 @@ class Game:
     def update(self, dt, move, sprint=False, *, vertical=0):
         if self.paused or self.level.complete:
             return
+        if self.puzzle and self.puzzle.advance_gates(dt):
+            self.update_puzzle_colliders()
         bird = self.controlling_parrot
         idle = np.zeros(3)
         self.apply_shove(dt, self.player, self.parrot, self.player.colliders)
@@ -153,16 +185,32 @@ class Game:
         self.sound.time += dt
         fwd = self.cam.forward_xz()
         self.sound.listener(self.cam.eye, np.array([-fwd[2], 0, fwd[0]]))
-        self.level.update(dt, self.player.pos, bird, self.player.grounded)
+        parrot_grounded = self.parrot.pos[1] <= self.parrot.ground_altitude + 1e-6
+        self.level.update(dt, self.player.pos, self.player.grounded, self.parrot.pos, parrot_grounded)
+
+    def overlay_page(self, pause_page):
+        return f'completed_{self.level_number}' if self.level.complete else pause_page
 
     def draw(self, pause_page=None):
-        self.renderer.render(self.everything, self.cam.view(), self.cam.proj(W/H),
+        objects = [*self.everything, *self.puzzle.objects()] if self.puzzle else self.everything
+        view, proj = self.cam.view(), self.cam.proj(W/H)
+        self.renderer.render(objects, view, proj,
                              self.cam.eye, self.active_actor.pos, None,
                              hide_from_view=self.active_actor.inst)
-        if pause_page:
-            self.hud.draw_menu(None, pygame.mouse.get_pos(), pause_page)
+        overlay = self.overlay_page(pause_page)
+        if overlay:
+            self.hud.draw_menu(None, pygame.mouse.get_pos(), overlay)
         else:
-            self.hud.draw(self.level.complete, self.paused)
+            bird = self.controlling_parrot
+            if not self.paused:
+                partner = self.player if bird else self.parrot
+                anchor = partner.pos + (0, partner.height_offsets[1] + 0.35, 0)
+                self.hud.draw_partner(view, proj, anchor, not bird)
+            if self.puzzle:
+                target = self.puzzle.interaction_target(*self.interaction_ray(), bird)
+                self.hud.draw(self.level.complete, self.paused, self.puzzle.hint(bird), target is not None)
+            else:
+                self.hud.draw(self.level.complete, self.paused)
 
 
 def render_menu_background(renderer):
@@ -186,15 +234,17 @@ def show_main_menu(hud, background):
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                return False
+                return None
             if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 if page == 'home':
-                    return False
+                    return None
                 page = 'home'
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 action = hud.menu_action(event.pos, page)
-                if action in ('레벨 1', '종료'):
-                    return action == '레벨 1'
+                if action == '종료':
+                    return None
+                if action in ('레벨 1', '레벨 2'):
+                    return int(action[-1])
                 page = destinations.get(action, page)
         hud.draw_menu(background, pygame.mouse.get_pos(), page)
         pygame.display.flip()
@@ -216,7 +266,7 @@ def run_level(game, shot):
         for event in pygame.event.get():
             was_paused = game.paused
             if event.type == pygame.QUIT:
-                return False
+                return 'quit'
             elif event.type in (pygame.WINDOWFOCUSLOST, pygame.WINDOWFOCUSGAINED):
                 focused = event.type == pygame.WINDOWFOCUSGAINED
                 held_alt.clear()
@@ -224,7 +274,7 @@ def run_level(game, shot):
                 held_alt.discard(event.key)
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
-                    if not getattr(event, 'repeat', False):
+                    if not game.level.complete and not getattr(event, 'repeat', False):
                         pause_page = {None: 'pause', 'pause': None, 'pause_help': 'pause'}[pause_page]
                         held_alt.clear()
                 elif not game.paused and event.key == pygame.K_r and not getattr(event, 'repeat', False):
@@ -242,16 +292,19 @@ def run_level(game, shot):
                 if not game.paused and not game.level.complete:
                     game.cam.rotate(*event.rel)
             elif event.type == pygame.MOUSEBUTTONDOWN:
-                if pause_page and event.button == 1:
-                    action = game.hud.menu_action(event.pos, pause_page)
-                    if action == '메인 화면으로 돌아가기':
+                overlay = game.overlay_page(pause_page)
+                if overlay and event.button == 1:
+                    action = game.hud.menu_action(event.pos, overlay)
+                    if action in ('메인 화면으로 돌아가기', '레벨 2로 넘어가기'):
                         if pygame.mixer.get_init():
                             pygame.mixer.stop()
                             pygame.mixer.unpause()
-                        return True
+                        return 'level2' if action == '레벨 2로 넘어가기' else 'menu'
                     if action in ('조작 안내', '뒤로'):
                         pause_page = 'pause_help' if action == '조작 안내' else 'pause'
                 elif focused and not game.paused and not game.level.complete:
+                    if event.button == 1:
+                        game.interact()
                     set_mouse_capture(not shot)
             game.paused = not focused or pause_page is not None
             if game.paused != was_paused or event.type == pygame.WINDOWFOCUSGAINED:
@@ -269,7 +322,7 @@ def run_level(game, shot):
         game.draw(pause_page)
         if shot and elapsed >= shot_sec:
             screenshot(shot)
-            return False
+            return 'quit'
         pygame.display.flip()
 
 
@@ -283,14 +336,19 @@ def main():
             run_level(Game(hud, renderer), shot)
         else:
             background = render_menu_background(renderer)
-            game = None
-            while show_main_menu(hud, background):
+            games = {}
+            level_number = show_main_menu(hud, background)
+            while level_number is not None:
+                game = games.get(level_number)
                 if game is None:
-                    game = Game(hud, renderer)
+                    game = games[level_number] = Game(hud, renderer, level_number)
                 else:
                     game.reset()
-                if not run_level(game, shot):
+                    renderer.set_environment(game.scene.sun)
+                destination = run_level(game, shot)
+                if destination == 'quit':
                     break
+                level_number = 2 if destination == 'level2' else show_main_menu(hud, background)
     finally:
         pygame.quit()
 
