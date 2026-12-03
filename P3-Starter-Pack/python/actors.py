@@ -156,9 +156,10 @@ class Player:
 
 
 class Parrot:
+    SIZE_SCALE = 0.5
     SPEED = 5.0
     TURN = 12.0
-    RADIUS = 0.6
+    RADIUS = 0.6 * SIZE_SCALE
     SHOVE_SPEED = 2.4
     CLIMB_SPEED = 3.0
     PASSIVE_DESCENT_SPEED = 1.5
@@ -167,6 +168,8 @@ class Parrot:
 
     def __init__(self, inst, collider_heights):
         self.inst = inst
+        self.inst.scale = (inst.scale * self.SIZE_SCALE if np.isscalar(inst.scale)
+                           else tuple(axis * self.SIZE_SCALE for axis in inst.scale))
         self.pos[1] = np.clip(self.pos[1], self.MIN_ALTITUDE, self.MAX_ALTITUDE)
         self.height_offsets = np.array(inst.aabb())[:, 1] - self.pos[1]
         self.ground_altitude = -self.height_offsets[0]
