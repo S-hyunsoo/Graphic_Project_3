@@ -9,7 +9,7 @@
     "city-kit-commercial": 8.0
   },
   "ground": {
-    "size": 112,
+    "size": 400,
     "color": "#8f9d72"
   },
   "sun": {
@@ -48,7 +48,7 @@
   },
   "props": [
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -30.0,
         0.18,
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -26.0,
         0.18,
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -22.0,
         0.18,
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -18.0,
         0.18,
@@ -104,7 +104,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -14.0,
         0.18,
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -10.0,
         0.18,
@@ -132,7 +132,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -6.0,
         0.18,
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -2.0,
         0.18,
@@ -160,7 +160,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         2.0,
         0.18,
@@ -174,7 +174,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         6.0,
         0.18,
@@ -188,7 +188,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         10.0,
         0.18,
@@ -202,7 +202,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         14.0,
         0.18,
@@ -216,7 +216,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         18.0,
         0.18,
@@ -230,7 +230,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         22.0,
         0.18,
@@ -244,7 +244,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         26.0,
         0.18,
@@ -258,7 +258,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         30.0,
         0.18,
@@ -272,7 +272,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -30.0,
         0.18,
@@ -286,7 +286,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -18.0,
         0.18,
@@ -300,7 +300,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -14.0,
         0.18,
@@ -314,7 +314,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -10.0,
         0.18,
@@ -328,7 +328,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -6.0,
         0.18,
@@ -342,7 +342,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         10.0,
         0.18,
@@ -356,7 +356,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         14.0,
         0.18,
@@ -370,7 +370,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -6.0,
         0.18,
@@ -384,7 +384,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -2.0,
         0.18,
@@ -398,7 +398,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         6.0,
         0.18,
@@ -412,7 +412,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         14.0,
         0.18,
@@ -426,7 +426,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         22.0,
         0.18,
@@ -440,7 +440,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -10.0,
         0.18,
@@ -454,7 +454,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -6.0,
         0.18,
@@ -468,7 +468,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         10.0,
         0.18,
@@ -482,7 +482,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         18.0,
         0.18,
@@ -496,7 +496,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         22.0,
         0.18,
@@ -510,7 +510,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -26.0,
         0.18,
@@ -524,7 +524,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -22.0,
         0.18,
@@ -538,7 +538,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -10.0,
         0.18,
@@ -552,7 +552,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         2.0,
         0.18,
@@ -566,7 +566,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         6.0,
         0.18,
@@ -580,7 +580,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         10.0,
         0.18,
@@ -594,7 +594,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         26.0,
         0.18,
@@ -608,7 +608,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -22.0,
         0.18,
@@ -622,7 +622,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -18.0,
         0.18,
@@ -636,7 +636,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -14.0,
         0.18,
@@ -650,7 +650,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -10.0,
         0.18,
@@ -664,7 +664,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         6.0,
         0.18,
@@ -678,7 +678,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         14.0,
         0.18,
@@ -692,7 +692,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         18.0,
         0.18,
@@ -706,7 +706,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         22.0,
         0.18,
@@ -720,7 +720,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -22.0,
         0.18,
@@ -734,7 +734,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -10.0,
         0.18,
@@ -748,7 +748,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -6.0,
         0.18,
@@ -762,7 +762,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         10.0,
         0.18,
@@ -776,7 +776,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         26.0,
         0.18,
@@ -790,7 +790,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -18.0,
         0.18,
@@ -804,7 +804,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -10.0,
         0.18,
@@ -818,7 +818,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -6.0,
         0.18,
@@ -832,7 +832,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -2.0,
         0.18,
@@ -846,7 +846,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         6.0,
         0.18,
@@ -860,7 +860,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         14.0,
         0.18,
@@ -874,7 +874,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         18.0,
         0.18,
@@ -888,7 +888,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         22.0,
         0.18,
@@ -902,7 +902,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         26.0,
         0.18,
@@ -916,7 +916,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -22.0,
         0.18,
@@ -930,7 +930,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -10.0,
         0.18,
@@ -944,7 +944,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -6.0,
         0.18,
@@ -958,7 +958,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -2.0,
         0.18,
@@ -972,7 +972,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         2.0,
         0.18,
@@ -986,7 +986,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         10.0,
         0.18,
@@ -1000,7 +1000,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         14.0,
         0.18,
@@ -1014,7 +1014,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         26.0,
         0.18,
@@ -1028,7 +1028,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         30.0,
         0.18,
@@ -1042,7 +1042,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -26.0,
         0.18,
@@ -1056,7 +1056,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -14.0,
         0.18,
@@ -1070,7 +1070,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -10.0,
         0.18,
@@ -1084,7 +1084,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -2.0,
         0.18,
@@ -1098,7 +1098,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         6.0,
         0.18,
@@ -1112,7 +1112,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         10.0,
         0.18,
@@ -1126,7 +1126,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         18.0,
         0.18,
@@ -1140,7 +1140,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         22.0,
         0.18,
@@ -1154,7 +1154,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -30.0,
         0.18,
@@ -1168,7 +1168,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -26.0,
         0.18,
@@ -1182,7 +1182,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -22.0,
         0.18,
@@ -1196,7 +1196,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         6.0,
         0.18,
@@ -1210,7 +1210,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         10.0,
         0.18,
@@ -1224,7 +1224,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         14.0,
         0.18,
@@ -1238,7 +1238,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         26.0,
         0.18,
@@ -1252,7 +1252,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -22.0,
         0.18,
@@ -1266,7 +1266,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -14.0,
         0.18,
@@ -1280,7 +1280,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -10.0,
         0.18,
@@ -1294,7 +1294,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -2.0,
         0.18,
@@ -1308,7 +1308,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         10.0,
         0.18,
@@ -1322,7 +1322,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -18.0,
         0.18,
@@ -1336,7 +1336,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -10.0,
         0.18,
@@ -1350,7 +1350,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -6.0,
         0.18,
@@ -1364,7 +1364,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         2.0,
         0.18,
@@ -1378,7 +1378,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         6.0,
         0.18,
@@ -1392,7 +1392,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         10.0,
         0.18,
@@ -1406,7 +1406,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         14.0,
         0.18,
@@ -1420,7 +1420,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         18.0,
         0.18,
@@ -1434,7 +1434,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         22.0,
         0.18,
@@ -1448,7 +1448,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         26.0,
         0.18,
@@ -1462,7 +1462,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -30.0,
         0.18,
@@ -1476,7 +1476,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -26.0,
         0.18,
@@ -1490,7 +1490,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -18.0,
         0.18,
@@ -1504,7 +1504,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -2.0,
         0.18,
@@ -1518,7 +1518,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         2.0,
         0.18,
@@ -1532,7 +1532,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         14.0,
         0.18,
@@ -1546,7 +1546,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         18.0,
         0.18,
@@ -1560,7 +1560,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         26.0,
         0.18,
@@ -1574,7 +1574,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         30.0,
         0.18,
@@ -1588,7 +1588,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -22.0,
         0.18,
@@ -1602,7 +1602,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -6.0,
         0.18,
@@ -1616,7 +1616,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         2.0,
         0.18,
@@ -1630,7 +1630,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -22.0,
         0.18,
@@ -1644,7 +1644,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -18.0,
         0.18,
@@ -1658,7 +1658,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -14.0,
         0.18,
@@ -1672,7 +1672,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -6.0,
         0.18,
@@ -1686,7 +1686,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -2.0,
         0.18,
@@ -1700,7 +1700,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         2.0,
         0.18,
@@ -1714,7 +1714,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         18.0,
         0.18,
@@ -1728,7 +1728,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         22.0,
         0.18,
@@ -1742,7 +1742,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         26.0,
         0.18,
@@ -1756,7 +1756,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         30.0,
         0.18,
@@ -1770,7 +1770,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -26.0,
         0.18,
@@ -1784,7 +1784,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -22.0,
         0.18,
@@ -1798,7 +1798,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -2.0,
         0.18,
@@ -1812,7 +1812,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         2.0,
         0.18,
@@ -1826,7 +1826,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         6.0,
         0.18,
@@ -1840,7 +1840,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         14.0,
         0.18,
@@ -1854,7 +1854,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         26.0,
         0.18,
@@ -1868,7 +1868,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -30.0,
         0.18,
@@ -1882,7 +1882,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -22.0,
         0.18,
@@ -1896,7 +1896,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -6.0,
         0.18,
@@ -1910,7 +1910,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         2.0,
         0.18,
@@ -1924,7 +1924,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         10.0,
         0.18,
@@ -1938,7 +1938,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         18.0,
         0.18,
@@ -1952,7 +1952,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         22.0,
         0.18,
@@ -1966,7 +1966,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         30.0,
         0.18,
@@ -1980,7 +1980,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -26.0,
         0.18,
@@ -1994,7 +1994,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -22.0,
         0.18,
@@ -2008,7 +2008,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -18.0,
         0.18,
@@ -2022,7 +2022,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -14.0,
         0.18,
@@ -2036,7 +2036,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -6.0,
         0.18,
@@ -2050,7 +2050,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -2.0,
         0.18,
@@ -2064,7 +2064,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         10.0,
         0.18,
@@ -2078,7 +2078,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         14.0,
         0.18,
@@ -2092,7 +2092,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -26.0,
         0.18,
@@ -2106,7 +2106,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -18.0,
         0.18,
@@ -2120,7 +2120,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         2.0,
         0.18,
@@ -2134,7 +2134,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         6.0,
         0.18,
@@ -2148,7 +2148,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         10.0,
         0.18,
@@ -2162,7 +2162,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         18.0,
         0.18,
@@ -2176,7 +2176,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         22.0,
         0.18,
@@ -2190,7 +2190,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         26.0,
         0.18,
@@ -2204,7 +2204,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         30.0,
         0.18,
@@ -2218,7 +2218,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -26.0,
         0.18,
@@ -2232,7 +2232,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -22.0,
         0.18,
@@ -2246,7 +2246,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -14.0,
         0.18,
@@ -2260,7 +2260,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -2.0,
         0.18,
@@ -2274,7 +2274,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         2.0,
         0.18,
@@ -2288,7 +2288,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         6.0,
         0.18,
@@ -2302,7 +2302,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         14.0,
         0.18,
@@ -2316,7 +2316,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         18.0,
         0.18,
@@ -2330,7 +2330,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         22.0,
         0.18,
@@ -2344,7 +2344,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         30.0,
         0.18,
@@ -2358,7 +2358,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -22.0,
         0.18,
@@ -2372,7 +2372,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -18.0,
         0.18,
@@ -2386,7 +2386,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -6.0,
         0.18,
@@ -2400,7 +2400,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -2.0,
         0.18,
@@ -2414,7 +2414,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         10.0,
         0.18,
@@ -2428,7 +2428,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         14.0,
         0.18,
@@ -2442,7 +2442,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         18.0,
         0.18,
@@ -2456,7 +2456,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -30.0,
         0.18,
@@ -2470,7 +2470,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -26.0,
         0.18,
@@ -2484,7 +2484,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -22.0,
         0.18,
@@ -2498,7 +2498,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -18.0,
         0.18,
@@ -2512,7 +2512,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -14.0,
         0.18,
@@ -2526,7 +2526,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -10.0,
         0.18,
@@ -2540,7 +2540,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -6.0,
         0.18,
@@ -2554,7 +2554,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -2.0,
         0.18,
@@ -2568,7 +2568,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         2.0,
         0.18,
@@ -2582,7 +2582,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         6.0,
         0.18,
@@ -2596,7 +2596,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         10.0,
         0.18,
@@ -2610,7 +2610,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         14.0,
         0.18,
@@ -2624,7 +2624,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         18.0,
         0.18,
@@ -2638,7 +2638,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         22.0,
         0.18,
@@ -2652,7 +2652,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         26.0,
         0.18,
@@ -2666,7 +2666,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         30.0,
         0.18,
@@ -2680,7 +2680,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -24.0,
         0.18,
@@ -2694,7 +2694,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         4.0,
         0.18,
@@ -2708,7 +2708,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         20.0,
         0.18,
@@ -2722,7 +2722,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         28.0,
         0.18,
@@ -2736,7 +2736,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -2750,7 +2750,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -2764,7 +2764,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -24.0,
         0.18,
@@ -2778,7 +2778,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -20.0,
         0.18,
@@ -2792,7 +2792,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -12.0,
         0.18,
@@ -2806,7 +2806,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         0.0,
         0.18,
@@ -2820,7 +2820,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         4.0,
         0.18,
@@ -2834,7 +2834,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         16.0,
         0.18,
@@ -2848,7 +2848,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         20.0,
         0.18,
@@ -2862,7 +2862,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         24.0,
         0.18,
@@ -2876,7 +2876,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         28.0,
         0.18,
@@ -2890,7 +2890,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -2904,7 +2904,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -2918,7 +2918,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -28.0,
         0.18,
@@ -2932,7 +2932,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -24.0,
         0.18,
@@ -2946,7 +2946,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -20.0,
         0.18,
@@ -2960,7 +2960,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -16.0,
         0.18,
@@ -2974,7 +2974,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -12.0,
         0.18,
@@ -2988,7 +2988,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         0.0,
         0.18,
@@ -3002,7 +3002,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         4.0,
         0.18,
@@ -3016,7 +3016,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         8.0,
         0.18,
@@ -3030,7 +3030,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         16.0,
         0.18,
@@ -3044,7 +3044,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         28.0,
         0.18,
@@ -3058,7 +3058,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -3072,7 +3072,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -3086,7 +3086,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -28.0,
         0.18,
@@ -3100,7 +3100,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -24.0,
         0.18,
@@ -3114,7 +3114,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -16.0,
         0.18,
@@ -3128,7 +3128,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -4.0,
         0.18,
@@ -3142,7 +3142,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         0.0,
         0.18,
@@ -3156,7 +3156,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         12.0,
         0.18,
@@ -3170,7 +3170,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         16.0,
         0.18,
@@ -3184,7 +3184,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         24.0,
         0.18,
@@ -3198,7 +3198,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -3212,7 +3212,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -3226,7 +3226,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -28.0,
         0.18,
@@ -3240,7 +3240,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -16.0,
         0.18,
@@ -3254,7 +3254,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -8.0,
         0.18,
@@ -3268,7 +3268,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -4.0,
         0.18,
@@ -3282,7 +3282,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         0.0,
         0.18,
@@ -3296,7 +3296,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         12.0,
         0.18,
@@ -3310,7 +3310,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         20.0,
         0.18,
@@ -3324,7 +3324,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         28.0,
         0.18,
@@ -3338,7 +3338,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -3352,7 +3352,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -3366,7 +3366,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -28.0,
         0.18,
@@ -3380,7 +3380,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -16.0,
         0.18,
@@ -3394,7 +3394,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -4.0,
         0.18,
@@ -3408,7 +3408,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         0.0,
         0.18,
@@ -3422,7 +3422,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         8.0,
         0.18,
@@ -3436,7 +3436,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         16.0,
         0.18,
@@ -3450,7 +3450,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         28.0,
         0.18,
@@ -3464,7 +3464,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -3478,7 +3478,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -3492,7 +3492,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -28.0,
         0.18,
@@ -3506,7 +3506,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -24.0,
         0.18,
@@ -3520,7 +3520,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -16.0,
         0.18,
@@ -3534,7 +3534,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -12.0,
         0.18,
@@ -3548,7 +3548,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         0.0,
         0.18,
@@ -3562,7 +3562,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         4.0,
         0.18,
@@ -3576,7 +3576,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         12.0,
         0.18,
@@ -3590,7 +3590,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         20.0,
         0.18,
@@ -3604,7 +3604,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         28.0,
         0.18,
@@ -3618,7 +3618,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -3632,7 +3632,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -3646,7 +3646,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -28.0,
         0.18,
@@ -3660,7 +3660,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -24.0,
         0.18,
@@ -3674,7 +3674,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -16.0,
         0.18,
@@ -3688,7 +3688,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         4.0,
         0.18,
@@ -3702,7 +3702,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         20.0,
         0.18,
@@ -3716,7 +3716,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -3730,7 +3730,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -3744,7 +3744,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -28.0,
         0.18,
@@ -3758,7 +3758,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -20.0,
         0.18,
@@ -3772,7 +3772,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -16.0,
         0.18,
@@ -3786,7 +3786,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -8.0,
         0.18,
@@ -3800,7 +3800,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         4.0,
         0.18,
@@ -3814,7 +3814,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         16.0,
         0.18,
@@ -3828,7 +3828,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         20.0,
         0.18,
@@ -3842,7 +3842,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         28.0,
         0.18,
@@ -3856,7 +3856,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -3870,7 +3870,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -3884,7 +3884,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -20.0,
         0.18,
@@ -3898,7 +3898,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -16.0,
         0.18,
@@ -3912,7 +3912,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -8.0,
         0.18,
@@ -3926,7 +3926,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -4.0,
         0.18,
@@ -3940,7 +3940,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         0.0,
         0.18,
@@ -3954,7 +3954,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         4.0,
         0.18,
@@ -3968,7 +3968,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         20.0,
         0.18,
@@ -3982,7 +3982,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         24.0,
         0.18,
@@ -3996,7 +3996,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -4010,7 +4010,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -4024,7 +4024,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -28.0,
         0.18,
@@ -4038,7 +4038,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -16.0,
         0.18,
@@ -4052,7 +4052,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -12.0,
         0.18,
@@ -4066,7 +4066,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         0.0,
         0.18,
@@ -4080,7 +4080,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         4.0,
         0.18,
@@ -4094,7 +4094,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         16.0,
         0.18,
@@ -4108,7 +4108,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         20.0,
         0.18,
@@ -4122,7 +4122,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         28.0,
         0.18,
@@ -4136,7 +4136,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -4150,7 +4150,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -4164,7 +4164,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -28.0,
         0.18,
@@ -4178,7 +4178,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -24.0,
         0.18,
@@ -4192,7 +4192,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -20.0,
         0.18,
@@ -4206,7 +4206,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -12.0,
         0.18,
@@ -4220,7 +4220,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -4.0,
         0.18,
@@ -4234,7 +4234,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         4.0,
         0.18,
@@ -4248,7 +4248,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         12.0,
         0.18,
@@ -4262,7 +4262,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         24.0,
         0.18,
@@ -4276,7 +4276,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         28.0,
         0.18,
@@ -4290,7 +4290,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -4304,7 +4304,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -4318,7 +4318,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -24.0,
         0.18,
@@ -4332,7 +4332,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -12.0,
         0.18,
@@ -4346,7 +4346,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         0.0,
         0.18,
@@ -4360,7 +4360,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         8.0,
         0.18,
@@ -4374,7 +4374,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -4388,7 +4388,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -4402,7 +4402,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -28.0,
         0.18,
@@ -4416,7 +4416,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -20.0,
         0.18,
@@ -4430,7 +4430,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -16.0,
         0.18,
@@ -4444,7 +4444,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -12.0,
         0.18,
@@ -4458,7 +4458,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -8.0,
         0.18,
@@ -4472,7 +4472,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -4.0,
         0.18,
@@ -4486,7 +4486,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         8.0,
         0.18,
@@ -4500,7 +4500,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         12.0,
         0.18,
@@ -4514,7 +4514,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         20.0,
         0.18,
@@ -4528,7 +4528,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         24.0,
         0.18,
@@ -4542,7 +4542,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -4556,7 +4556,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -4570,7 +4570,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -28.0,
         0.18,
@@ -4584,7 +4584,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -16.0,
         0.18,
@@ -4598,7 +4598,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         4.0,
         0.18,
@@ -4612,7 +4612,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         8.0,
         0.18,
@@ -4626,7 +4626,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         12.0,
         0.18,
@@ -4640,7 +4640,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         16.0,
         0.18,
@@ -4654,7 +4654,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         20.0,
         0.18,
@@ -4668,7 +4668,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         28.0,
         0.18,
@@ -4682,7 +4682,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -4696,7 +4696,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -4710,7 +4710,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -28.0,
         0.18,
@@ -4724,7 +4724,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -16.0,
         0.18,
@@ -4738,7 +4738,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -12.0,
         0.18,
@@ -4752,7 +4752,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -8.0,
         0.18,
@@ -4766,7 +4766,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         8.0,
         0.18,
@@ -4780,7 +4780,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         12.0,
         0.18,
@@ -4794,7 +4794,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         20.0,
         0.18,
@@ -4808,7 +4808,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -4822,7 +4822,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -4836,7 +4836,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -20.0,
         0.18,
@@ -4850,7 +4850,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -16.0,
         0.18,
@@ -4864,7 +4864,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -12.0,
         0.18,
@@ -4878,7 +4878,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -8.0,
         0.18,
@@ -4892,7 +4892,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         4.0,
         0.18,
@@ -4906,7 +4906,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         12.0,
         0.18,
@@ -4920,7 +4920,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         24.0,
         0.18,
@@ -4934,7 +4934,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -4948,7 +4948,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -4962,7 +4962,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -28.0,
         0.18,
@@ -4976,7 +4976,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -12.0,
         0.18,
@@ -4990,7 +4990,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -4.0,
         0.18,
@@ -5004,7 +5004,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         4.0,
         0.18,
@@ -5018,7 +5018,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         16.0,
         0.18,
@@ -5032,7 +5032,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         24.0,
         0.18,
@@ -5046,7 +5046,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         28.0,
         0.18,
@@ -5060,7 +5060,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -5074,7 +5074,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -5088,7 +5088,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -28.0,
         0.18,
@@ -5102,7 +5102,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -12.0,
         0.18,
@@ -5116,7 +5116,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         0.0,
         0.18,
@@ -5130,7 +5130,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         4.0,
         0.18,
@@ -5144,7 +5144,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         16.0,
         0.18,
@@ -5158,7 +5158,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         20.0,
         0.18,
@@ -5172,7 +5172,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -5186,7 +5186,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -5200,7 +5200,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -20.0,
         0.18,
@@ -5214,7 +5214,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -8.0,
         0.18,
@@ -5228,7 +5228,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -4.0,
         0.18,
@@ -5242,7 +5242,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         12.0,
         0.18,
@@ -5256,7 +5256,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -5270,7 +5270,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -5284,7 +5284,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -28.0,
         0.18,
@@ -5298,7 +5298,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -16.0,
         0.18,
@@ -5312,7 +5312,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -12.0,
         0.18,
@@ -5326,7 +5326,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -8.0,
         0.18,
@@ -5340,7 +5340,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         4.0,
         0.18,
@@ -5354,7 +5354,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         8.0,
         0.18,
@@ -5368,7 +5368,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         24.0,
         0.18,
@@ -5382,7 +5382,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         28.0,
         0.18,
@@ -5396,7 +5396,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         32.0,
         0.18,
@@ -5410,7 +5410,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -5424,7 +5424,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -28.0,
         0.18,
@@ -5438,7 +5438,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -12.0,
         0.18,
@@ -5452,7 +5452,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         0.0,
         0.18,
@@ -5466,7 +5466,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         4.0,
         0.18,
@@ -5480,7 +5480,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_rock.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         24.0,
         0.18,
@@ -5494,7 +5494,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -36.0,
         0.18,
@@ -5508,7 +5508,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -36.0,
         0.18,
@@ -5522,7 +5522,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -40.0,
         0.18,
@@ -5536,7 +5536,7 @@
       ]
     },
     {
-      "model": "nature-kit/cliff_block_stone.glb",
+      "model": "nature-kit/cliff_block_white.glb",
       "pos": [
         -32.0,
         0.18,
@@ -5548,6 +5548,5686 @@
         3.6,
         1
       ]
+    },
+    {
+      "model": "nature-kit/tree_oak_fall.glb",
+      "pos": [
+        -49,
+        0,
+        -50
+      ],
+      "rotY": 317,
+      "scale": 5.5
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -55,
+        0,
+        -46
+      ],
+      "rotY": 267,
+      "scale": 4.1
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -48,
+        0,
+        -13
+      ],
+      "rotY": 95,
+      "scale": 4.7
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -54,
+        0,
+        -5
+      ],
+      "rotY": 97,
+      "scale": 3.8
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -46,
+        0,
+        27
+      ],
+      "rotY": 289,
+      "scale": 3.7
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -22,
+        0,
+        -55
+      ],
+      "rotY": 351,
+      "scale": 4.5
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        19,
+        0,
+        -56
+      ],
+      "rotY": 315,
+      "scale": 4.2
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        43,
+        0,
+        -29
+      ],
+      "rotY": 354,
+      "scale": 4.8
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        49,
+        0,
+        -22
+      ],
+      "rotY": 187,
+      "scale": 3.6
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        42,
+        0,
+        13
+      ],
+      "rotY": 163,
+      "scale": 4.4
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        47,
+        0,
+        24
+      ],
+      "rotY": 31,
+      "scale": 3.8
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -16,
+        0,
+        53
+      ],
+      "rotY": 57,
+      "scale": 4.4
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -25,
+        0,
+        62
+      ],
+      "rotY": 21,
+      "scale": 3.9
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        17,
+        0,
+        58
+      ],
+      "rotY": 323,
+      "scale": 4.8
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        52,
+        0,
+        57
+      ],
+      "rotY": 185,
+      "scale": 4.4
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        62,
+        0,
+        60
+      ],
+      "rotY": 34,
+      "scale": 3.9
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -51,
+        0,
+        32
+      ],
+      "rotY": 269,
+      "scale": 3.2
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -16,
+        0,
+        -61
+      ],
+      "rotY": 15,
+      "scale": 3.6
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        28,
+        0,
+        -59
+      ],
+      "rotY": 69,
+      "scale": 3.3
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        48,
+        0,
+        -34
+      ],
+      "rotY": 14,
+      "scale": 3.7
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        53,
+        0,
+        18
+      ],
+      "rotY": 55,
+      "scale": 3.1
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -10,
+        0,
+        57
+      ],
+      "rotY": 211,
+      "scale": 3.5
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        9,
+        0,
+        63
+      ],
+      "rotY": 252,
+      "scale": 3.6
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        57,
+        0,
+        64
+      ],
+      "rotY": 1,
+      "scale": 3.7
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -69,
+        0,
+        -69
+      ],
+      "rotY": 90,
+      "scale": 6.1
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -76,
+        0,
+        -58
+      ],
+      "rotY": 114,
+      "scale": 5.4
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -72,
+        0,
+        16
+      ],
+      "rotY": 64,
+      "scale": 6.4
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -80,
+        0,
+        24
+      ],
+      "rotY": 32,
+      "scale": 5.5
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -48,
+        0,
+        75
+      ],
+      "rotY": 159,
+      "scale": 5.8
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -39,
+        0,
+        78
+      ],
+      "rotY": 351,
+      "scale": 5.1
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        65,
+        0,
+        -62
+      ],
+      "rotY": 299,
+      "scale": 5.9
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        73,
+        0,
+        -54
+      ],
+      "rotY": 179,
+      "scale": 5.7
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        68,
+        0,
+        18
+      ],
+      "rotY": 310,
+      "scale": 5.6
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        74,
+        0,
+        30
+      ],
+      "rotY": 208,
+      "scale": 6.4
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        46,
+        0,
+        71
+      ],
+      "rotY": 265,
+      "scale": 5.2
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        57,
+        0,
+        78
+      ],
+      "rotY": 183,
+      "scale": 6.1
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -79,
+        0,
+        -64
+      ],
+      "rotY": 345,
+      "scale": 5.6
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -73,
+        0,
+        -49
+      ],
+      "rotY": 282,
+      "scale": 4.8
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -79,
+        0,
+        11
+      ],
+      "rotY": 240,
+      "scale": 5.9
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -69,
+        0,
+        26
+      ],
+      "rotY": 245,
+      "scale": 4.7
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -44,
+        0,
+        84
+      ],
+      "rotY": 344,
+      "scale": 5.5
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        3,
+        0,
+        81
+      ],
+      "rotY": 24,
+      "scale": 5.9
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        12,
+        0,
+        85
+      ],
+      "rotY": 229,
+      "scale": 5.4
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        72,
+        0,
+        -65
+      ],
+      "rotY": 19,
+      "scale": 5.9
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        80,
+        0,
+        -57
+      ],
+      "rotY": 259,
+      "scale": 6.6
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        77,
+        0,
+        19
+      ],
+      "rotY": 116,
+      "scale": 5.3
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        65,
+        0,
+        26
+      ],
+      "rotY": 3,
+      "scale": 4.8
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        53,
+        0,
+        71
+      ],
+      "rotY": 24,
+      "scale": 6.4
+    },
+    {
+      "model": "nature-kit/stone_largeB.glb",
+      "pos": [
+        -48,
+        0,
+        -45
+      ],
+      "rotY": 39,
+      "scale": 2.8
+    },
+    {
+      "model": "nature-kit/stone_largeB.glb",
+      "pos": [
+        -49,
+        0,
+        -18
+      ],
+      "rotY": 13,
+      "scale": 2.5
+    },
+    {
+      "model": "nature-kit/stone_largeB.glb",
+      "pos": [
+        42,
+        0,
+        -23
+      ],
+      "rotY": 55,
+      "scale": 2.7
+    },
+    {
+      "model": "nature-kit/stone_largeB.glb",
+      "pos": [
+        45,
+        0,
+        8
+      ],
+      "rotY": 149,
+      "scale": 2.6
+    },
+    {
+      "model": "nature-kit/stone_largeB.glb",
+      "pos": [
+        38,
+        0,
+        50
+      ],
+      "rotY": 216,
+      "scale": 1.6
+    },
+    {
+      "model": "nature-kit/stone_largeB.glb",
+      "pos": [
+        41,
+        0,
+        45
+      ],
+      "rotY": 202,
+      "scale": 1.5
+    },
+    {
+      "model": "nature-kit/stone_largeB.glb",
+      "pos": [
+        -14,
+        0,
+        51
+      ],
+      "rotY": 65,
+      "scale": 2.0
+    },
+    {
+      "model": "nature-kit/stone_largeD.glb",
+      "pos": [
+        -53,
+        0,
+        -50
+      ],
+      "rotY": 249,
+      "scale": 2.9
+    },
+    {
+      "model": "nature-kit/stone_largeD.glb",
+      "pos": [
+        -47,
+        0,
+        33
+      ],
+      "rotY": 350,
+      "scale": 2.6
+    },
+    {
+      "model": "nature-kit/stone_largeD.glb",
+      "pos": [
+        -18,
+        0,
+        -54
+      ],
+      "rotY": 72,
+      "scale": 2.6
+    },
+    {
+      "model": "nature-kit/stone_largeD.glb",
+      "pos": [
+        24,
+        0,
+        -55
+      ],
+      "rotY": 53,
+      "scale": 2.4
+    },
+    {
+      "model": "nature-kit/stone_largeD.glb",
+      "pos": [
+        51,
+        0,
+        24
+      ],
+      "rotY": 99,
+      "scale": 2.8
+    },
+    {
+      "model": "nature-kit/stone_largeD.glb",
+      "pos": [
+        13,
+        0,
+        55
+      ],
+      "rotY": 216,
+      "scale": 2.8
+    },
+    {
+      "model": "nature-kit/stone_largeD.glb",
+      "pos": [
+        54,
+        0,
+        63
+      ],
+      "rotY": 297,
+      "scale": 2.9
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -46,
+        0,
+        -47
+      ],
+      "rotY": 47,
+      "scale": 1.6
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -47,
+        0,
+        -50
+      ],
+      "rotY": 351,
+      "scale": 1.5
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        39,
+        0,
+        46
+      ],
+      "rotY": 181,
+      "scale": 1.5
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        40,
+        0,
+        49
+      ],
+      "rotY": 237,
+      "scale": 1.6
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        43,
+        0,
+        48
+      ],
+      "rotY": 275,
+      "scale": 1.5
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -13,
+        0,
+        54
+      ],
+      "rotY": 121,
+      "scale": 1.9
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        43,
+        0,
+        17
+      ],
+      "rotY": 232,
+      "scale": 1.8
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -48,
+        0,
+        29
+      ],
+      "rotY": 281,
+      "scale": 1.7
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -66.21,
+        0,
+        20.53
+      ],
+      "rotY": 110,
+      "scale": 5.41
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -47.24,
+        0,
+        -6.14
+      ],
+      "rotY": 120,
+      "scale": 4.11
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -51.87,
+        0,
+        -63.25
+      ],
+      "rotY": 118,
+      "scale": 4.12
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -48.81,
+        0,
+        21.05
+      ],
+      "rotY": 208,
+      "scale": 5.8
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -55.83,
+        0,
+        -60.78
+      ],
+      "rotY": 355,
+      "scale": 5.53
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -67.34,
+        0,
+        53.04
+      ],
+      "rotY": 45,
+      "scale": 4.54
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -59.58,
+        0,
+        3.45
+      ],
+      "rotY": 77,
+      "scale": 5.26
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -65.7,
+        0,
+        -60.39
+      ],
+      "rotY": 101,
+      "scale": 3.59
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -52.46,
+        0,
+        7.01
+      ],
+      "rotY": 243,
+      "scale": 4.46
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -57.14,
+        0,
+        -16.89
+      ],
+      "rotY": 274,
+      "scale": 6.25
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -60.58,
+        0,
+        -19.71
+      ],
+      "rotY": 162,
+      "scale": 4.9
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -69.38,
+        0,
+        -53.44
+      ],
+      "rotY": 35,
+      "scale": 4.01
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -57.34,
+        0,
+        27.77
+      ],
+      "rotY": 163,
+      "scale": 4.19
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -57.2,
+        0,
+        12.21
+      ],
+      "rotY": 320,
+      "scale": 4.3
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -61.99,
+        0,
+        49.96
+      ],
+      "rotY": 156,
+      "scale": 5.95
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -64.35,
+        0,
+        -44.08
+      ],
+      "rotY": 191,
+      "scale": 4.43
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -58.05,
+        0,
+        16.59
+      ],
+      "rotY": 83,
+      "scale": 3.99
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -47.89,
+        0,
+        8.22
+      ],
+      "rotY": 192,
+      "scale": 5.43
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -54.66,
+        0,
+        51.1
+      ],
+      "rotY": 35,
+      "scale": 3.69
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -59.9,
+        0,
+        -14.47
+      ],
+      "rotY": 147,
+      "scale": 4.1
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -68.8,
+        0,
+        -33.01
+      ],
+      "rotY": 127,
+      "scale": 4.57
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -66.08,
+        0,
+        -56.39
+      ],
+      "rotY": 74,
+      "scale": 5.73
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -58.98,
+        0,
+        -33.73
+      ],
+      "rotY": 108,
+      "scale": 4.05
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -66.46,
+        0,
+        -19.27
+      ],
+      "rotY": 244,
+      "scale": 4.87
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -62.92,
+        0,
+        1.26
+      ],
+      "rotY": 5,
+      "scale": 4.76
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -61.21,
+        0,
+        -49.39
+      ],
+      "rotY": 166,
+      "scale": 4.76
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -55.19,
+        0,
+        40.61
+      ],
+      "rotY": 207,
+      "scale": 4.46
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -52.71,
+        0,
+        35.71
+      ],
+      "rotY": 48,
+      "scale": 3.66
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -60.87,
+        0,
+        -41.85
+      ],
+      "rotY": 36,
+      "scale": 5.42
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -50.05,
+        0,
+        16.26
+      ],
+      "rotY": 166,
+      "scale": 3.86
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -60.89,
+        0,
+        45.11
+      ],
+      "rotY": 193,
+      "scale": 3.72
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -65.36,
+        0,
+        27.28
+      ],
+      "rotY": 258,
+      "scale": 5.47
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -59.33,
+        0,
+        -57.13
+      ],
+      "rotY": 119,
+      "scale": 4.53
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -61.06,
+        0,
+        -26.63
+      ],
+      "rotY": 281,
+      "scale": 6.05
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -56.32,
+        0,
+        -24.83
+      ],
+      "rotY": 319,
+      "scale": 5.05
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -68.53,
+        0,
+        36.02
+      ],
+      "rotY": 162,
+      "scale": 3.93
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -54.87,
+        0,
+        -12.89
+      ],
+      "rotY": 320,
+      "scale": 5.57
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -59.82,
+        0,
+        -0.84
+      ],
+      "rotY": 36,
+      "scale": 5.58
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -47.85,
+        0,
+        -54.41
+      ],
+      "rotY": 190,
+      "scale": 4.31
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -53.51,
+        0,
+        45.42
+      ],
+      "rotY": 317,
+      "scale": 5.13
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -53.92,
+        0,
+        19.69
+      ],
+      "rotY": 255,
+      "scale": 4.08
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -61.12,
+        0,
+        11.22
+      ],
+      "rotY": 103,
+      "scale": 4.54
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -66.66,
+        0,
+        3.6
+      ],
+      "rotY": 317,
+      "scale": 5.3
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -65.27,
+        0,
+        -23.42
+      ],
+      "rotY": 14,
+      "scale": 3.81
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -62.59,
+        0,
+        -33.47
+      ],
+      "rotY": 259,
+      "scale": 4.58
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -65.4,
+        0,
+        9.15
+      ],
+      "rotY": 80,
+      "scale": 5.86
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -69.56,
+        0,
+        -2.85
+      ],
+      "rotY": 225,
+      "scale": 5.04
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -53.89,
+        0,
+        -35.21
+      ],
+      "rotY": 75,
+      "scale": 6.18
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -67.83,
+        0,
+        -26.69
+      ],
+      "rotY": 1,
+      "scale": 4.67
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -65.69,
+        0,
+        -15.03
+      ],
+      "rotY": 299,
+      "scale": 3.77
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -48.72,
+        0,
+        44.56
+      ],
+      "rotY": 37,
+      "scale": 5.58
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -68.15,
+        0,
+        46.56
+      ],
+      "rotY": 254,
+      "scale": 3.68
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -51.6,
+        0,
+        -23.09
+      ],
+      "rotY": 147,
+      "scale": 4.79
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -54.41,
+        0,
+        -41.47
+      ],
+      "rotY": 82,
+      "scale": 5.17
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -54.34,
+        0,
+        15.99
+      ],
+      "rotY": 119,
+      "scale": 3.54
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -48.59,
+        0,
+        1.78
+      ],
+      "rotY": 99,
+      "scale": 4.36
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -53.26,
+        0,
+        0.05
+      ],
+      "rotY": 112,
+      "scale": 4.88
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -66.27,
+        0,
+        40.52
+      ],
+      "rotY": 347,
+      "scale": 6.1
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -59.33,
+        0,
+        21.4
+      ],
+      "rotY": 180,
+      "scale": 4.52
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -58.16,
+        0,
+        -29.54
+      ],
+      "rotY": 185,
+      "scale": 5.33
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -49.07,
+        0,
+        -35.26
+      ],
+      "rotY": 343,
+      "scale": 3.92
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -65.15,
+        0,
+        -51.73
+      ],
+      "rotY": 263,
+      "scale": 6.2
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -65.61,
+        0,
+        -38.69
+      ],
+      "rotY": 193,
+      "scale": 4.02
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -64.89,
+        0,
+        -5.83
+      ],
+      "rotY": 234,
+      "scale": 5.33
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -65.27,
+        0,
+        32.86
+      ],
+      "rotY": 154,
+      "scale": 5.61
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -53.06,
+        0,
+        25.62
+      ],
+      "rotY": 201,
+      "scale": 3.95
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -69.25,
+        0,
+        31.42
+      ],
+      "rotY": 234,
+      "scale": 5.6
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -61.48,
+        0,
+        37.47
+      ],
+      "rotY": 181,
+      "scale": 4.6
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -48.65,
+        0,
+        -40.35
+      ],
+      "rotY": 39,
+      "scale": 6.19
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -69.79,
+        0,
+        39.5
+      ],
+      "rotY": 356,
+      "scale": 4.61
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -51.03,
+        0,
+        -57.51
+      ],
+      "rotY": 119,
+      "scale": 6.29
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -58.49,
+        0,
+        54.31
+      ],
+      "rotY": 10,
+      "scale": 5.32
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -55.38,
+        0,
+        -8.34
+      ],
+      "rotY": 119,
+      "scale": 4.03
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -59.54,
+        0,
+        -37.55
+      ],
+      "rotY": 79,
+      "scale": 4.92
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -57.71,
+        0,
+        -50.66
+      ],
+      "rotY": 63,
+      "scale": 4.22
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -56.74,
+        0,
+        36.44
+      ],
+      "rotY": 162,
+      "scale": 5.04
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -55.27,
+        0,
+        31.6
+      ],
+      "rotY": 134,
+      "scale": 5.97
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -62.16,
+        0,
+        17.33
+      ],
+      "rotY": 150,
+      "scale": 5.24
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -67.42,
+        0,
+        17.08
+      ],
+      "rotY": 25,
+      "scale": 5.63
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -69.27,
+        0,
+        -38.44
+      ],
+      "rotY": 118,
+      "scale": 4.52
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -50.45,
+        0,
+        54.54
+      ],
+      "rotY": 270,
+      "scale": 4.38
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -53.46,
+        0,
+        -27.29
+      ],
+      "rotY": 85,
+      "scale": 5.48
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -65.13,
+        0,
+        57.07
+      ],
+      "rotY": 12,
+      "scale": 4.45
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -49.14,
+        0,
+        36.43
+      ],
+      "rotY": 339,
+      "scale": 2.17
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -49.31,
+        0,
+        36.89
+      ],
+      "rotY": 24,
+      "scale": 2.27
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -52.47,
+        0,
+        33.82
+      ],
+      "rotY": 232,
+      "scale": 1.8
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        -52.58,
+        0,
+        35.7
+      ],
+      "rotY": 167,
+      "scale": 1.78
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        -52.58,
+        0,
+        35.85
+      ],
+      "rotY": 228,
+      "scale": 2.03
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -53.41,
+        0,
+        -28.4
+      ],
+      "rotY": 131,
+      "scale": 2.57
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -51.57,
+        0,
+        -26.41
+      ],
+      "rotY": 135,
+      "scale": 2.67
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -50.04,
+        0,
+        -29.5
+      ],
+      "rotY": 322,
+      "scale": 2.08
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        -52.02,
+        0,
+        -27.51
+      ],
+      "rotY": 142,
+      "scale": 2.6
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        -50.25,
+        0,
+        -29.39
+      ],
+      "rotY": 22,
+      "scale": 2.77
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -64.54,
+        0,
+        -21.28
+      ],
+      "rotY": 165,
+      "scale": 2.63
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -64.34,
+        0,
+        -22.82
+      ],
+      "rotY": 49,
+      "scale": 2.54
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -66.13,
+        0,
+        -20.57
+      ],
+      "rotY": 167,
+      "scale": 2.15
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        -65.96,
+        0,
+        -21.91
+      ],
+      "rotY": 151,
+      "scale": 2.57
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        -63.84,
+        0,
+        -20.58
+      ],
+      "rotY": 164,
+      "scale": 1.97
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -63.83,
+        0,
+        36.33
+      ],
+      "rotY": 95,
+      "scale": 2.56
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -62.8,
+        0,
+        35.31
+      ],
+      "rotY": 194,
+      "scale": 1.76
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -62.03,
+        0,
+        33.9
+      ],
+      "rotY": 249,
+      "scale": 2.49
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        -62.06,
+        0,
+        37.29
+      ],
+      "rotY": 61,
+      "scale": 2.6
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        -63.21,
+        0,
+        33.59
+      ],
+      "rotY": 158,
+      "scale": 2.54
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -57.8,
+        0,
+        23.07
+      ],
+      "rotY": 203,
+      "scale": 2.37
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -56.95,
+        0,
+        23.57
+      ],
+      "rotY": 289,
+      "scale": 1.99
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -58.91,
+        0,
+        24.67
+      ],
+      "rotY": 35,
+      "scale": 1.95
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        -56.39,
+        0,
+        22.18
+      ],
+      "rotY": 334,
+      "scale": 2.71
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        -58.85,
+        0,
+        22.66
+      ],
+      "rotY": 275,
+      "scale": 2.09
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -54.48,
+        0,
+        -19.65
+      ],
+      "rotY": 336,
+      "scale": 2.62
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -53.65,
+        0,
+        -19.7
+      ],
+      "rotY": 292,
+      "scale": 1.91
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -54.59,
+        0,
+        -18.36
+      ],
+      "rotY": 273,
+      "scale": 2.52
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        -54.17,
+        0,
+        -19.9
+      ],
+      "rotY": 135,
+      "scale": 2.69
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        -55.04,
+        0,
+        -20.1
+      ],
+      "rotY": 84,
+      "scale": 2.29
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -67.21,
+        0,
+        22.85
+      ],
+      "rotY": 329,
+      "scale": 2.65
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -64.96,
+        0,
+        25.47
+      ],
+      "rotY": 288,
+      "scale": 2.63
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -64.33,
+        0,
+        22.64
+      ],
+      "rotY": 356,
+      "scale": 2.29
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        -68.16,
+        0,
+        24.9
+      ],
+      "rotY": 326,
+      "scale": 2.26
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        -67.25,
+        0,
+        23.54
+      ],
+      "rotY": 350,
+      "scale": 2.16
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -50.03,
+        0,
+        -15.72
+      ],
+      "rotY": 336,
+      "scale": 2.68
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -49.93,
+        0,
+        -13.67
+      ],
+      "rotY": 203,
+      "scale": 2.39
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -51.93,
+        0,
+        -15.05
+      ],
+      "rotY": 30,
+      "scale": 2.68
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        -51.21,
+        0,
+        -16.39
+      ],
+      "rotY": 271,
+      "scale": 2.76
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        -52.19,
+        0,
+        -17.17
+      ],
+      "rotY": 119,
+      "scale": 2.45
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -52.33,
+        0,
+        -50.5
+      ],
+      "rotY": 309,
+      "scale": 2.71
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -53.25,
+        0,
+        -48.78
+      ],
+      "rotY": 246,
+      "scale": 2.63
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -50.28,
+        0,
+        -50.33
+      ],
+      "rotY": 203,
+      "scale": 1.9
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        -52.08,
+        0,
+        -51.39
+      ],
+      "rotY": 84,
+      "scale": 2.56
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        -53.01,
+        0,
+        -48.86
+      ],
+      "rotY": 320,
+      "scale": 2.12
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -61.09,
+        0,
+        -12.63
+      ],
+      "rotY": 195,
+      "scale": 1.74
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -58.29,
+        0,
+        -15.2
+      ],
+      "rotY": 244,
+      "scale": 2.14
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -60.4,
+        0,
+        -13.3
+      ],
+      "rotY": 27,
+      "scale": 2.71
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        -58.48,
+        0,
+        -12.65
+      ],
+      "rotY": 128,
+      "scale": 2.28
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        -60.9,
+        0,
+        -14.48
+      ],
+      "rotY": 51,
+      "scale": 1.8
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -59.68,
+        0,
+        -13.0
+      ],
+      "rotY": 294,
+      "scale": 1.76
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -60.27,
+        0,
+        -13.69
+      ],
+      "rotY": 286,
+      "scale": 2.0
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -59.62,
+        0,
+        -12.45
+      ],
+      "rotY": 222,
+      "scale": 2.72
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        -59.81,
+        0,
+        -14.21
+      ],
+      "rotY": 97,
+      "scale": 2.74
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        -60.08,
+        0,
+        -12.21
+      ],
+      "rotY": 144,
+      "scale": 2.01
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -53.21,
+        0,
+        -59.99
+      ],
+      "rotY": 216,
+      "scale": 2.57
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -55.68,
+        0,
+        -60.95
+      ],
+      "rotY": 71,
+      "scale": 1.99
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -56.29,
+        0,
+        -58.86
+      ],
+      "rotY": 190,
+      "scale": 1.78
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        -54.48,
+        0,
+        -59.74
+      ],
+      "rotY": 262,
+      "scale": 2.76
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        -55.4,
+        0,
+        -61.44
+      ],
+      "rotY": 74,
+      "scale": 2.27
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -33.79,
+        0,
+        -62.17
+      ],
+      "rotY": 116,
+      "scale": 4.34
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -41.02,
+        0,
+        -61.44
+      ],
+      "rotY": 306,
+      "scale": 3.56
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -0.89,
+        0,
+        -60.29
+      ],
+      "rotY": 205,
+      "scale": 4.18
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -13.19,
+        0,
+        -74.77
+      ],
+      "rotY": 18,
+      "scale": 6.17
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -17.09,
+        0,
+        -65.36
+      ],
+      "rotY": 31,
+      "scale": 4.76
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -3.37,
+        0,
+        -65.53
+      ],
+      "rotY": 276,
+      "scale": 4.55
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        51.82,
+        0,
+        -76.21
+      ],
+      "rotY": 301,
+      "scale": 4.99
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -1.94,
+        0,
+        -54.31
+      ],
+      "rotY": 41,
+      "scale": 5.28
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        18.55,
+        0,
+        -70.52
+      ],
+      "rotY": 162,
+      "scale": 4.75
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -10.49,
+        0,
+        -59.73
+      ],
+      "rotY": 86,
+      "scale": 4.65
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        11.23,
+        0,
+        -73.12
+      ],
+      "rotY": 42,
+      "scale": 4.45
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        39.87,
+        0,
+        -57.95
+      ],
+      "rotY": 243,
+      "scale": 5.22
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        40.1,
+        0,
+        -70.98
+      ],
+      "rotY": 174,
+      "scale": 5.74
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -19.98,
+        0,
+        -73.23
+      ],
+      "rotY": 325,
+      "scale": 5.27
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -25.58,
+        0,
+        -64.27
+      ],
+      "rotY": 36,
+      "scale": 5.76
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -27.75,
+        0,
+        -70.75
+      ],
+      "rotY": 336,
+      "scale": 4.49
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        18.01,
+        0,
+        -65.53
+      ],
+      "rotY": 187,
+      "scale": 3.74
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        47.45,
+        0,
+        -69.47
+      ],
+      "rotY": 178,
+      "scale": 3.66
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -13.33,
+        0,
+        -68.37
+      ],
+      "rotY": 307,
+      "scale": 4.89
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -6.87,
+        0,
+        -63.8
+      ],
+      "rotY": 132,
+      "scale": 4.97
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        24.41,
+        0,
+        -63.14
+      ],
+      "rotY": 306,
+      "scale": 4.4
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -9.65,
+        0,
+        -73.28
+      ],
+      "rotY": 24,
+      "scale": 5.76
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        5.05,
+        0,
+        -64.4
+      ],
+      "rotY": 330,
+      "scale": 4.78
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -9.18,
+        0,
+        -66.76
+      ],
+      "rotY": 9,
+      "scale": 4.8
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        44.21,
+        0,
+        -72.53
+      ],
+      "rotY": 324,
+      "scale": 5.14
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        32.38,
+        0,
+        -66.52
+      ],
+      "rotY": 333,
+      "scale": 4.4
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        11.28,
+        0,
+        -53.6
+      ],
+      "rotY": 251,
+      "scale": 4.37
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        48.16,
+        0,
+        -75.09
+      ],
+      "rotY": 76,
+      "scale": 3.59
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        48.07,
+        0,
+        -63.78
+      ],
+      "rotY": 161,
+      "scale": 4.69
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -34.44,
+        0,
+        -67.92
+      ],
+      "rotY": 165,
+      "scale": 4.12
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        41.44,
+        0,
+        -62.59
+      ],
+      "rotY": 0,
+      "scale": 4.56
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -39.7,
+        0,
+        -71.3
+      ],
+      "rotY": 314,
+      "scale": 4.13
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        29.21,
+        0,
+        -73.19
+      ],
+      "rotY": 8,
+      "scale": 3.59
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -39.28,
+        0,
+        -65.41
+      ],
+      "rotY": 101,
+      "scale": 5.62
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -28.39,
+        0,
+        -61.39
+      ],
+      "rotY": 289,
+      "scale": 6.28
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        34.81,
+        0,
+        -59.4
+      ],
+      "rotY": 158,
+      "scale": 4.44
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        1.71,
+        0,
+        -54.42
+      ],
+      "rotY": 26,
+      "scale": 5.11
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -29.3,
+        0,
+        -55.43
+      ],
+      "rotY": 148,
+      "scale": 5.52
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -5.92,
+        0,
+        -59.9
+      ],
+      "rotY": 18,
+      "scale": 5.46
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        48.8,
+        0,
+        -59.67
+      ],
+      "rotY": 177,
+      "scale": 4.47
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -29.82,
+        0,
+        -67.58
+      ],
+      "rotY": 102,
+      "scale": 3.92
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -26.05,
+        0,
+        -76.13
+      ],
+      "rotY": 41,
+      "scale": 4.64
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -13.69,
+        0,
+        -56.5
+      ],
+      "rotY": 117,
+      "scale": 4.65
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        3.13,
+        0,
+        -58.6
+      ],
+      "rotY": 11,
+      "scale": 5.09
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        26.33,
+        0,
+        -70.36
+      ],
+      "rotY": 315,
+      "scale": 4.87
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -33.88,
+        0,
+        -57.84
+      ],
+      "rotY": 232,
+      "scale": 4.66
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        46.75,
+        0,
+        -54.97
+      ],
+      "rotY": 99,
+      "scale": 4.76
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -36.04,
+        0,
+        -76.91
+      ],
+      "rotY": 238,
+      "scale": 6.29
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        37.3,
+        0,
+        -63.77
+      ],
+      "rotY": 313,
+      "scale": 5.51
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        57.77,
+        0,
+        -57.86
+      ],
+      "rotY": 317,
+      "scale": 4.95
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        5.32,
+        0,
+        -55.13
+      ],
+      "rotY": 126,
+      "scale": 4.02
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -23.47,
+        0,
+        -67.66
+      ],
+      "rotY": 285,
+      "scale": 5.63
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        17.32,
+        0,
+        -75.0
+      ],
+      "rotY": 183,
+      "scale": 4.95
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        27.72,
+        0,
+        -65.21
+      ],
+      "rotY": 297,
+      "scale": 4.98
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -42.05,
+        0,
+        -57.95
+      ],
+      "rotY": 138,
+      "scale": 3.85
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        35.35,
+        0,
+        -54.75
+      ],
+      "rotY": 276,
+      "scale": 4.47
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        33.49,
+        0,
+        -76.99
+      ],
+      "rotY": 352,
+      "scale": 5.47
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        54.36,
+        0,
+        -60.33
+      ],
+      "rotY": 307,
+      "scale": 4.67
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        11.59,
+        0,
+        -65.78
+      ],
+      "rotY": 40,
+      "scale": 5.26
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -10.69,
+        0,
+        -53.46
+      ],
+      "rotY": 220,
+      "scale": 4.73
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -31.66,
+        0,
+        -72.21
+      ],
+      "rotY": 254,
+      "scale": 5.5
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -5.52,
+        0,
+        -71.69
+      ],
+      "rotY": 36,
+      "scale": 4.27
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        61.42,
+        0,
+        -74.53
+      ],
+      "rotY": 229,
+      "scale": 5.74
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        57.99,
+        0,
+        -71.59
+      ],
+      "rotY": 266,
+      "scale": 4.6
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        9.0,
+        0,
+        -60.0
+      ],
+      "rotY": 110,
+      "scale": 4.83
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        43.55,
+        0,
+        -57.1
+      ],
+      "rotY": 175,
+      "scale": 5.65
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -23.79,
+        0,
+        -72.53
+      ],
+      "rotY": 199,
+      "scale": 4.04
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        0.96,
+        0,
+        -65.95
+      ],
+      "rotY": 155,
+      "scale": 4.74
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -33.46,
+        0,
+        -53.42
+      ],
+      "rotY": 176,
+      "scale": 5.49
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        59.91,
+        0,
+        -63.65
+      ],
+      "rotY": 191,
+      "scale": 5.27
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        4.9,
+        0,
+        -75.92
+      ],
+      "rotY": 29,
+      "scale": 4.8
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        31.17,
+        0,
+        -53.46
+      ],
+      "rotY": 199,
+      "scale": 3.74
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        42.57,
+        0,
+        -67.91
+      ],
+      "rotY": 29,
+      "scale": 4.54
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -25.12,
+        0,
+        -58.59
+      ],
+      "rotY": 93,
+      "scale": 3.51
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        34.72,
+        0,
+        -65.1
+      ],
+      "rotY": 319,
+      "scale": 1.86
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        34.9,
+        0,
+        -65.13
+      ],
+      "rotY": 56,
+      "scale": 2.16
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        34.96,
+        0,
+        -64.35
+      ],
+      "rotY": 45,
+      "scale": 1.94
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        34.0,
+        0,
+        -66.24
+      ],
+      "rotY": 328,
+      "scale": 2.51
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        33.32,
+        0,
+        -63.86
+      ],
+      "rotY": 194,
+      "scale": 2.0
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        58.83,
+        0,
+        -56.88
+      ],
+      "rotY": 81,
+      "scale": 2.34
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        57.54,
+        0,
+        -54.91
+      ],
+      "rotY": 310,
+      "scale": 1.76
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        55.61,
+        0,
+        -54.58
+      ],
+      "rotY": 191,
+      "scale": 2.57
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        57.38,
+        0,
+        -56.8
+      ],
+      "rotY": 217,
+      "scale": 2.39
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        56.76,
+        0,
+        -56.11
+      ],
+      "rotY": 10,
+      "scale": 2.64
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -19.0,
+        0,
+        -64.85
+      ],
+      "rotY": 96,
+      "scale": 2.16
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -21.21,
+        0,
+        -64.87
+      ],
+      "rotY": 202,
+      "scale": 2.44
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -21.2,
+        0,
+        -64.04
+      ],
+      "rotY": 207,
+      "scale": 1.85
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        -20.51,
+        0,
+        -65.03
+      ],
+      "rotY": 48,
+      "scale": 2.36
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        -21.55,
+        0,
+        -63.66
+      ],
+      "rotY": 297,
+      "scale": 2.56
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        1.32,
+        0,
+        -67.71
+      ],
+      "rotY": 246,
+      "scale": 2.2
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        2.67,
+        0,
+        -67.08
+      ],
+      "rotY": 102,
+      "scale": 2.56
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        0.99,
+        0,
+        -65.0
+      ],
+      "rotY": 303,
+      "scale": 2.52
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        2.35,
+        0,
+        -65.47
+      ],
+      "rotY": 104,
+      "scale": 1.73
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        3.53,
+        0,
+        -66.17
+      ],
+      "rotY": 106,
+      "scale": 1.87
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        2.96,
+        0,
+        -66.57
+      ],
+      "rotY": 140,
+      "scale": 2.15
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        2.35,
+        0,
+        -68.41
+      ],
+      "rotY": 352,
+      "scale": 2.51
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        3.01,
+        0,
+        -68.61
+      ],
+      "rotY": 57,
+      "scale": 2.19
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        2.29,
+        0,
+        -65.44
+      ],
+      "rotY": 166,
+      "scale": 2.27
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        0.69,
+        0,
+        -66.17
+      ],
+      "rotY": 36,
+      "scale": 2.15
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        23.43,
+        0,
+        -55.92
+      ],
+      "rotY": 137,
+      "scale": 2.8
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        21.99,
+        0,
+        -56.3
+      ],
+      "rotY": 100,
+      "scale": 2.5
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        23.22,
+        0,
+        -57.65
+      ],
+      "rotY": 275,
+      "scale": 2.52
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        24.13,
+        0,
+        -58.81
+      ],
+      "rotY": 315,
+      "scale": 2.53
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        24.52,
+        0,
+        -56.0
+      ],
+      "rotY": 242,
+      "scale": 2.58
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        10.85,
+        0,
+        -63.37
+      ],
+      "rotY": 175,
+      "scale": 2.18
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        9.33,
+        0,
+        -65.32
+      ],
+      "rotY": 265,
+      "scale": 2.05
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        9.92,
+        0,
+        -65.01
+      ],
+      "rotY": 234,
+      "scale": 2.79
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        10.68,
+        0,
+        -63.45
+      ],
+      "rotY": 204,
+      "scale": 2.53
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        10.91,
+        0,
+        -63.54
+      ],
+      "rotY": 86,
+      "scale": 1.75
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -38.77,
+        0,
+        -70.63
+      ],
+      "rotY": 302,
+      "scale": 2.46
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -41.36,
+        0,
+        -69.35
+      ],
+      "rotY": 275,
+      "scale": 2.58
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -38.05,
+        0,
+        -70.07
+      ],
+      "rotY": 266,
+      "scale": 2.37
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        -39.1,
+        0,
+        -71.46
+      ],
+      "rotY": 292,
+      "scale": 2.62
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        -38.65,
+        0,
+        -70.89
+      ],
+      "rotY": 228,
+      "scale": 1.81
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -7.64,
+        0,
+        -62.28
+      ],
+      "rotY": 147,
+      "scale": 2.0
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -6.95,
+        0,
+        -62.9
+      ],
+      "rotY": 275,
+      "scale": 1.9
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -6.02,
+        0,
+        -62.55
+      ],
+      "rotY": 32,
+      "scale": 1.9
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        -8.11,
+        0,
+        -60.24
+      ],
+      "rotY": 326,
+      "scale": 2.38
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        -9.69,
+        0,
+        -60.3
+      ],
+      "rotY": 269,
+      "scale": 2.2
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        52.78,
+        0,
+        -65.23
+      ],
+      "rotY": 64,
+      "scale": 2.14
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        53.04,
+        0,
+        -63.61
+      ],
+      "rotY": 114,
+      "scale": 1.83
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        54.23,
+        0,
+        -63.49
+      ],
+      "rotY": 92,
+      "scale": 2.33
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        55.74,
+        0,
+        -64.38
+      ],
+      "rotY": 258,
+      "scale": 2.1
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        54.38,
+        0,
+        -63.59
+      ],
+      "rotY": 225,
+      "scale": 2.54
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        47.25,
+        0,
+        -13.14
+      ],
+      "rotY": 356,
+      "scale": 6.37
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        40.61,
+        0,
+        23.96
+      ],
+      "rotY": 115,
+      "scale": 5.07
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        49.88,
+        0,
+        -7.52
+      ],
+      "rotY": 57,
+      "scale": 3.66
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        50.54,
+        0,
+        48.63
+      ],
+      "rotY": 354,
+      "scale": 5.75
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        59.77,
+        0,
+        52.56
+      ],
+      "rotY": 102,
+      "scale": 5.22
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        57.19,
+        0,
+        67.94
+      ],
+      "rotY": 301,
+      "scale": 4.78
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        54.18,
+        0,
+        27.92
+      ],
+      "rotY": 180,
+      "scale": 6.19
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        59.26,
+        0,
+        21.48
+      ],
+      "rotY": 22,
+      "scale": 5.83
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        42.81,
+        0,
+        -14.92
+      ],
+      "rotY": 149,
+      "scale": 4.35
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        66.62,
+        0,
+        -40.72
+      ],
+      "rotY": 146,
+      "scale": 3.77
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        47.36,
+        0,
+        -41.75
+      ],
+      "rotY": 114,
+      "scale": 4.57
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        57.92,
+        0,
+        -14.55
+      ],
+      "rotY": 61,
+      "scale": 6.19
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        60.29,
+        0,
+        -4.39
+      ],
+      "rotY": 85,
+      "scale": 5.82
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        54.32,
+        0,
+        -13.85
+      ],
+      "rotY": 230,
+      "scale": 4.74
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        59.71,
+        0,
+        56.21
+      ],
+      "rotY": 240,
+      "scale": 5.0
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        58.07,
+        0,
+        3.45
+      ],
+      "rotY": 288,
+      "scale": 5.01
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        48.7,
+        0,
+        34.67
+      ],
+      "rotY": 219,
+      "scale": 5.46
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        50.06,
+        0,
+        41.87
+      ],
+      "rotY": 54,
+      "scale": 6.14
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        55.41,
+        0,
+        31.62
+      ],
+      "rotY": 247,
+      "scale": 6.19
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        57.46,
+        0,
+        -32.86
+      ],
+      "rotY": 81,
+      "scale": 4.49
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        42.32,
+        0,
+        -2.42
+      ],
+      "rotY": 307,
+      "scale": 5.02
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        66.9,
+        0,
+        -15.86
+      ],
+      "rotY": 295,
+      "scale": 5.09
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        52.14,
+        0,
+        -32.57
+      ],
+      "rotY": 133,
+      "scale": 5.33
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        58.7,
+        0,
+        -23.94
+      ],
+      "rotY": 10,
+      "scale": 5.07
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        55.58,
+        0,
+        -2.49
+      ],
+      "rotY": 80,
+      "scale": 5.56
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        65.11,
+        0,
+        38.7
+      ],
+      "rotY": 64,
+      "scale": 5.79
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        62.83,
+        0,
+        45.73
+      ],
+      "rotY": 116,
+      "scale": 3.81
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        54.01,
+        0,
+        3.27
+      ],
+      "rotY": 268,
+      "scale": 4.56
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        53.39,
+        0,
+        8.68
+      ],
+      "rotY": 294,
+      "scale": 3.59
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        65.31,
+        0,
+        -28.75
+      ],
+      "rotY": 335,
+      "scale": 5.33
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        53.79,
+        0,
+        -22.16
+      ],
+      "rotY": 290,
+      "scale": 4.59
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        56.85,
+        0,
+        -37.37
+      ],
+      "rotY": 21,
+      "scale": 4.61
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        59.7,
+        0,
+        12.41
+      ],
+      "rotY": 192,
+      "scale": 5.36
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        54.95,
+        0,
+        -42.33
+      ],
+      "rotY": 118,
+      "scale": 6.03
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        50.54,
+        0,
+        -28.33
+      ],
+      "rotY": 329,
+      "scale": 4.81
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        61.97,
+        0,
+        -30.39
+      ],
+      "rotY": 187,
+      "scale": 5.81
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        50.54,
+        0,
+        65.13
+      ],
+      "rotY": 120,
+      "scale": 4.34
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        58.74,
+        0,
+        -20.12
+      ],
+      "rotY": 90,
+      "scale": 4.61
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        64.9,
+        0,
+        15.91
+      ],
+      "rotY": 5,
+      "scale": 5.7
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        45.85,
+        0,
+        29.0
+      ],
+      "rotY": 40,
+      "scale": 5.85
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        62.57,
+        0,
+        -44.4
+      ],
+      "rotY": 142,
+      "scale": 6.17
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        50.36,
+        0,
+        -43.92
+      ],
+      "rotY": 188,
+      "scale": 5.14
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        63.93,
+        0,
+        -5.19
+      ],
+      "rotY": 46,
+      "scale": 4.42
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        58.7,
+        0,
+        25.34
+      ],
+      "rotY": 171,
+      "scale": 5.63
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        49.1,
+        0,
+        9.21
+      ],
+      "rotY": 72,
+      "scale": 6.31
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        45.93,
+        0,
+        13.8
+      ],
+      "rotY": 222,
+      "scale": 4.38
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        65.86,
+        0,
+        3.32
+      ],
+      "rotY": 350,
+      "scale": 5.95
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        64.81,
+        0,
+        52.64
+      ],
+      "rotY": 190,
+      "scale": 5.67
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        45.76,
+        0,
+        -7.43
+      ],
+      "rotY": 312,
+      "scale": 4.97
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        64.75,
+        0,
+        30.12
+      ],
+      "rotY": 351,
+      "scale": 5.32
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        61.85,
+        0,
+        -9.71
+      ],
+      "rotY": 19,
+      "scale": 5.43
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        59.19,
+        0,
+        16.5
+      ],
+      "rotY": 351,
+      "scale": 5.59
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        45.4,
+        0,
+        54.05
+      ],
+      "rotY": 126,
+      "scale": 3.75
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        55.77,
+        0,
+        45.93
+      ],
+      "rotY": 37,
+      "scale": 3.66
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        65.87,
+        0,
+        -36.59
+      ],
+      "rotY": 72,
+      "scale": 4.45
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        47.96,
+        0,
+        -3.29
+      ],
+      "rotY": 142,
+      "scale": 5.25
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        46.73,
+        0,
+        58.52
+      ],
+      "rotY": 155,
+      "scale": 6.27
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        60.36,
+        0,
+        7.51
+      ],
+      "rotY": 292,
+      "scale": 5.02
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        43.9,
+        0,
+        -33.61
+      ],
+      "rotY": 335,
+      "scale": 5.3
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        50.07,
+        0,
+        4.11
+      ],
+      "rotY": 259,
+      "scale": 4.6
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        54.45,
+        0,
+        -6.98
+      ],
+      "rotY": 290,
+      "scale": 4.01
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        49.51,
+        0,
+        14.4
+      ],
+      "rotY": 325,
+      "scale": 3.95
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        63.19,
+        0,
+        49.34
+      ],
+      "rotY": 91,
+      "scale": 4.36
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        66.48,
+        0,
+        12.34
+      ],
+      "rotY": 136,
+      "scale": 5.23
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        41.53,
+        0,
+        -38.16
+      ],
+      "rotY": 224,
+      "scale": 5.28
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        58.87,
+        0,
+        34.08
+      ],
+      "rotY": 356,
+      "scale": 5.69
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        54.74,
+        0,
+        50.23
+      ],
+      "rotY": 19,
+      "scale": 4.85
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        42.41,
+        0,
+        -9.1
+      ],
+      "rotY": 45,
+      "scale": 3.78
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        58.17,
+        0,
+        48.91
+      ],
+      "rotY": 25,
+      "scale": 5.7
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        40.64,
+        0,
+        -44.44
+      ],
+      "rotY": 193,
+      "scale": 6.38
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        45.58,
+        0,
+        65.63
+      ],
+      "rotY": 303,
+      "scale": 4.36
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        52.4,
+        0,
+        38.35
+      ],
+      "rotY": 141,
+      "scale": 3.72
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        54.91,
+        0,
+        23.58
+      ],
+      "rotY": 92,
+      "scale": 4.92
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        45.45,
+        0,
+        -44.88
+      ],
+      "rotY": 320,
+      "scale": 5.03
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        63.65,
+        0,
+        67.24
+      ],
+      "rotY": 195,
+      "scale": 5.27
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        41.99,
+        0,
+        20.46
+      ],
+      "rotY": 310,
+      "scale": 4.95
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        66.77,
+        0,
+        -44.58
+      ],
+      "rotY": 177,
+      "scale": 4.22
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        43.48,
+        0,
+        60.64
+      ],
+      "rotY": 149,
+      "scale": 4.77
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        43.57,
+        0,
+        1.65
+      ],
+      "rotY": 26,
+      "scale": 4.48
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        45.67,
+        0,
+        -37.06
+      ],
+      "rotY": 285,
+      "scale": 3.55
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        56.53,
+        0,
+        39.95
+      ],
+      "rotY": 226,
+      "scale": 4.47
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        44.82,
+        0,
+        -19.03
+      ],
+      "rotY": 113,
+      "scale": 3.52
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        63.97,
+        0,
+        -1.2
+      ],
+      "rotY": 283,
+      "scale": 5.34
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        61.53,
+        0,
+        -38.73
+      ],
+      "rotY": 242,
+      "scale": 4.89
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        63.62,
+        0,
+        -13.82
+      ],
+      "rotY": 283,
+      "scale": 5.68
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        66.49,
+        0,
+        -25.23
+      ],
+      "rotY": 196,
+      "scale": 4.2
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        43.0,
+        0,
+        -41.62
+      ],
+      "rotY": 190,
+      "scale": 3.73
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        47.95,
+        0,
+        51.29
+      ],
+      "rotY": 244,
+      "scale": 4.58
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        66.81,
+        0,
+        -8.75
+      ],
+      "rotY": 79,
+      "scale": 4.61
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        53.15,
+        0,
+        -17.81
+      ],
+      "rotY": 241,
+      "scale": 4.48
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        63.37,
+        0,
+        -1.27
+      ],
+      "rotY": 280,
+      "scale": 2.24
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        63.28,
+        0,
+        0.62
+      ],
+      "rotY": 72,
+      "scale": 2.63
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        61.7,
+        0,
+        -0.83
+      ],
+      "rotY": 324,
+      "scale": 1.8
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        64.04,
+        0,
+        1.15
+      ],
+      "rotY": 131,
+      "scale": 2.79
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        63.58,
+        0,
+        0.72
+      ],
+      "rotY": 354,
+      "scale": 1.73
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        44.97,
+        0,
+        22.67
+      ],
+      "rotY": 185,
+      "scale": 2.48
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        43.53,
+        0,
+        24.68
+      ],
+      "rotY": 169,
+      "scale": 2.51
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        42.22,
+        0,
+        21.93
+      ],
+      "rotY": 171,
+      "scale": 2.78
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        43.15,
+        0,
+        24.47
+      ],
+      "rotY": 109,
+      "scale": 1.81
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        41.97,
+        0,
+        25.37
+      ],
+      "rotY": 284,
+      "scale": 2.24
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        52.86,
+        0,
+        46.06
+      ],
+      "rotY": 85,
+      "scale": 2.15
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        51.43,
+        0,
+        45.82
+      ],
+      "rotY": 135,
+      "scale": 2.5
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        52.75,
+        0,
+        46.25
+      ],
+      "rotY": 243,
+      "scale": 2.19
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        50.99,
+        0,
+        46.17
+      ],
+      "rotY": 3,
+      "scale": 2.42
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        52.15,
+        0,
+        44.89
+      ],
+      "rotY": 295,
+      "scale": 2.0
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        45.72,
+        0,
+        -20.16
+      ],
+      "rotY": 352,
+      "scale": 2.64
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        49.06,
+        0,
+        -21.53
+      ],
+      "rotY": 194,
+      "scale": 2.08
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        45.48,
+        0,
+        -19.37
+      ],
+      "rotY": 316,
+      "scale": 2.62
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        46.81,
+        0,
+        -20.01
+      ],
+      "rotY": 31,
+      "scale": 2.2
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        47.03,
+        0,
+        -21.45
+      ],
+      "rotY": 330,
+      "scale": 2.4
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        48.71,
+        0,
+        -37.32
+      ],
+      "rotY": 348,
+      "scale": 2.3
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        46.36,
+        0,
+        -38.83
+      ],
+      "rotY": 266,
+      "scale": 1.93
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        46.79,
+        0,
+        -40.15
+      ],
+      "rotY": 191,
+      "scale": 1.82
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        48.03,
+        0,
+        -37.7
+      ],
+      "rotY": 59,
+      "scale": 2.02
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        49.9,
+        0,
+        -37.01
+      ],
+      "rotY": 263,
+      "scale": 1.74
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        56.85,
+        0,
+        -44.02
+      ],
+      "rotY": 281,
+      "scale": 1.96
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        58.39,
+        0,
+        -42.4
+      ],
+      "rotY": 356,
+      "scale": 2.6
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        57.64,
+        0,
+        -45.07
+      ],
+      "rotY": 113,
+      "scale": 2.57
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        59.27,
+        0,
+        -44.22
+      ],
+      "rotY": 344,
+      "scale": 2.3
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        57.53,
+        0,
+        -45.36
+      ],
+      "rotY": 115,
+      "scale": 2.55
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        43.28,
+        0,
+        57.32
+      ],
+      "rotY": 33,
+      "scale": 1.87
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        45.57,
+        0,
+        57.66
+      ],
+      "rotY": 257,
+      "scale": 2.02
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        43.71,
+        0,
+        56.95
+      ],
+      "rotY": 305,
+      "scale": 1.77
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        42.27,
+        0,
+        57.94
+      ],
+      "rotY": 70,
+      "scale": 2.15
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        43.62,
+        0,
+        56.75
+      ],
+      "rotY": 249,
+      "scale": 2.43
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        55.82,
+        0,
+        -18.6
+      ],
+      "rotY": 47,
+      "scale": 1.95
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        56.1,
+        0,
+        -19.22
+      ],
+      "rotY": 346,
+      "scale": 2.55
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        54.86,
+        0,
+        -17.73
+      ],
+      "rotY": 155,
+      "scale": 2.41
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        54.72,
+        0,
+        -19.22
+      ],
+      "rotY": 154,
+      "scale": 2.35
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        55.0,
+        0,
+        -20.39
+      ],
+      "rotY": 182,
+      "scale": 2.01
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        50.77,
+        0,
+        67.15
+      ],
+      "rotY": 107,
+      "scale": 2.53
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        51.26,
+        0,
+        65.12
+      ],
+      "rotY": 205,
+      "scale": 2.21
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        51.99,
+        0,
+        64.56
+      ],
+      "rotY": 161,
+      "scale": 2.69
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        49.71,
+        0,
+        64.85
+      ],
+      "rotY": 150,
+      "scale": 1.8
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        50.39,
+        0,
+        64.74
+      ],
+      "rotY": 239,
+      "scale": 2.1
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        44.26,
+        0,
+        54.59
+      ],
+      "rotY": 259,
+      "scale": 1.92
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        58.04,
+        0,
+        9.87
+      ],
+      "rotY": 180,
+      "scale": 2.33
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        59.31,
+        0,
+        9.53
+      ],
+      "rotY": 145,
+      "scale": 1.84
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        57.62,
+        0,
+        9.34
+      ],
+      "rotY": 254,
+      "scale": 1.91
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        58.31,
+        0,
+        9.52
+      ],
+      "rotY": 324,
+      "scale": 1.88
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        59.59,
+        0,
+        9.28
+      ],
+      "rotY": 58,
+      "scale": 2.2
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        65.68,
+        0,
+        -1.88
+      ],
+      "rotY": 309,
+      "scale": 2.4
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        63.15,
+        0,
+        -0.32
+      ],
+      "rotY": 127,
+      "scale": 1.86
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        64.39,
+        0,
+        -0.42
+      ],
+      "rotY": 228,
+      "scale": 2.2
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        64.19,
+        0,
+        -0.67
+      ],
+      "rotY": 28,
+      "scale": 2.51
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        63.84,
+        0,
+        -1.09
+      ],
+      "rotY": 151,
+      "scale": 2.63
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -12.96,
+        0,
+        66.66
+      ],
+      "rotY": 305,
+      "scale": 4.21
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -2.28,
+        0,
+        68.27
+      ],
+      "rotY": 292,
+      "scale": 5.25
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -40.9,
+        0,
+        53.31
+      ],
+      "rotY": 6,
+      "scale": 4.69
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -41.13,
+        0,
+        59.88
+      ],
+      "rotY": 35,
+      "scale": 4.88
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -4.05,
+        0,
+        55.32
+      ],
+      "rotY": 68,
+      "scale": 5.06
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        5.78,
+        0,
+        61.15
+      ],
+      "rotY": 255,
+      "scale": 4.03
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        22.33,
+        0,
+        56.16
+      ],
+      "rotY": 214,
+      "scale": 5.8
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        28.25,
+        0,
+        69.65
+      ],
+      "rotY": 149,
+      "scale": 4.99
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -30.68,
+        0,
+        69.76
+      ],
+      "rotY": 52,
+      "scale": 5.73
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        26.58,
+        0,
+        64.35
+      ],
+      "rotY": 256,
+      "scale": 4.75
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -7.5,
+        0,
+        64.42
+      ],
+      "rotY": 327,
+      "scale": 6.38
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -16.45,
+        0,
+        68.89
+      ],
+      "rotY": 275,
+      "scale": 4.86
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        16.34,
+        0,
+        64.52
+      ],
+      "rotY": 289,
+      "scale": 4.05
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -28.63,
+        0,
+        63.72
+      ],
+      "rotY": 336,
+      "scale": 6.04
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -7.08,
+        0,
+        72.21
+      ],
+      "rotY": 89,
+      "scale": 4.74
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -36.71,
+        0,
+        61.54
+      ],
+      "rotY": 238,
+      "scale": 5.06
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -2.5,
+        0,
+        64.14
+      ],
+      "rotY": 205,
+      "scale": 4.77
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        34.24,
+        0,
+        61.29
+      ],
+      "rotY": 11,
+      "scale": 4.62
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        19.44,
+        0,
+        70.31
+      ],
+      "rotY": 140,
+      "scale": 5.51
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        7.65,
+        0,
+        57.02
+      ],
+      "rotY": 264,
+      "scale": 4.38
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -23.8,
+        0,
+        53.27
+      ],
+      "rotY": 168,
+      "scale": 6.21
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -44.59,
+        0,
+        54.7
+      ],
+      "rotY": 55,
+      "scale": 3.89
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -41.46,
+        0,
+        71.6
+      ],
+      "rotY": 62,
+      "scale": 4.9
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -14.33,
+        0,
+        60.67
+      ],
+      "rotY": 151,
+      "scale": 5.27
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -21.29,
+        0,
+        57.11
+      ],
+      "rotY": 259,
+      "scale": 4.25
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -28.53,
+        0,
+        73.91
+      ],
+      "rotY": 135,
+      "scale": 6.12
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -27.43,
+        0,
+        54.15
+      ],
+      "rotY": 199,
+      "scale": 5.67
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        25.39,
+        0,
+        58.12
+      ],
+      "rotY": 318,
+      "scale": 4.29
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        34.39,
+        0,
+        66.41
+      ],
+      "rotY": 174,
+      "scale": 4.15
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        2.71,
+        0,
+        72.9
+      ],
+      "rotY": 23,
+      "scale": 4.67
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -33.6,
+        0,
+        64.08
+      ],
+      "rotY": 130,
+      "scale": 4.61
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -4.59,
+        0,
+        59.61
+      ],
+      "rotY": 261,
+      "scale": 4.94
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -22.11,
+        0,
+        68.96
+      ],
+      "rotY": 138,
+      "scale": 5.41
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -12.28,
+        0,
+        73.23
+      ],
+      "rotY": 137,
+      "scale": 4.44
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -3.44,
+        0,
+        73.61
+      ],
+      "rotY": 343,
+      "scale": 5.77
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        11.74,
+        0,
+        65.58
+      ],
+      "rotY": 123,
+      "scale": 5.88
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -30.3,
+        0,
+        58.53
+      ],
+      "rotY": 28,
+      "scale": 4.69
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        -25.6,
+        0,
+        57.28
+      ],
+      "rotY": 81,
+      "scale": 5.34
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -19.41,
+        0,
+        60.87
+      ],
+      "rotY": 71,
+      "scale": 3.66
+    },
+    {
+      "model": "nature-kit/tree_oak.glb",
+      "pos": [
+        35.15,
+        0,
+        71.34
+      ],
+      "rotY": 92,
+      "scale": 4.45
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        11.97,
+        0,
+        73.92
+      ],
+      "rotY": 183,
+      "scale": 4.58
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        -37.89,
+        0,
+        66.18
+      ],
+      "rotY": 325,
+      "scale": 5.83
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        30.08,
+        0,
+        65.98
+      ],
+      "rotY": 60,
+      "scale": 4.6
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        -7.27,
+        0,
+        53.22
+      ],
+      "rotY": 285,
+      "scale": 5.33
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -18.31,
+        0,
+        72.11
+      ],
+      "rotY": 38,
+      "scale": 4.21
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        2.62,
+        0,
+        66.11
+      ],
+      "rotY": 194,
+      "scale": 5.53
+    },
+    {
+      "model": "nature-kit/tree_default_dark.glb",
+      "pos": [
+        -36.87,
+        0,
+        69.85
+      ],
+      "rotY": 356,
+      "scale": 4.57
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        15.79,
+        0,
+        70.44
+      ],
+      "rotY": 329,
+      "scale": 4.99
+    },
+    {
+      "model": "nature-kit/tree_pineTallC.glb",
+      "pos": [
+        22.09,
+        0,
+        72.86
+      ],
+      "rotY": 15,
+      "scale": 5.48
+    },
+    {
+      "model": "nature-kit/tree_pineTallA.glb",
+      "pos": [
+        29.3,
+        0,
+        56.97
+      ],
+      "rotY": 118,
+      "scale": 4.57
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        2.94,
+        0,
+        58.1
+      ],
+      "rotY": 29,
+      "scale": 1.95
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        4.53,
+        0,
+        56.27
+      ],
+      "rotY": 290,
+      "scale": 2.24
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        3.16,
+        0,
+        55.12
+      ],
+      "rotY": 235,
+      "scale": 2.07
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        2.21,
+        0,
+        55.19
+      ],
+      "rotY": 58,
+      "scale": 1.94
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        5.09,
+        0,
+        54.8
+      ],
+      "rotY": 27,
+      "scale": 1.72
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -24.04,
+        0,
+        59.41
+      ],
+      "rotY": 253,
+      "scale": 2.13
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -24.15,
+        0,
+        59.64
+      ],
+      "rotY": 261,
+      "scale": 2.69
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -23.7,
+        0,
+        62.71
+      ],
+      "rotY": 245,
+      "scale": 2.65
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        -24.71,
+        0,
+        61.32
+      ],
+      "rotY": 319,
+      "scale": 2.46
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        -23.56,
+        0,
+        60.56
+      ],
+      "rotY": 339,
+      "scale": 2.52
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -18.04,
+        0,
+        56.9
+      ],
+      "rotY": 13,
+      "scale": 2.67
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -18.67,
+        0,
+        53.38
+      ],
+      "rotY": 299,
+      "scale": 2.16
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -17.13,
+        0,
+        54.71
+      ],
+      "rotY": 53,
+      "scale": 2.7
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        -19.08,
+        0,
+        54.98
+      ],
+      "rotY": 299,
+      "scale": 2.08
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        -17.66,
+        0,
+        57.22
+      ],
+      "rotY": 17,
+      "scale": 2.55
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        0.6,
+        0,
+        71.61
+      ],
+      "rotY": 178,
+      "scale": 1.92
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -0.47,
+        0,
+        70.93
+      ],
+      "rotY": 222,
+      "scale": 2.33
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -1.63,
+        0,
+        68.55
+      ],
+      "rotY": 12,
+      "scale": 1.97
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        -2.16,
+        0,
+        72.09
+      ],
+      "rotY": 32,
+      "scale": 2.04
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        -1.74,
+        0,
+        70.69
+      ],
+      "rotY": 209,
+      "scale": 1.87
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        25.66,
+        0,
+        67.22
+      ],
+      "rotY": 349,
+      "scale": 2.63
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        28.0,
+        0,
+        69.08
+      ],
+      "rotY": 133,
+      "scale": 1.75
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        24.95,
+        0,
+        68.02
+      ],
+      "rotY": 117,
+      "scale": 1.82
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        27.11,
+        0,
+        69.89
+      ],
+      "rotY": 173,
+      "scale": 2.09
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        27.93,
+        0,
+        67.36
+      ],
+      "rotY": 114,
+      "scale": 2.31
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -33.97,
+        0,
+        68.4
+      ],
+      "rotY": 21,
+      "scale": 1.87
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -37.01,
+        0,
+        70.78
+      ],
+      "rotY": 356,
+      "scale": 2.1
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -36.47,
+        0,
+        69.89
+      ],
+      "rotY": 75,
+      "scale": 1.72
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        -35.35,
+        0,
+        68.33
+      ],
+      "rotY": 237,
+      "scale": 2.69
+    },
+    {
+      "model": "nature-kit/flower_purpleB.glb",
+      "pos": [
+        -35.36,
+        0,
+        68.12
+      ],
+      "rotY": 69,
+      "scale": 2.74
+    },
+    {
+      "model": "nature-kit/grass_large.glb",
+      "pos": [
+        -33.44,
+        0,
+        68.03
+      ],
+      "rotY": 211,
+      "scale": 2.12
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -30.41,
+        0,
+        70.77
+      ],
+      "rotY": 46,
+      "scale": 1.81
+    },
+    {
+      "model": "nature-kit/grass_leafsLarge.glb",
+      "pos": [
+        -30.53,
+        0,
+        68.93
+      ],
+      "rotY": 192,
+      "scale": 1.94
+    },
+    {
+      "model": "nature-kit/flower_yellowA.glb",
+      "pos": [
+        -31.31,
+        0,
+        70.19
+      ],
+      "rotY": 111,
+      "scale": 2.07
+    },
+    {
+      "model": "nature-kit/flower_redC.glb",
+      "pos": [
+        -33.24,
+        0,
+        70.61
+      ],
+      "rotY": 291,
+      "scale": 2.37
     }
   ],
   "maze": {
@@ -5579,11 +11259,6 @@
         -38.0
       ]
     },
-    "switchHint": [
-      -26.0,
-      0,
-      -38.0
-    ],
     "solutionCells": [
       [
         0,

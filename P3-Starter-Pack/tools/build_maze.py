@@ -1,9 +1,54 @@
 """Build the shared cliff maze: python tools/build_maze.py (standard library only)."""
 import json
 from collections import deque
+from math import hypot
 from pathlib import Path
+from random import Random
 
 ROOT = Path(__file__).resolve().parents[1]
+EXIT_CLEARING_RADIUS = 15
+
+
+def fill_forest(scenery, bands, exit_pos):
+    random = Random(21)
+    trees = (('tree_oak', 4.2, 6.3), ('tree_default_dark', 3.5, 4.7),
+             ('tree_pineTallA', 4.5, 6.4), ('tree_pineTallC', 4.0, 5.8))
+    grasses = ('grass_large', 'grass_leafsLarge')
+    flowers = ('flower_yellowA', 'flower_purpleB', 'flower_redC')
+    occupied = [(prop['pos'][0], prop['pos'][2]) for prop in scenery]
+
+    def add_plant(model, x, z, scale):
+        scenery.append({'model': f'nature-kit/{model}.glb', 'pos': [x, 0, z],
+                        'rotY': random.randrange(360), 'scale': round(scale, 2)})
+
+    for left, right, north, south in bands:
+        area = (right - left) * (south - north)
+        tree_target = area // 34
+        planted = 0
+        for _ in range(tree_target * 8):
+            x = round(random.uniform(left, right), 2)
+            z = round(random.uniform(north, south), 2)
+            if hypot(x - exit_pos[0], z - exit_pos[2]) < EXIT_CLEARING_RADIUS:
+                continue
+            if any(hypot(x - ox, z - oz) < 3.6 for ox, oz in occupied):
+                continue
+            model, min_scale, max_scale = random.choice(trees)
+            add_plant(model, x, z, random.uniform(min_scale, max_scale))
+            occupied.append((x, z))
+            planted += 1
+            if planted == tree_target:
+                break
+
+        for _ in range(area // 235):
+            center_x = random.uniform(left + 2, right - 2)
+            center_z = random.uniform(north + 2, south - 2)
+            patch = random.choices(grasses, k=3) + random.sample(flowers, k=2)
+            for model in patch:
+                x = round(center_x + random.uniform(-2, 2), 2)
+                z = round(center_z + random.uniform(-2, 2), 2)
+                if hypot(x - exit_pos[0], z - exit_pos[2]) < EXIT_CLEARING_RADIUS:
+                    continue
+                add_plant(model, x, z, random.uniform(1.7, 2.8))
 
 
 def build():
@@ -46,7 +91,7 @@ def build():
     spawn = point(room_left / 2, 0.5)
     scene = json.loads((ROOT / 'town.json').read_text(encoding='utf-8'))
     scene['kitScale']['nature-kit'] = 1
-    scene['ground'] = {'size': 112, 'color': '#8f9d72'}
+    scene['ground'] = {'size': 400, 'color': '#8f9d72'}
     scene['camera'] = {'yaw': -90}
     scene['player']['pos'] = spawn
     scene['player']['rotY'] = 90
@@ -55,13 +100,12 @@ def build():
     scene['parrot']['rotY'] = 90
     props, segments = [], []
 
-    def wall(x1, z1, x2, z2, outer):
+    def wall(x1, z1, x2, z2):
         horizontal = z1 == z2
         length = cell * (abs(x2 - x1) if horizontal else abs(z2 - z1))
         pos = point((x1 + x2) / 2, (z1 + z2) / 2)
         pos[1] = round(height * 0.05, 4)  # GLB's base sits at local y=-0.05.
-        model = 'cliff_block_stone' if outer else 'cliff_block_rock'
-        props.append({'model': f'nature-kit/{model}.glb', 'pos': pos,
+        props.append({'model': 'nature-kit/cliff_block_white.glb', 'pos': pos,
                       'rotY': 0 if horizontal else 90,
                       'scale': [length + thick, height, thick]})
         segments.append((x1, z1, x2, z2))
@@ -69,23 +113,28 @@ def build():
     for z, line in enumerate(h):
         for x, bit in enumerate(line):
             if bit == '1':
-                wall(x, z, x + 1, z, z in (0, rows))
+                wall(x, z, x + 1, z)
     for z, line in enumerate(v):
         for x, bit in enumerate(line):
             if bit == '1':
-                wall(x, z, x, z + 1, x in (0, cols))
-    wall(room_left, room_top, 0, room_top, True)
-    wall(room_left, room_bottom, 0, room_bottom, True)
-    wall(room_left, room_top, room_left, room_bottom, True)
+                wall(x, z, x, z + 1)
+    wall(room_left, room_top, 0, room_top)
+    wall(room_left, room_bottom, 0, room_bottom)
+    wall(room_left, room_top, room_left, room_bottom)
     # The existing maze perimeter closes the east side below the doorway.
-    wall(0, room_top, 0, 0, True)
-    scene['props'] = props
-    hint_x, hint_z = layout['switchHintCell']
+    wall(0, room_top, 0, 0)
+    scenery = []
+    for model, placements in layout['scenery'].items():
+        for x, z, scale in placements:
+            scenery.append({'model': f'nature-kit/{model}.glb', 'pos': [x, 0, z],
+                            'rotY': (x * 17 + z * 13) % 360, 'scale': scale})
+    exit_pos = point(cols + 0.7, rows - 0.5)
+    fill_forest(scenery, layout['forestBands'], exit_pos)
+    scene['props'] = props + scenery
     scene['maze'] = {'source': 'Miro.jpg', 'columns': cols, 'rows': rows,
                      'cellSize': cell, 'wallHeight': height, 'wallThickness': thick,
-                     'entrance': point(-0.7, 0.5), 'exit': point(cols + 0.7, rows - 0.5),
+                     'entrance': point(-0.7, 0.5), 'exit': exit_pos,
                      'startRoom': {'min': point(room_left, room_top), 'max': point(0, room_bottom)},
-                     'switchHint': point(hint_x + 0.5, hint_z + 0.5),
                      'solutionCells': route}
     (ROOT / 'scene.json').write_text(json.dumps(scene, indent=2) + '\n', encoding='utf-8')
 
@@ -99,7 +148,7 @@ def build():
     svg += ['</g>', f'<circle cx="{room_left / 2}" cy="0.5" r="0.23" fill="#29a574"/>',
             f'<circle cx="{cols + 0.5}" cy="{rows - 0.5}" r="0.23" fill="#e4a13c"/>', '</svg>']
     (ROOT / 'docs/maze-plan.svg').write_text('\n'.join(svg), encoding='utf-8')
-    print(f'{cols} x {rows}: {len(props)} cliff walls, {len(previous)} reachable cells, '
+    print(f'{cols} x {rows}: {len(props)} cliff walls, {len(scenery)} scenery props, {len(previous)} reachable cells, '
           f'{len(route) - 1} steps to exit; corridor clearance {cell - thick:g} m')
 
 

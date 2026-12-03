@@ -19,6 +19,7 @@
 - 키트마다 `Preview.png`(전체 미리보기)와 원본 `License.txt`가 들어 있습니다.
 - 원본 키트에는 FBX, OBJ 형식도 있습니다. 이 팩에는 GLB만 넣었습니다.
 - **Nature Kit 보정:** 원본 GLB는 색 값(baseColorFactor)을 sRGB로 저장하고 metallic을 1로 두어 glTF 규격과 맞지 않습니다. 그대로 쓰면 three.js에서 금속처럼 어둡게 보입니다. 이 팩의 파일은 색 값을 linear로 바꾸고 metallic을 0으로 고친 것입니다. 각 파일의 `asset.extras.p3_fixed`에 그 기록이 있습니다.
+- `cliff_block_white.glb`는 레벨 1용으로 `cliff_block_stone.glb`의 모든 재질을 흰색으로 바꾼 모델입니다.
 - **크기 단위가 키트마다 다릅니다.** 도로와 상가 키트는 타일 한 장이 1 단위라 배율 8(타일 8 m)을 씁니다. `scene.json`의 `kitScale`이 키트별 기본 배율입니다(캐릭터 키 약 1.7 m 기준).
 
 ## 효과음 (`assets/sounds`)

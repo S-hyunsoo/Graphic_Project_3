@@ -3,17 +3,11 @@ import numpy as np
 
 
 class LevelOne:
-    HINT_HOLD_SECONDS = 2.5
-    HINT_FADE_SECONDS = 1.0
-    TUTORIAL_FADE_SECONDS = 0.4
-    TUTORIAL_ACTIONS = (('move', 'jump', 'sprint'), ('move', 'ascend', 'descend'))
-
     def __init__(self, maze):
         self.cell = maze['cellSize']
         self.half_x = maze['columns'] * self.cell / 2
         self.half_z = maze['rows'] * self.cell / 2
         self.exit = np.array(maze['exit'], dtype=float)
-        self.switch_hint_pos = maze.get('switchHint')
         self.start_room = maze.get('startRoom')
         self.inset = maze['wallThickness'] / 2 + 0.35
         self.reset()
@@ -22,33 +16,6 @@ class LevelOne:
         self.complete = False
         self.elapsed = 0.0
         self.switches = 0
-        self.switch_hint_started = None
-        self.tutorial_step = [0, 0]
-        self.tutorial_fade_started = [None, None]
-
-    def tutorial_hint(self, bird):
-        if not bird and not self.switches and self.switch_hint_opacity:
-            return 'switch', self.switch_hint_opacity
-        steps = self.TUTORIAL_ACTIONS[bird]
-        step = self.tutorial_step[bird]
-        if step == len(steps):
-            return None, 0.0
-        fade_started = self.tutorial_fade_started[bird]
-        opacity = (1.0 if fade_started is None else
-                   max(0.0, 1.0 - (self.elapsed - fade_started) / self.TUTORIAL_FADE_SECONDS))
-        return steps[step], opacity
-
-    def record_tutorial_action(self, bird, action):
-        hint, _ = self.tutorial_hint(bird)
-        if hint == action and self.tutorial_fade_started[bird] is None:
-            self.tutorial_fade_started[bird] = self.elapsed
-
-    @property
-    def switch_hint_opacity(self):
-        if self.switch_hint_started is None:
-            return 0.0
-        fade_elapsed = self.elapsed - self.switch_hint_started - self.HINT_HOLD_SECONDS
-        return min(1.0, max(0.0, 1.0 - fade_elapsed / self.HINT_FADE_SECONDS))
 
     @property
     def spawn(self):
@@ -85,16 +52,8 @@ class LevelOne:
         if self.complete:
             return
         self.elapsed += dt
-        fade_started = self.tutorial_fade_started[controlling_parrot]
-        if fade_started is not None and self.elapsed - fade_started >= self.TUTORIAL_FADE_SECONDS:
-            self.tutorial_step[controlling_parrot] += 1
-            self.tutorial_fade_started[controlling_parrot] = None
         if controlling_parrot:
             return
-        if self.switch_hint_started is None and self.switch_hint_pos is not None:
-            x, _, z = self.switch_hint_pos
-            if abs(human_pos[0] - x) < self.cell / 2 and abs(human_pos[2] - z) < self.cell / 2:
-                self.switch_hint_started = self.elapsed
         if (grounded and human_pos[0] > self.half_x + 0.8
                 and abs(human_pos[2] - self.exit[2]) < self.cell / 2 - self.inset):
             self.complete = True

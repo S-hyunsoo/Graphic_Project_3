@@ -86,8 +86,8 @@ void main() {
     float rim = pow(1.0 - max(dot(n, v), 0.0), 2.0);       // bright edges facing away from us
     c += u_highlight * (0.25 + 1.5 * rim);
     float d = length(u_eye - v_world);
-    c = mix(u_fog, c, exp(-pow(d * u_fog_density, 2.0)));
     c = clamp((c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14), 0.0, 1.0);  // ACES tone map
+    c = mix(u_fog, c, exp(-pow(d * u_fog_density, 2.0)));  // match the sky at full fog
     frag = vec4(pow(c, vec3(1.0 / 2.2)), 1.0);              // linear -> sRGB
 }
 """
