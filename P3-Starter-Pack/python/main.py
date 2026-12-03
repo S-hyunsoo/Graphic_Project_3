@@ -199,7 +199,7 @@ class Game:
                              hide_from_view=self.active_actor.inst)
         overlay = self.overlay_page(pause_page)
         if overlay:
-            self.hud.draw_menu(None, pygame.mouse.get_pos(), overlay)
+            self.hud.draw_menu(pygame.mouse.get_pos(), overlay)
         else:
             bird = self.controlling_parrot
             if not self.paused:
@@ -213,25 +213,35 @@ class Game:
                 self.hud.draw(self.level.complete, self.paused)
 
 
-def render_menu_background(renderer):
-    town = Scene(os.path.join(SCENE_ROOT, 'town.json'))
-    eye = np.array([38.0, 32.0, 36.0])
-    target = np.array([-4.0, 0.0, -2.0])
-    scenery = [town.ground, *town.props]
-    for instance in scenery:
-        renderer.upload(instance.model)
-    renderer.set_environment(town.sun)
-    renderer.render(scenery, look_at(eye, target),
-                    perspective(53, W / H, 0.1, 300), eye, target, None)
-    return frame_surface()
+class TownBackdrop:
+    TURN_RATE = math.tau / 64
+
+    def __init__(self, renderer):
+        town = Scene(os.path.join(SCENE_ROOT, 'town.json'))
+        self.renderer = renderer
+        self.sun = town.sun
+        self.scenery = [town.ground, *town.props]
+        self.center = np.array([0.0, 0.0, 0.0])
+        self.eye = self.center + (-2, 0.5, 0)
+        self.yaw = math.radians(35)
+        self.proj = perspective(64, W / H, 0.1, 300)
+        for instance in self.scenery:
+            renderer.upload(instance.model)
+
+    def draw(self, dt):
+        self.yaw = (self.yaw + dt * self.TURN_RATE) % math.tau
+        target = self.center + 20 * np.array([math.cos(self.yaw), 0, math.sin(self.yaw)])
+        self.renderer.render(self.scenery, look_at(self.eye, target), self.proj, self.eye, self.center)
 
 
 def show_main_menu(hud, background):
     set_mouse_capture(False)
+    background.renderer.set_environment(background.sun)
     clock = pygame.time.Clock()
     page = 'home'
     destinations = {'시작': 'levels', '도움': 'help', '뒤로': 'home'}
     while True:
+        dt = min(clock.tick(60) / 1000, 0.1)
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return None
@@ -246,9 +256,9 @@ def show_main_menu(hud, background):
                 if action in ('레벨 1', '레벨 2'):
                     return int(action[-1])
                 page = destinations.get(action, page)
-        hud.draw_menu(background, pygame.mouse.get_pos(), page)
+        background.draw(dt)
+        hud.draw_menu(pygame.mouse.get_pos(), page)
         pygame.display.flip()
-        clock.tick(60)
 
 
 def run_level(game, shot):
@@ -335,7 +345,7 @@ def main():
         if shot:
             run_level(Game(hud, renderer), shot)
         else:
-            background = render_menu_background(renderer)
+            background = TownBackdrop(renderer)
             games = {}
             level_number = show_main_menu(hud, background)
             while level_number is not None:

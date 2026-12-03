@@ -60,18 +60,18 @@ class Hud:
         self.menu_title = pygame.font.SysFont('malgungothic,notosanscjkkr', 56, bold=True)
         self.help_text = pygame.font.SysFont('malgungothic,notosanscjkkr', 23)
         back_button = {'뒤로': pygame.Rect(104, 570, 140, 54)}
+        center_x = width // 2
+        button_y = height // 2 - 64
         self.menu_buttons = {
             'home': {
-                '시작': pygame.Rect(104, 298, 272, 62),
-                '도움': pygame.Rect(104, 374, 272, 62),
-                '종료': pygame.Rect(104, 450, 272, 62),
+                label: pygame.Rect(center_x - 136, button_y + index * 72, 272, 58)
+                for index, label in enumerate(('시작', '도움', '종료'))
             },
             'levels': {
-                '레벨 1': pygame.Rect(104, 310, 272, 62),
-                '레벨 2': pygame.Rect(104, 386, 272, 62),
-                '뒤로': pygame.Rect(104, 462, 272, 62),
+                label: pygame.Rect(center_x - 136, button_y + index * 72, 272, 58)
+                for index, label in enumerate(('레벨 1', '레벨 2', '뒤로'))
             },
-            'help': back_button,
+            'help': {'뒤로': pygame.Rect(center_x - 70, height // 2 + 210, 140, 54)},
             'pause': {
                 '메인 화면으로 돌아가기': pygame.Rect(width // 2 - 170, height // 2 - 29, 340, 62),
                 '조작 안내': pygame.Rect(width // 2 - 170, height // 2 + 47, 340, 62),
@@ -125,35 +125,39 @@ class Hud:
         self._draw_texture(self.partner_textures[key])
         glViewport(0, 0, *self.size)
 
-    def draw_menu(self, background, mouse_pos, page):
+    def draw_menu(self, mouse_pos, page):
         hovered = self.menu_action(mouse_pos, page)
         key = 'menu', page, hovered
         if key != self.key:
             self.key = key
-            if background is None:
-                surface = pygame.Surface(self.size, pygame.SRCALPHA)
+            front_menu = page in ('home', 'levels', 'help')
+            surface = pygame.Surface(self.size, pygame.SRCALPHA)
+            if not front_menu:
                 surface.fill((10, 22, 19, 135))
-            else:
-                surface = background.copy()
             w, h = self.size
-            panel_rect = pygame.Rect({
-                'home': (72, 178, 336, 366),
-                'levels': (72, 204, 336, 352),
-                'help': (72, 64, 460, 592),
+            panel_bounds = {
+                'help': (w // 2 - 230, h // 2 - 296, 460, 592),
                 'pause': (w // 2 - 202, h // 2 - 140, 404, 314),
                 'pause_help': (72, 64, 460, 592),
                 'completed_1': (w // 2 - 202, h // 2 - 132, 404, 292),
                 'completed_2': (w // 2 - 202, h // 2 - 120, 404, 230),
-            }[page])
-            panel = pygame.Surface(panel_rect.size, pygame.SRCALPHA)
-            pygame.draw.rect(panel, (21, 38, 34, 241), panel.get_rect(), border_radius=19)
-            surface.blit(panel, panel_rect)
+            }.get(page)
+            if panel_bounds:
+                panel_rect = pygame.Rect(panel_bounds)
+                panel = pygame.Surface(panel_rect.size, pygame.SRCALPHA)
+                opacity = 153 if front_menu else 241
+                pygame.draw.rect(panel, (21, 38, 34, opacity), panel.get_rect(), border_radius=19)
+                surface.blit(panel, panel_rect)
             if page in ('help', 'pause_help'):
-                surface.blit(self.title.render('기본 조작', True, (245, 246, 235)), (104, 99))
+                title = self.title.render('기본 조작', True, (245, 246, 235))
+                if front_menu:
+                    surface.blit(title, title.get_rect(midtop=(panel_rect.centerx, panel_rect.top + 35)))
+                else:
+                    surface.blit(title, (panel_rect.left + 32, panel_rect.top + 35))
                 for index, (control, description) in enumerate(CONTROLS):
-                    y = 166 + index * 45
-                    surface.blit(self.help_text.render(control, True, (248, 215, 139)), (104, y))
-                    surface.blit(self.help_text.render(description, True, (245, 246, 235)), (244, y))
+                    y = panel_rect.top + 102 + index * 45
+                    surface.blit(self.help_text.render(control, True, (248, 215, 139)), (panel_rect.left + 32, y))
+                    surface.blit(self.help_text.render(description, True, (245, 246, 235)), (panel_rect.left + 172, y))
             elif page == 'pause':
                 title = self.title.render('일시 정지', True, (245, 246, 235))
                 surface.blit(title, title.get_rect(center=(w // 2, h // 2 - 79)))
@@ -164,18 +168,27 @@ class Hud:
                 title_y = h // 2 - (68 if page == 'completed_1' else 52)
                 surface.blit(title, title.get_rect(center=(w // 2, title_y)))
             else:
-                title_text, title_y = ('레벨 선택', 258) if page == 'levels' else ('절벽 미로', 234)
+                title_text = '레벨 선택' if page == 'levels' else 'Computer Graphics 3rd Project'
                 title = self.menu_title.render(title_text, True, (245, 246, 235))
-                surface.blit(title, title.get_rect(midleft=(104, title_y)))
+                title_rect = title.get_rect(center=(w // 2, h // 2 - 124))
+                shadow = self.menu_title.render(title_text, True, (20, 34, 30))
+                surface.blit(shadow, title_rect.move(1, 2))
+                surface.blit(title, title_rect)
             for label, rect in self.menu_buttons[page].items():
                 primary = page == 'completed_2' or label in ('시작', '레벨 1', '레벨 2', '레벨 2로 넘어가기')
-                fill = (228, 192, 106) if primary else (39, 62, 57)
-                if label == hovered:
-                    fill = (248, 215, 139) if primary else (61, 91, 81)
+                if front_menu:
+                    fill = (20, 36, 32, 187 if label == hovered else 137)
+                    line = (248, 215, 139, 215) if primary else (219, 234, 225, 145)
+                    ink = (245, 246, 235)
+                else:
+                    fill = (228, 192, 106) if primary else (39, 62, 57)
+                    if label == hovered:
+                        fill = (248, 215, 139) if primary else (61, 91, 81)
+                    line = None if primary else (102, 128, 116)
+                    ink = (25, 42, 38) if primary else (245, 246, 235)
                 pygame.draw.rect(surface, fill, rect, border_radius=12)
-                if not primary:
-                    pygame.draw.rect(surface, (102, 128, 116), rect, width=1, border_radius=12)
-                ink = (25, 42, 38) if primary else (245, 246, 235)
+                if line:
+                    pygame.draw.rect(surface, line, rect, width=1, border_radius=12)
                 caption = self.title.render(label, True, ink)
                 surface.blit(caption, caption.get_rect(center=rect.center))
             self._upload(surface)
