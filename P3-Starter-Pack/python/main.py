@@ -14,7 +14,7 @@ import numpy as np
 import pygame
 from OpenGL.GL import GL_RGB, GL_UNSIGNED_BYTE, glReadPixels
 
-from actors import Parrot, Player
+from actors import Parrot, Player, body_obstacle, resolve_horizontal
 from camera import FirstPersonCamera, look_at, perspective
 from hud import Hud
 from level import LevelOne
@@ -24,6 +24,7 @@ from sound import Sound
 
 W, H = 1280, 720
 ALT_KEYS = (pygame.K_LALT, pygame.K_RALT)
+SHOVE_DAMPING = 12.0
 
 
 def setup_window():
@@ -81,6 +82,7 @@ class Game:
         self.parrot = Parrot(self.scene.make(self.scene.data['parrot']), self.scene.collider_heights)
         self.parrot.pos[:] = self.level.spawn + (0, 6, 0)
         self.active_actor = self.player
+        self.shove_velocities = {self.player: np.zeros(3), self.parrot: np.zeros(3)}
         yaw = math.radians(self.scene.data.get('camera', {}).get('yaw', -90))
         self.human_cam = FirstPersonCamera(yaw=yaw)
         lo, hi = self.parrot.inst.aabb()
@@ -120,15 +122,33 @@ class Game:
         length = np.linalg.norm(move)
         return move / length if length else move
 
+    def apply_shove(self, dt, actor, other, colliders):
+        velocity = self.shove_velocities[actor]
+        if np.linalg.norm(velocity) < 0.05:
+            return
+        before = actor.pos.copy()
+        decay = math.exp(-SHOVE_DAMPING * dt)
+        actor.pos[:] += velocity * ((1 - decay) / SHOVE_DAMPING)
+        resolve_horizontal(actor, before, colliders, body_obstacle(actor, other))
+        velocity *= decay
+
     def update(self, dt, move, sprint=False, *, vertical=0):
         if self.paused or self.level.complete:
             return
         bird = self.controlling_parrot
         idle = np.zeros(3)
-        self.player.update(dt, idle if bird else move, sprint)
-        self.parrot.update(dt, move if bird else idle, vertical if bird else 0)
+        self.apply_shove(dt, self.player, self.parrot, self.player.colliders)
+        self.apply_shove(dt, self.parrot, self.player, self.parrot.horizontal_colliders())
+        human_contact = self.player.update(dt, idle if bird else move, sprint,
+                                           body=body_obstacle(self.player, self.parrot))
         self.level.constrain_human(self.player.pos)
+        bird_contact = self.parrot.update(dt, move, vertical, controlled=bird,
+                                         body=body_obstacle(self.parrot, self.player))
         self.level.constrain_parrot(self.parrot.pos)
+        if human_contact is not None:
+            self.shove_velocities[self.parrot] = human_contact * self.player.SHOVE_SPEED
+        if bird_contact is not None:
+            self.shove_velocities[self.player] = bird_contact * self.parrot.SHOVE_SPEED
         self.cam.follow(self.active_actor.pos, dt)
         self.sound.time += dt
         fwd = self.cam.forward_xz()

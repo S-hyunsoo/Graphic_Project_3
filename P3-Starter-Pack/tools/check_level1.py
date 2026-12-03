@@ -10,7 +10,7 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'python'))
 from level import LevelOne
-from actors import Player, Parrot
+from actors import Player, Parrot, body_obstacle
 from scene import Scene
 
 
@@ -73,6 +73,69 @@ class LevelTests(unittest.TestCase):
         for _ in range(200):
             bird.update(.05, np.zeros(3), 1)
         self.assertAlmostEqual(bird.pos[1], 20)
+
+    def test_inactive_parrot_falls_and_regains_hover_on_switch(self):
+        scene = Scene(ROOT / 'scene.json')
+        bird = Parrot(scene.make(self.data['parrot']), scene.collider_heights)
+        bird.pos[:] = self.level.spawn + (0, 6, 0)
+        idle = np.zeros(3)
+        forward = np.array([1., 0., 0.])
+        bird.update(.2, forward, 1, controlled=False)
+        first_altitude = bird.pos[1]
+        np.testing.assert_allclose(bird.pos[[0, 2]], self.level.spawn[[0, 2]])
+        bird.update(.2, idle, controlled=False)
+        self.assertGreater(first_altitude - bird.pos[1], 6 - first_altitude)
+
+        hover_altitude = bird.pos[1]
+        bird.update(.2, idle)
+        self.assertEqual(bird.pos[1], hover_altitude)
+        bird.update(.2, idle, 1)
+        self.assertAlmostEqual(bird.pos[1], hover_altitude + .2 * bird.CLIMB_SPEED)
+        bird.update(.2, idle, controlled=False)
+        self.assertAlmostEqual(bird.pos[1], hover_altitude + .2 * bird.CLIMB_SPEED - (6 - first_altitude))
+        for _ in range(40):
+            bird.update(.05, idle, controlled=False)
+        ground_altitude = bird.pos[1]
+        self.assertAlmostEqual(bird.inst.aabb()[0][1], 0)
+        bird.update(.05, idle)
+        bird.update(.05, idle, -1)
+        self.assertEqual(bird.pos[1], ground_altitude)
+        bird.update(.05, idle, 1)
+        self.assertAlmostEqual(bird.pos[1], ground_altitude + .05 * bird.CLIMB_SPEED)
+
+        bird.pos[:] = [-30, 8, -44]
+        for _ in range(40):
+            bird.update(.05, idle, controlled=False)
+        self.assertAlmostEqual(bird.inst.aabb()[0][1], self.data['maze']['wallHeight'])
+        self.assertEqual(bird.fall_speed, 0)
+
+    def test_character_bodies_block_each_other_at_the_same_height(self):
+        scene = Scene(ROOT / 'scene.json')
+        human = Player(scene.make(self.data['player']), scene.colliders)
+        bird = Parrot(scene.make(self.data['parrot']), scene.collider_heights)
+        human.pos[:] = self.level.spawn
+        bird.pos[:] = human.pos + (2, bird.ground_altitude, 0)
+        forward = np.array([1., 0., 0.])
+        idle = np.zeros(3)
+        clearance = human.RADIUS + bird.RADIUS
+        for _ in range(12):
+            human.update(.05, forward, True, body=body_obstacle(human, bird))
+        self.assertAlmostEqual(bird.pos[0] - human.pos[0], clearance)
+        for _ in range(12):
+            bird.update(.05, -forward, body=body_obstacle(bird, human))
+        self.assertAlmostEqual(bird.pos[0] - human.pos[0], clearance)
+
+        bird.pos[1] = 6
+        for _ in range(8):
+            bird.update(.05, -forward, body=body_obstacle(bird, human))
+        self.assertLess(bird.pos[0], human.pos[0])
+        bird.pos[0] = human.pos[0]
+        for _ in range(30):
+            bird.update(.05, idle, controlled=False, body=body_obstacle(bird, human))
+        self.assertAlmostEqual(bird.inst.aabb()[0][1], human.inst.aabb()[1][1])
+        human.jump()
+        human.update(.05, idle, False, body=body_obstacle(human, bird))
+        self.assertAlmostEqual(human.pos[1], 0)
 
 
 if __name__ == '__main__':

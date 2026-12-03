@@ -1,5 +1,6 @@
 """Movement and animation for the human player and the parrot."""
 import math
+from itertools import chain
 
 import numpy as np
 
@@ -19,16 +20,59 @@ def heading_of(v):
     return math.atan2(v[0], v[2])
 
 
+def body_obstacle(actor, other):
+    """Represent the other character in the moving actor's altitude coordinates."""
+    bottom, top = other.pos[1] + other.height_offsets
+    feet, head = actor.height_offsets
+    collider = ("circle", other.pos[[0, 2]], other.RADIUS, top - bottom)
+    return collider, bottom - head, top - feet
+
+
+def resolve_horizontal(actor, before, colliders, body):
+    solid = body is not None and body[1] < actor.pos[1] < body[2]
+    shove_direction = None
+    if solid:
+        desired = actor.pos.copy()
+        push_out(actor.pos, actor.RADIUS, (body[0],))
+        correction = desired - actor.pos
+        length = np.linalg.norm(correction)
+        if length > 1e-9 and np.dot(correction, desired - before) > 0:
+            shove_direction = correction / length
+    push_out(actor.pos, actor.RADIUS, colliders)
+    if solid:
+        _, center, radius, _ = body[0]
+        if np.linalg.norm(actor.pos[[0, 2]] - center) < actor.RADIUS + radius - 1e-9:
+            actor.pos[[0, 2]] = before[[0, 2]]
+    return shove_direction
+
+
+def clip_vertical(pos, radius, target, obstacles):
+    altitude = pos[1]
+    for collider, lower, upper in obstacles:
+        if altitude <= lower < target:
+            boundary = lower
+        elif target < upper <= altitude:
+            boundary = upper
+        else:
+            continue
+        probe = push_out(pos.copy(), radius, (collider,))
+        if abs(probe[0] - pos[0]) > 1e-9 or abs(probe[2] - pos[2]) > 1e-9:
+            target = boundary
+    return target
+
+
 class Player:
     WALK, SPRINT = 2.2, 5.0          # m/s
     TURN = 10.0                      # rad/s
     RADIUS = 0.35                    # m, for collision
+    SHOVE_SPEED = 12.0
     THROW_SPEED = (5.5, 3.5)         # m/s forward, up
     JUMP_SPEED = 4.2                 # m/s
     GRAVITY = 9.8                    # m/s²
 
     def __init__(self, inst, colliders=()):
         self.inst = inst
+        self.height_offsets = np.array(inst.aabb())[:, 1] - self.pos[1]
         self.anim = inst.animator
         self.anim.play("idle")
         self.colliders = colliders
@@ -71,15 +115,16 @@ class Player:
             self.emote = 0.0
             self._stride = 0.0
 
-    def update(self, dt, move, sprint):
+    def update(self, dt, move, sprint, *, body=None):
         """move: desired direction on the ground (unit or zero vector)."""
         speed = 0.0
+        shove_direction = None
         if np.linalg.norm(move) > 1e-6:
             speed = self.SPRINT if sprint else self.WALK
             before = self.inst.pos.copy()
             self.inst.pos += move * speed * dt
             # 기존 XZ 충돌을 공중에서도 적용해 마을의 벽을 통과하지 않게 한다.
-            push_out(self.inst.pos, self.RADIUS, self.colliders)
+            shove_direction = resolve_horizontal(self, before, self.colliders, body)
             if self.grounded:
                 self._stride += float(np.linalg.norm((self.inst.pos - before)[[0, 2]]))
             if self._stride > (1.25 if sprint else 0.75):        # metres between footsteps
@@ -89,8 +134,11 @@ class Player:
             self.inst.heading = turn_toward(self.inst.heading, heading_of(move), self.TURN, dt)
         # 추가: 수직 이동과 착지를 수평 이동과 별도로 처리한다.
         if not self.grounded:
-            self.pos[1] += (self.vertical_speed - 0.5 * self.GRAVITY * dt) * dt
+            target = self.pos[1] + (self.vertical_speed - 0.5 * self.GRAVITY * dt) * dt
             self.vertical_speed -= self.GRAVITY * dt
+            self.pos[1] = target if body is None else clip_vertical(self.pos, self.RADIUS, target, (body,))
+            if self.pos[1] != target:
+                self.vertical_speed = 0.0
             if self.pos[1] <= 0.0 and self.vertical_speed <= 0.0:
                 self.pos[1] = self.vertical_speed = 0.0
                 self.grounded = True
@@ -104,21 +152,26 @@ class Player:
         elif self.emote <= 0:
             self.anim.play("idle" if speed == 0 else "sprint" if sprint else "walk")
         self.anim.update(dt)
+        return shove_direction
 
 
 class Parrot:
     SPEED = 5.0
     TURN = 12.0
     RADIUS = 0.6
+    SHOVE_SPEED = 2.4
     CLIMB_SPEED = 3.0
+    GRAVITY = 9.8
     MIN_ALTITUDE = 1.0
     MAX_ALTITUDE = 20.0
 
     def __init__(self, inst, collider_heights):
         self.inst = inst
+        self.fall_speed = 0.0
         self.pos[1] = np.clip(self.pos[1], self.MIN_ALTITUDE, self.MAX_ALTITUDE)
-        lo, hi = inst.aabb()
-        feet_offset, top_offset = lo[1] - self.pos[1], hi[1] - self.pos[1]
+        self.height_offsets = np.array(inst.aabb())[:, 1] - self.pos[1]
+        feet_offset, top_offset = self.height_offsets
+        self.ground_altitude = -feet_offset
         # 앵무새의 몸 전체 높이를 반영해 장애물마다 겹치는 고도 구간을 구한다.
         self.blocked_altitudes = [(collider, bottom - top_offset, top - feet_offset)
                                   for collider, bottom, top in collider_heights]
@@ -148,32 +201,42 @@ class Parrot:
             clips[name] = clip
         self.anim.play(name, fade=0.0)
 
-    def _move_vertical(self, dy):
+    def _move_vertical(self, dy, min_altitude, body):
+        """Return whether the requested displacement was unobstructed."""
         altitude = self.pos[1]
-        target = np.clip(altitude + dy, self.MIN_ALTITUDE, self.MAX_ALTITUDE)
-        # 이동 구간에 지붕이나 천장이 있으면 처음 닿는 높이에서 멈춘다.
-        for collider, lower, upper in self.blocked_altitudes:
-            if altitude <= lower < target:
-                boundary = lower
-            elif target < upper <= altitude:
-                boundary = upper
-            else:
-                continue
-            probe = self.pos.copy()
-            push_out(probe, self.RADIUS, (collider,))
-            if abs(probe[0] - self.pos[0]) > 1e-9 or abs(probe[2] - self.pos[2]) > 1e-9:
-                target = boundary
+        desired = altitude + dy
+        target = np.clip(desired, min_altitude, self.MAX_ALTITUDE)
+        if target == altitude:
+            return target == desired
+        obstacles = self.blocked_altitudes if body is None else chain(self.blocked_altitudes, (body,))
+        target = clip_vertical(self.pos, self.RADIUS, target, obstacles)
         self.pos[1] = target
+        return target == desired
 
-    def update(self, dt, move, vertical=0):
+    def update(self, dt, move, vertical=0, *, controlled=True, body=None):
+        shove_direction = None
         # 수평 이동은 현재 고도에 걸치는 장애물로만 막는다.
-        if move[0] or move[2]:
+        if controlled and (move[0] or move[2]):
+            before = self.pos.copy()
             self.pos[[0, 2]] += move[[0, 2]] * self.SPEED * dt
-            colliders = (collider for collider, lower, upper in self.blocked_altitudes
-                         if lower < self.pos[1] < upper)
-            push_out(self.pos, self.RADIUS, colliders)
+            shove_direction = resolve_horizontal(self, before, self.horizontal_colliders(), body)
             self.inst.heading = turn_toward(self.inst.heading, heading_of(move), self.TURN, dt)
-        if vertical:
-            self._move_vertical(vertical * self.CLIMB_SPEED * dt)
+        if controlled:
+            self.fall_speed = 0.0
+            if vertical:
+                # Take off from the current height after a landing.
+                flight_floor = min(self.MIN_ALTITUDE, self.pos[1])
+                self._move_vertical(vertical * self.CLIMB_SPEED * dt, flight_floor, body)
+        else:
+            fall_distance = (self.fall_speed + 0.5 * self.GRAVITY * dt) * dt
+            if self._move_vertical(-fall_distance, self.ground_altitude, body):
+                self.fall_speed += self.GRAVITY * dt
+            else:
+                self.fall_speed = 0.0
         if self.anim is not None:
             self.anim.update(dt)
+        return shove_direction
+
+    def horizontal_colliders(self):
+        altitude = self.pos[1]
+        return (collider for collider, lower, upper in self.blocked_altitudes if lower < altitude < upper)
