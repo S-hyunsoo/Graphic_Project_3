@@ -25,13 +25,14 @@ MAX_DISTANCE = 40.0     # m, silent beyond this
 
 class Sound:
     def __init__(self):
+        self.volume_percent = 100
         self.ok = True
         self.time = 0.0          # simulation time, set by the game loop
         self.log = None          # a list here records events instead of playing them (see write_mix)
         try:
-            pygame.mixer.quit()                       # pygame.init() opened it with default settings
             pygame.mixer.init(44100, -16, 2, 512)
             pygame.mixer.set_num_channels(24)
+            pygame.mixer.set_reserved(1)
         except pygame.error as e:          # no audio device: keep running silently
             print("sound off:", e)
             self.ok = False
@@ -41,6 +42,17 @@ class Sound:
         if self.ok:
             for role, r in self.roles.items():
                 self.takes[role] = [pygame.mixer.Sound(os.path.join(SOUNDS, n)) for n in r["files"]]
+            folder = os.path.join(SOUNDS, "library", "kenney-rpg-audio")
+            def load(name):
+                return pygame.mixer.Sound(os.path.join(folder, name + ".ogg"))
+            self.steps = {1: [load("footstep04"), load("footstep05")],
+                          2: [load("footstep00"), load("footstep01")]}
+            self.step_channel = pygame.mixer.Channel(0)
+            self.step_channel.set_volume(.45)
+            self.lever = pygame.mixer.Sound(buffer=load("metalClick").get_raw() + load("metalLatch").get_raw())
+            self.effects = {"lever": self.lever, "bar": load("chop"), "door": load("doorOpen_2")}
+        self.step_index = 0
+        self.walk_ready = 0.
         self.muted = False
         self.ear = np.zeros(3)
         self.right = np.array([1.0, 0.0, 0.0])
@@ -50,6 +62,43 @@ class Sound:
         """Call once per frame with the camera position and its right vector."""
         self.ear = np.asarray(eye, float)
         self.right = np.asarray(right, float)
+
+    def set_volume(self, percent):
+        self.volume_percent = max(0, min(100, percent))
+        if self.ok:
+            for clips in (*self.takes.values(), *self.steps.values(), self.effects.values()):
+                for clip in clips:
+                    clip.set_volume(self.volume_percent / 100)
+
+    def mechanism(self, name):
+        if self.ok and not self.muted:
+            self.effects[name].play()
+
+    def stop_steps(self):
+        if self.ok:
+            if self.step_channel.get_queue() is not None:
+                self.step_index ^= 1
+                self.step_channel.stop()  # SDL may promote the queued clip on halt.
+            self.step_channel.stop()
+        self.walk_ready = 0.
+
+    def footsteps(self, level, moving, sprint):
+        if not self.ok or self.muted:
+            return
+        if not moving:
+            self.stop_steps()
+            return
+        channel = self.step_channel
+        if channel.get_queue() is not None:
+            return
+        if not sprint and (channel.get_busy() or self.time < self.walk_ready):
+            return
+        clip = self.steps[level][self.step_index]
+        current = channel.get_sound()
+        channel.queue(clip)
+        self.step_index ^= 1
+        self.walk_ready = (self.time + clip.get_length() + .18 if current is None
+                           else self.walk_ready + clip.get_length())
 
     def play(self, role, pos=None, volume=1.0):
         """Play one take of `role` at world position `pos` (None = UI sound, no placement)."""

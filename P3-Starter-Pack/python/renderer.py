@@ -7,7 +7,7 @@ import numpy as np
 import pygame
 from OpenGL.GL import *  # noqa: F401,F403
 
-from camera import look_at, ortho
+from camera import look_at, ortho, perspective
 
 MAX_JOINTS = 32
 # 투영 폭을 48m에서 96m로 넓히고 텍셀당 월드 크기를 유지한다.
@@ -54,15 +54,23 @@ uniform vec4 u_color;
 uniform vec3 u_sun_dir, u_sun_color, u_sky, u_ground, u_eye, u_fog;
 uniform float u_fog_density;
 uniform vec3 u_highlight;      // selection glow color, zero when not selected
+uniform bool u_cutaway, u_transparent_pass;
 out vec4 frag;
 
-float shadow_factor(vec3 n) {
-    vec3 p = v_light.xyz / v_light.w * 0.5 + 0.5;
+uniform bool u_indoor, u_emissive;
+uniform vec3 u_lamps[2];
+uniform mat4 u_lamp_vp[2];
+
+uniform bool u_shadows;
+float shadow_factor(vec3 n, vec3 light_dir, vec4 projected, int tile) {
+    if (!u_shadows) return 1.0;
+    vec3 p = projected.xyz / projected.w * 0.5 + 0.5;
     // 그림자 맵 가장자리에서 빛으로 점차 전환해 경계가 선으로 드러나는 것을 줄인다.
     vec2 edge = min(p.xy, 1.0 - p.xy);
     float coverage = smoothstep(0.0, 0.08, min(edge.x, edge.y));
     if (p.z < 0.0 || p.z > 1.0 || coverage <= 0.0) return 1.0;
-    float bias = max(0.0015 * (1.0 - dot(n, -u_sun_dir)), 0.0004);
+    float bias = max(0.0015 * (1.0 - dot(n, light_dir)), 0.0004);
+    if (tile >= 0) p.xy = (p.xy + vec2(float(tile), 0.0)) * 0.5;
     float s = 0.0;
     vec2 texel = 1.0 / vec2(textureSize(u_shadow, 0));
     for (int x = -1; x <= 1; ++x)          // 3x3 PCF; each tap is also
@@ -72,23 +80,41 @@ float shadow_factor(vec3 n) {
 }
 
 void main() {
+    float opacity = u_cutaway ? 0.25 : 1.0;
+    // Occluding wall instances are blended in full, without a local cutout.
+    if (u_transparent_pass ? opacity >= 0.999 : opacity < 0.999) discard;
     vec4 tex = texture(u_tex, v_uv);
     vec3 albedo = pow(tex.rgb, vec3(2.2)) * u_color.rgb;   // sRGB texture -> linear
     vec3 n = normalize(v_normal);
-    vec3 l = -u_sun_dir;
     vec3 v = normalize(u_eye - v_world);
-    vec3 h = normalize(l + v);
-    float sh = shadow_factor(n);
-    vec3 ambient = mix(u_ground, u_sky, n.y * 0.5 + 0.5) * albedo;
-    vec3 diffuse = max(dot(n, l), 0.0) * u_sun_color * albedo;
-    vec3 spec = pow(max(dot(n, h), 0.0), 48.0) * 0.12 * u_sun_color;
-    vec3 c = ambient + sh * (diffuse + spec);
+    vec3 c = mix(u_ground, u_sky, n.y * 0.5 + 0.5) * albedo;
+    if (u_indoor) {
+        c *= 0.22;
+        for (int i = 0; i < 2; ++i) {
+            vec4 projected = u_lamp_vp[i] * vec4(v_world, 1.0);
+            if (projected.w <= 0.0) continue;
+            vec2 uv = projected.xy / projected.w;
+            float beam = 1.0 - smoothstep(0.77, 1.0, length(uv));
+            if (beam <= 0.0) continue;
+            vec3 delta = u_lamps[i] - v_world;
+            vec3 l = normalize(delta);
+            float power = 7.5 * beam / (1.0 + 0.13 * dot(delta, delta));
+            c += vec3(1.0, 0.49, 0.18) * albedo * max(dot(n,l), 0.0)
+                 * power * shadow_factor(n, l, projected, i);
+        }
+        if (u_emissive) c += 3.0 * albedo;
+    } else {
+        vec3 l = -u_sun_dir;
+        vec3 diffuse = max(dot(n, l), 0.0) * u_sun_color * albedo;
+        vec3 spec = pow(max(dot(n, normalize(l+v)), 0.0), 48.0) * 0.12 * u_sun_color;
+        c += shadow_factor(n, l, v_light, -1) * (diffuse + spec);
+    }
     float rim = pow(1.0 - max(dot(n, v), 0.0), 2.0);       // bright edges facing away from us
     c += u_highlight * (0.25 + 1.5 * rim);
     float d = length(u_eye - v_world);
     c = clamp((c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14), 0.0, 1.0);  // ACES tone map
     c = mix(u_fog, c, exp(-pow(d * u_fog_density, 2.0)));  // match the sky at full fog
-    frag = vec4(pow(c, vec3(1.0 / 2.2)), 1.0);              // linear -> sRGB
+    frag = vec4(pow(c, vec3(1.0 / 2.2)), opacity);          // linear -> sRGB
 }
 """
 
@@ -158,11 +184,62 @@ class Program:
         glUniform1f(self.u(name), float(v))
 
 
+def cutaway_candidates(instances, eye, bird_bounds, protected=()):
+    """Trace to the camera-facing surface of the bird's world bounds."""
+    eye = np.asarray(eye)
+    bird_min, bird_max = bird_bounds
+    center = (bird_min + bird_max) * .5
+    delta = center - eye
+    # Stop when the sightline first enters the bird, including at wall contact.
+    front = 0.
+    for axis, step in enumerate(delta):
+        if abs(step) > 1e-9:
+            near = bird_min[axis] if step > 0 else bird_max[axis]
+            front = max(front, (near - eye[axis]) / step)
+    protected_ids = {id(inst) for inst in protected}
+    result = []
+    for inst in instances:
+        if id(inst) in protected_ids:
+            continue
+        lo, hi = inst.aabb()
+        enter, leave = 0., front
+        for axis in range(3):
+            if abs(delta[axis]) < 1e-9:
+                if not lo[axis] <= eye[axis] <= hi[axis]:
+                    leave = -1.
+                    break
+            else:
+                a, b = (lo[axis]-eye[axis])/delta[axis], (hi[axis]-eye[axis])/delta[axis]
+                enter, leave = max(enter, min(a, b)), min(leave, max(a, b))
+        if enter < leave:
+            result.append(inst)
+    return result
+
+
 class Renderer:
     def __init__(self, width, height):
         self.width, self.height = width, height
+        self.torches = ()
         self.main = Program(VS, FS)
         self.depth = Program(VS, DEPTH_FS)
+        self.shadows_enabled = True
+        self.render_scale = 1.0
+        self.scene_size = None
+        self.scene_fbo = glGenFramebuffers(1)
+        self.scene_texture = glGenTextures(1)
+        self.scene_depth = glGenRenderbuffers(1)
+        self.present_vao = glGenVertexArrays(1)
+        self.present = Program("""#version 330 core
+out vec2 uv;
+void main() {
+    uv = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+    gl_Position = vec4(uv * 2.0 - 1.0, 0.0, 1.0);
+}""", """#version 330 core
+in vec2 uv;
+uniform sampler2D scene;
+out vec4 frag;
+void main() { frag = texture(scene, uv); }
+""")
         self.lines = Program(LINE_VS, LINE_FS)
         self.textures = {}
         self.white = self._texture_from_rgba(np.full((1, 1, 4), 255, np.uint8))
@@ -270,9 +347,11 @@ class Renderer:
         up = (0, 0, 1) if abs(self.sun_dir[1]) > 0.99 else (0, 1, 0)
         return ortho(-extent, extent, -extent, extent, 1.0, 140.0) @ look_at(eye, c, up)
 
-    def _draw_instances(self, prog, instances, selected=None):
+    def _draw_instances(self, prog, instances, selected=None, cutaway_ids=()):
         for inst in instances:
             if prog is self.main:
+                prog.i('u_cutaway', id(inst) in cutaway_ids)
+                prog.i('u_emissive', getattr(inst, 'emissive', False))
                 prog.vec3("u_highlight", (0.9, 0.7, 0.1) if inst is selected else (0, 0, 0))
             m = inst.model
             world = inst.node_world()
@@ -296,37 +375,84 @@ class Renderer:
                     glDrawElements(GL_TRIANGLES, g["count"], GL_UNSIGNED_INT, None)
         glBindVertexArray(0)
 
-    def render(self, instances, view, proj, eye, shadow_center, selected=None, *, hide_from_view=None):
+    def render(self, instances, view, proj, eye, shadow_center, selected=None, *, hide_from_view=None,
+               cutaway_target=None, cutaway_protected=(), torches=()):
+        self.torches = torches
+        self.lamp_matrices = [perspective(145, 1, .12, 40) @ look_at(pos, pos + direction)
+                              for pos, direction in torches]
         light_vp = self.light_view_proj(shadow_center)
-        # 1) shadow pass: depth from the sun
-        glBindFramebuffer(GL_FRAMEBUFFER, self.shadow_fbo)
-        glViewport(0, 0, SHADOW_SIZE, SHADOW_SIZE)
-        glClear(GL_DEPTH_BUFFER_BIT)
-        glDisable(GL_CULL_FACE)                 # thin Kenney parts cast from both sides
-        glEnable(GL_POLYGON_OFFSET_FILL)
-        glPolygonOffset(2.0, 4.0)
-        p = self.depth
-        glUseProgram(p.id)
-        p.mat4("u_view", light_vp)
-        p.mat4("u_proj", np.eye(4))
-        p.mat4("u_light_vp", np.eye(4))
-        self._draw_instances(p, instances)
-        glDisable(GL_POLYGON_OFFSET_FILL)
-        glEnable(GL_CULL_FACE)
-        glBindFramebuffer(GL_FRAMEBUFFER, 0)
+        if self.shadows_enabled:
+            # 1) shadow pass: depth from the sun
+            glBindFramebuffer(GL_FRAMEBUFFER, self.shadow_fbo)
+            glViewport(0, 0, SHADOW_SIZE, SHADOW_SIZE)
+            glClear(GL_DEPTH_BUFFER_BIT)
+            glDisable(GL_CULL_FACE)                 # thin Kenney parts cast from both sides
+            glEnable(GL_POLYGON_OFFSET_FILL)
+            glPolygonOffset(2.0, 4.0)
+            p = self.depth
+            glUseProgram(p.id)
+            p.mat4("u_view", light_vp)
+            p.mat4("u_proj", np.eye(4))
+            p.mat4("u_light_vp", np.eye(4))
+            if torches:
+                size = SHADOW_SIZE // 2
+                for index, matrix in enumerate(self.lamp_matrices):
+                    glViewport(index*size, 0, size, size)
+                    p.mat4("u_view", matrix)
+                    self._draw_instances(p, instances)
+            else:
+                self._draw_instances(p, instances)
+            glDisable(GL_POLYGON_OFFSET_FILL)
+            glEnable(GL_CULL_FACE)
+            glBindFramebuffer(GL_FRAMEBUFFER, 0)
         self.light_vp = light_vp          # the minimap reuses this frame's shadow map
 
-        # 2) main pass
-        glViewport(0, 0, self.width, self.height)
+        width, height = round(self.width*self.render_scale), round(self.height*self.render_scale)
+        if self.render_scale < 1.0:
+            glBindFramebuffer(GL_FRAMEBUFFER, self.scene_fbo)
+            if self.scene_size != (width, height):
+                glBindTexture(GL_TEXTURE_2D, self.scene_texture)
+                glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, None)
+                for param in (GL_TEXTURE_MIN_FILTER, GL_TEXTURE_MAG_FILTER):
+                    glTexParameteri(GL_TEXTURE_2D, param, GL_LINEAR)
+                for param in (GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T):
+                    glTexParameteri(GL_TEXTURE_2D, param, GL_CLAMP_TO_EDGE)
+                glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, self.scene_texture, 0)
+                glBindRenderbuffer(GL_RENDERBUFFER, self.scene_depth)
+                glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, width, height)
+                glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, self.scene_depth)
+                if glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE:
+                    raise RuntimeError("Incomplete scene framebuffer")
+                self.scene_size = (width, height)
+        glViewport(0, 0, width, height)
         glClearColor(*self.fog, 1.0)
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
         # 1인칭 화면에서는 조작 중인 캐릭터를 숨기고 그림자에는 그대로 그린다.
         visible = instances
         if hide_from_view is not None:
             visible = (inst for inst in instances if inst is not hide_from_view)
-        self._scene_pass(visible, view, proj, eye, self.fog_density, selected)
+        self._scene_pass(visible, view, proj, eye, self.fog_density, selected,
+                         cutaway_target=cutaway_target, cutaway_protected=cutaway_protected)
 
-    def _scene_pass(self, instances, view, proj, eye, fog_density, selected=None):
+        if self.render_scale < 1.0:
+            glBindFramebuffer(GL_FRAMEBUFFER, 0)
+            glViewport(0, 0, self.width, self.height)
+            glDisable(GL_DEPTH_TEST)
+            glUseProgram(self.present.id)
+            glActiveTexture(GL_TEXTURE0)
+            glBindTexture(GL_TEXTURE_2D, self.scene_texture)
+            self.present.i('scene', 0)
+            glBindVertexArray(self.present_vao)
+            glDrawArrays(GL_TRIANGLES, 0, 3)
+            glBindVertexArray(0)
+            glEnable(GL_DEPTH_TEST)
+
+    def _scene_pass(self, instances, view, proj, eye, fog_density, selected=None, *,
+                    cutaway_target=None, cutaway_protected=()):
+        instances = list(instances)
+        fading = ([] if cutaway_target is None else
+                  cutaway_candidates(instances, eye, cutaway_target, cutaway_protected))
+        cutaway_ids = {id(inst) for inst in fading}
         light_vp = self.light_vp
         p = self.main
         glUseProgram(p.id)
@@ -337,7 +463,13 @@ class Renderer:
         p.vec3("u_sun_color", self.sun_color)
         p.vec3("u_sky", self.sky * 0.9)
         p.vec3("u_ground", self.ground_ambient)
+        p.i('u_shadows', self.shadows_enabled)
+        p.i('u_indoor', bool(self.torches))
+        for i, (pos, _) in enumerate(self.torches):
+            p.vec3(f'u_lamps[{i}]', pos)
+            p.mat4(f'u_lamp_vp[{i}]', self.lamp_matrices[i])
         p.vec3("u_eye", eye)
+        p.i('u_transparent_pass', False)
         p.vec3("u_fog", self.fog ** 2.2)
         p.f("u_fog_density", fog_density)
         p.i("u_tex", 0)
@@ -345,7 +477,19 @@ class Renderer:
         glActiveTexture(GL_TEXTURE1)
         glBindTexture(GL_TEXTURE_2D, self.shadow_tex)
         glActiveTexture(GL_TEXTURE0)
-        self._draw_instances(p, instances, selected)
+        self._draw_instances(p, instances, selected, cutaway_ids)
+        if fading:
+            fading.sort(key=lambda inst: np.linalg.norm((sum(inst.aabb())/2)-eye), reverse=True)
+            glEnable(GL_BLEND)
+            glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)
+            glDepthMask(GL_FALSE)
+            glDisable(GL_CULL_FACE)
+            p.i('u_transparent_pass', True)
+            self._draw_instances(p, fading, selected, cutaway_ids)
+            p.i('u_transparent_pass', False)
+            glEnable(GL_CULL_FACE)
+            glDepthMask(GL_TRUE)
+            glDisable(GL_BLEND)
 
     def begin_inset(self, x, y, w, h, border=3, border_color=(0.12, 0.16, 0.14)):
         """Start drawing into a small rectangle of the window (pixels, origin bottom-left).

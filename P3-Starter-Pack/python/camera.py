@@ -53,22 +53,26 @@ def scale(s):
 
 
 class FollowCamera:
-    """Orbits around a target (the player). Drag the mouse to turn, wheel to zoom."""
+    """Orbits around a target with mouse-look and smooth tracking."""
 
-    def __init__(self, yaw=0.0, pitch=0.35, dist=9.0):
+    def __init__(self, yaw=0.0, pitch=0.35, dist=9.0, *, target_height=1.4):
         self.yaw, self.pitch, self.dist = yaw, pitch, dist
+        self.target_height = target_height
         self.target = np.zeros(3)
         self.fovy = 50.0
 
     def rotate(self, dx, dy):
         self.yaw -= dx * 0.005
-        self.pitch = min(1.35, max(0.05, self.pitch + dy * 0.005))
+        self.pitch = min(1.35, max(-1.35, self.pitch + dy * 0.005))
 
     def zoom(self, steps):
         self.dist = min(30.0, max(3.0, self.dist * (0.9 ** steps)))
 
-    def follow(self, p, dt, height=1.4):
-        goal = np.asarray(p, float) + (0, height, 0)
+    def follow(self, p, dt, height=None):
+        goal = np.asarray(p, float) + (0, self.target_height if height is None else height, 0)
+        if dt <= 0:
+            self.target[:] = goal
+            return
         k = 1.0 - math.exp(-10.0 * dt)       # smooth, frame-rate independent
         self.target += (goal - self.target) * k
 

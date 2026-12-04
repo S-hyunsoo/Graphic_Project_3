@@ -1,9 +1,8 @@
 {
-  "ground": {"size": 32, "color": "#84979b"},
-  "sun": {"direction": [-0.45, -1.0, 0.35], "color": [1.0, 0.96, 0.9], "intensity": 1.6},
+  "ground": {"size": 60, "color": "#84979b"},
   "kitScale": {"mini-characters": 2.2, "cube-pets": 0.55},
-  "camera": {"yaw": -90, "parrotYaw": 180},
-  "player": {"model": "mini-characters/character-female-b.glb", "pos": [-7, 0, 0], "rotY": 90},
-  "parrot": {"model": "cube-pets/animal-parrot.glb", "pos": [-4, 1, -2.7], "rotY": 0},
+  "camera": {"yaw": 0, "parrotYaw": 180},
+  "player": {"model": "mini-characters/character-female-b.glb", "pos": [0, 0, 7], "rotY": 180},
+  "parrot": {"model": "cube-pets/animal-parrot.glb", "pos": [-8.5, 1, -11], "rotY": 0},
   "props": []
 }

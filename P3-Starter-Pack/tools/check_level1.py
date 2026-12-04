@@ -77,43 +77,54 @@ class LevelTests(unittest.TestCase):
             bird.update(.05, np.zeros(3), 1)
         self.assertAlmostEqual(bird.pos[1], 20)
 
-    def test_inactive_parrot_falls_and_regains_hover_on_switch(self):
+    def test_inactive_parrot_holds_position_and_ignores_movement(self):
+        scene = Scene(ROOT / 'scene.json')
+        bird = Parrot(scene.make(self.data['parrot']), scene.collider_heights)
+        idle = np.zeros(3)
+        forward = np.array([1., 0., 0.])
+        for altitude in (6., bird.ground_altitude):
+            bird.pos[:] = self.level.spawn + (0, altitude, 0)
+            start = bird.pos.copy()
+            for _ in range(100):
+                bird.update(.05, forward, -1, controlled=False)
+            np.testing.assert_allclose(bird.pos, start)
+            self.assertEqual(bird.anim.clip.name, 'parrot-flight' if altitude == 6. else 'idle')
+        bird.update(.2, idle, 1)
+        self.assertAlmostEqual(bird.pos[1], bird.ground_altitude + .2*bird.CLIMB_SPEED)
+        bird.update(.2, idle, -1)
+        self.assertAlmostEqual(bird.pos[1], bird.ground_altitude)
+
+    def test_controlled_parrot_lands_walks_and_takes_off(self):
         scene = Scene(ROOT / 'scene.json')
         bird = Parrot(scene.make(self.data['parrot']), scene.collider_heights)
         bird.pos[:] = self.level.spawn + (0, 6, 0)
         idle = np.zeros(3)
         forward = np.array([1., 0., 0.])
-        bird.update(.2, forward, 1, controlled=False)
-        first_altitude = bird.pos[1]
-        np.testing.assert_allclose(bird.pos[[0, 2]], self.level.spawn[[0, 2]])
-        self.assertAlmostEqual(6 - first_altitude, .2 * bird.PASSIVE_DESCENT_SPEED)
-        bird.update(.2, idle, controlled=False)
-        self.assertAlmostEqual(first_altitude - bird.pos[1], 6 - first_altitude)
-
-        hover_altitude = bird.pos[1]
-        bird.update(.2, idle)
-        self.assertEqual(bird.pos[1], hover_altitude)
-        bird.update(.2, idle, 1)
-        self.assertAlmostEqual(bird.pos[1], hover_altitude + .2 * bird.CLIMB_SPEED)
-        bird.update(.2, idle, controlled=False)
-        self.assertAlmostEqual(bird.pos[1], hover_altitude + .2 * bird.CLIMB_SPEED - (6 - first_altitude))
         for _ in range(100):
-            bird.update(.05, idle, controlled=False)
-        ground_altitude = bird.pos[1]
-        self.assertAlmostEqual(bird.inst.aabb()[0][1], 0)
+            bird.update(.05, idle, -1)
+        self.assertAlmostEqual(bird.pos[1], bird.ground_altitude)
+        self.assertEqual(bird.anim.clip.name, 'idle')
+        start = bird.pos.copy()
+        bird.update(.05, forward)
+        self.assertGreater(bird.pos[0], start[0])
+        self.assertEqual(bird.anim.clip.name, 'walk')
         bird.update(.05, idle)
-        bird.update(.05, idle, -1)
-        self.assertEqual(bird.pos[1], ground_altitude)
-        bird.update(.05, idle, 1)
-        self.assertAlmostEqual(bird.pos[1], ground_altitude + .05 * bird.CLIMB_SPEED)
+        self.assertEqual(bird.anim.clip.name, 'idle')
+        bird.update(.05, forward, 1)
+        self.assertGreater(bird.pos[1], bird.ground_altitude)
+        self.assertEqual(bird.anim.clip.name, 'parrot-flight')
+        bird.update(.05, idle)
+        self.assertEqual(bird.anim.clip.name, 'parrot-flight')
 
-        bird.pos[:] = [-30, 8, -44]
+        bird.pos[:] = [-30, 6, -44]
         for _ in range(100):
-            bird.update(.05, idle, controlled=False)
+            bird.update(.05, idle, -1)
         self.assertAlmostEqual(bird.inst.aabb()[0][1], self.data['maze']['wallHeight'])
-        settled_altitude = bird.pos[1]
-        bird.update(.05, idle, controlled=False)
-        self.assertEqual(bird.pos[1], settled_altitude)
+        self.assertEqual(bird.anim.clip.name, 'idle')
+        bird.update(.05, forward)
+        self.assertEqual(bird.anim.clip.name, 'walk')
+        bird.update(.05, idle, 1)
+        self.assertEqual(bird.anim.clip.name, 'parrot-flight')
 
     def test_character_bodies_block_each_other_at_the_same_height(self):
         scene = Scene(ROOT / 'scene.json')
@@ -137,7 +148,7 @@ class LevelTests(unittest.TestCase):
         self.assertLess(bird.pos[0], human.pos[0])
         bird.pos[0] = human.pos[0]
         for _ in range(80):
-            bird.update(.05, idle, controlled=False, body=body_obstacle(bird, human))
+            bird.update(.05, idle, -1, body=body_obstacle(bird, human))
         self.assertAlmostEqual(bird.inst.aabb()[0][1], human.inst.aabb()[1][1])
         human.jump()
         human.update(.05, idle, False, body=body_obstacle(human, bird))

@@ -162,7 +162,6 @@ class Parrot:
     RADIUS = 0.6 * SIZE_SCALE
     SHOVE_SPEED = 2.4
     CLIMB_SPEED = 3.0
-    PASSIVE_DESCENT_SPEED = 1.5
     MIN_ALTITUDE = 1.0
     MAX_ALTITUDE = 20.0
 
@@ -215,22 +214,29 @@ class Parrot:
 
     def update(self, dt, move, vertical=0, *, controlled=True, body=None):
         shove_direction = None
+        moving = controlled and bool(move[0] or move[2])
         # 수평 이동은 현재 고도에 걸치는 장애물로만 막는다.
-        if controlled and (move[0] or move[2]):
+        if moving:
             before = self.pos.copy()
             self.pos[[0, 2]] += move[[0, 2]] * self.SPEED * dt
             shove_direction = resolve_horizontal(self, before, self.horizontal_colliders(), body)
             self.inst.heading = turn_toward(self.inst.heading, heading_of(move), self.TURN, dt)
         if controlled:
             if vertical:
-                # Take off from the current height after a landing.
-                flight_floor = min(self.MIN_ALTITUDE, self.pos[1])
-                self._move_vertical(vertical * self.CLIMB_SPEED * dt, flight_floor, body)
-        else:
-            self._move_vertical(-self.PASSIVE_DESCENT_SPEED * dt, self.ground_altitude, body)
+                self._move_vertical(vertical * self.CLIMB_SPEED * dt, self.ground_altitude, body)
         if self.anim is not None:
+            clip = ("walk" if moving else "idle") if self.is_grounded(body) else "parrot-flight"
+            self.anim.play(clip)
             self.anim.update(dt)
         return shove_direction
+
+    def is_grounded(self, body=None):
+        if self.pos[1] <= self.ground_altitude + 1e-6:
+            return True
+        # A tiny downward probe also detects landing on walls or another actor.
+        obstacles = self.blocked_altitudes if body is None else chain(self.blocked_altitudes, (body,))
+        below = clip_vertical(self.pos, self.RADIUS, self.pos[1] - 1e-4, obstacles)
+        return abs(below - self.pos[1]) <= 1e-6
 
     def horizontal_colliders(self):
         altitude = self.pos[1]
